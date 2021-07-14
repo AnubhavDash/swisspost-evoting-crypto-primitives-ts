@@ -1,0 +1,25 @@
+{
+	"compilerOptions": {
+		"outDir": "./lib/esm",
+		"target": "ES5",
+		"module": "ES2020",
+		"moduleResolution": "node",
+		"sourceMap": true,
+		"strict": true,
+		"declaration": true,
+		"declarationMap": true,
+		"strictFunctionTypes": true,
+		"noImplicitReturns": true,
+		"noImplicitThis": true,
+		"noImplicitAny": true,
+		"strictNullChecks": false,
+		"alwaysStrict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"esModuleInterop": true,
+		"baseUrl": "."
+	},
+	"include": [
+		"src/**/*"
+	]
+}

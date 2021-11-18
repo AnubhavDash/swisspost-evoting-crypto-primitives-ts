@@ -4,7 +4,6 @@ import {GqGroup} from "./gq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ZqGroup} from "./zq_group";
 
 
 /**
@@ -46,10 +45,10 @@ export class GqElement extends GroupElement<GqGroup> {
 	 */
 	public multiply(other: GqElement): GqElement {
 		checkNotNull(other);
-		checkArgument(this._group.equals(other._group));
+		checkArgument(this.group.equals(other.group));
 
-		const resultValue: BigInteger = BigIntegerOperations.modMultiply(this._value, other._value, this._group.p);
-		return new GqElement(resultValue, this._group);
+		const resultValue: BigInteger = BigIntegerOperations.modMultiply(this.value, other.value, this.group.p);
+		return new GqElement(resultValue, this.group);
 	}
 
 	/**
@@ -63,21 +62,8 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(exponent);
 		checkArgument(this.isOfSameOrderGroup(exponent));
 
-		const valueExponentiated: BigInteger = BigIntegerOperations.modExponentiate(this._value, exponent.value, this._group.p);
-		return new GqElement(valueExponentiated, this._group);
-	}
-
-	/**
-	 * Returns a {@link GqElement} whose value is the inverse of {@code this}.
-	 * <p>
-	 * The inverse of an element x in G<sub>q</sub> is x<sup>q-1</sup>.
-	 *
-	 * @return this<sup>q-1</sup>
-	 */
-	public inverse(): GqElement {
-		const minusOne: BigInteger = this.group.q.subtract(BigInteger.ONE);
-		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(this.group);
-		return this.exponentiate(ZqElement.create(minusOne, zqGroup));
+		const valueExponentiated: BigInteger = BigIntegerOperations.modExponentiate(this.value, exponent.value, this.group.p);
+		return new GqElement(valueExponentiated, this.group);
 	}
 
 	private isOfSameOrderGroup(exponent: ZqElement): boolean {
@@ -85,7 +71,7 @@ export class GqElement extends GroupElement<GqGroup> {
 	}
 
 	public invert(): GqElement {
-		const invertedValue: BigInteger = this.value.modInverse(this.group.p);
+		const invertedValue: BigInteger = BigIntegerOperations.modInvert(this.value, this.group.p);
 		return new GqElement(invertedValue, this.group);
 	}
 }

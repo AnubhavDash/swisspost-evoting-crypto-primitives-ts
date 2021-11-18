@@ -1,5 +1,6 @@
 import {BigInteger} from "jsbn";
 import {MathematicalGroup} from "./mathematical_group";
+import {GroupVectorElement} from "../group_vector_element";
 
 /**
  * Representation of a mathematical group element.
@@ -8,14 +9,14 @@ import {MathematicalGroup} from "./mathematical_group";
  *
  * @param <G> the type of the mathematical group this group element belongs to.
  */
-export abstract class GroupElement<G extends MathematicalGroup<G>> {
+export abstract class GroupElement<G extends MathematicalGroup<G>> implements GroupVectorElement<G> {
 
-	protected readonly _value: BigInteger;
-	protected readonly _group: G;
+	protected readonly valueInternal: BigInteger;
+	protected readonly groupInternal: G;
 
 	protected constructor(value: BigInteger, group: G) {
-		this._value = value;
-		this._group = group;
+		this.valueInternal = value;
+		this.groupInternal = group;
 	}
 
 	/**
@@ -24,11 +25,15 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> {
 	 * @return element value.
 	 */
 	get value(): BigInteger {
-		return this._value;
+		return this.valueInternal;
 	}
 
 	get group(): G {
-		return this._group;
+		return this.groupInternal;
+	}
+
+	get size(): number {
+		return 1;
 	}
 
 	public equals(o: GroupElement<G>): boolean {
@@ -39,7 +44,7 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> {
 			return false;
 		}
 
-		return this.value.equals(o.value) && this.group.equals(o.group);
+		return this.valueInternal.equals(o.valueInternal) && this.group.equals(o.group);
 	}
 
 }

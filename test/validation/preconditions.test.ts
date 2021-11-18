@@ -12,10 +12,27 @@ describe('Check argument precondition', () => {
 		expect(() => checkArgument(false)).toThrow(IllegalArgumentError);
 	});
 
+	test("Given null as argument then throws IllegalArgumentError", () => {
+		expect(() => checkArgument(null)).toThrow(IllegalArgumentError);
+	});
+
+	test("Given undefined as argument then throws IllegalArgumentError", () => {
+		expect(() => checkArgument(undefined)).toThrow(IllegalArgumentError);
+	});
+
 	test("Given false as argument and message then throws IllegalArgumentError with message", () => {
 		const throwError = () => checkArgument(false, "checkArgument error message");
-		expect(throwError).toThrow(IllegalArgumentError);
-		expect(throwError).toThrow("checkArgument error message");
+		expect(throwError).toThrow(new IllegalArgumentError("checkArgument error message"));
+	});
+
+	test("Given false as argument and null message then throws IllegalArgumentError with message", () => {
+		const throwError = () => checkArgument(false, null);
+		expect(throwError).toThrow(new IllegalArgumentError("null"));
+	});
+
+	test("Given false as argument and undefined message then throws IllegalArgumentError with message", () => {
+		const throwError = () => checkArgument(false, undefined);
+		expect(throwError).toThrow(new IllegalArgumentError(""));
 	});
 });
 
@@ -25,13 +42,26 @@ describe('Check not null precondition', () => {
 		expect(() => checkNotNull("")).not.toThrow();
 	});
 
-	test("Given not null then throws IllegalArgumentError", () => {
+	test("Given null then throws NullPointerError", () => {
 		expect(() => checkNotNull(null)).toThrow(NullPointerError);
 	});
 
-	test("Given not null then throws IllegalArgumentError", () => {
+	test("Given undefined then throws NullPointerError", () => {
+		expect(() => checkNotNull(undefined)).toThrow(NullPointerError);
+	});
+
+	test("Given null and message then throws NullPointerError with message", () => {
 		const throwError = () => checkNotNull(null, "checkNotNull error message");
-		expect(throwError).toThrow(NullPointerError);
-		expect(throwError).toThrow("checkNotNull error message");
+		expect(throwError).toThrow(new NullPointerError("checkNotNull error message"));
+	});
+
+	test("Given not null and null message then throws NullPointerError with message", () => {
+		const throwError = () => checkNotNull(null, null);
+		expect(throwError).toThrow(new NullPointerError("null"));
+	});
+
+	test("Given not null and undefined message then throws NullPointerError with message", () => {
+		const throwError = () => checkNotNull(null, undefined);
+		expect(throwError).toThrow(new NullPointerError(""));
 	});
 });

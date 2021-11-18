@@ -1,6 +1,7 @@
 import * as nodeJsCrypto from "crypto";
 import {RandomGenerator} from "jsbn";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
 
 export class SecureRandomGenerator implements RandomGenerator {
 
@@ -16,18 +17,18 @@ export class SecureRandomGenerator implements RandomGenerator {
 	 * @param size The number of random values to generate. Must be non null and strictly positive.
 	 * @return A TypedArray filled with random values
 	 */
-	public static getRandomBytes(size: number): Uint8Array {
+	public static genRandomBytes(size: number): ImmutableUint8Array {
 		checkNotNull(size, "The size can not be null");
 		checkArgument(size > 0, "The size must a be a positive number greater than 0.");
 
 		// User agent WebAPI Crypto
 		if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
-			return window.crypto.getRandomValues(new Uint8Array(size));
+			return ImmutableUint8Array.from(window.crypto.getRandomValues(new Uint8Array(size)));
 		}
 
 		// NodeJS Crypto module fallback
 		if (nodeJsCrypto && nodeJsCrypto.randomBytes) {
-			return nodeJsCrypto.randomBytes(size);
+			return ImmutableUint8Array.from(nodeJsCrypto.randomBytes(size));
 		}
 
 		throw new Error(`Neither "Web API Crypto" nor "NodeJS Crypto" is available`);
@@ -42,9 +43,9 @@ export class SecureRandomGenerator implements RandomGenerator {
 	public nextBytes(bytes: number[]): void {
 		checkNotNull(bytes, "The bytes array can not be null");
 
-		const generatedBytes = SecureRandomGenerator.getRandomBytes(bytes.length);
+		const generatedBytes = SecureRandomGenerator.genRandomBytes(bytes.length);
 		for (let i = 0; i < bytes.length; i++) {
-			bytes[i] = generatedBytes[i];
+			bytes[i] = generatedBytes.get(i);
 		}
 	}
 }

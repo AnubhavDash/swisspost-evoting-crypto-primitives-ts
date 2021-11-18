@@ -86,4 +86,19 @@ export class BigIntegerOperations {
 		return modExps.reduce(reducer, BigInteger.ONE);
 	}
 
+	/**
+	 * Inverts an element with respect to a modulus.
+	 *
+	 * @param n       the number to be inverted
+	 * @param modulus the modulus &gt; 1
+	 * @return n<sup>-1</sup> mod modulus
+	 */
+	public static modInvert(n: BigInteger, modulus: BigInteger): BigInteger {
+		checkNotNull(n);
+		checkNotNull(modulus);
+		checkArgument(modulus.compareTo(BigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
+		checkArgument(n.gcd(modulus).equals(BigInteger.ONE), "The number to be inverted must be relatively prime to the modulus.")
+
+		return n.modInverse(modulus);
+	}
 }

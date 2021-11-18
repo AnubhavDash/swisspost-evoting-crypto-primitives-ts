@@ -1,0 +1,62 @@
+import {BigInteger} from "jsbn";
+import {RandomService} from "../../src/math/random_service";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ZqElement} from "../../src/math/zq_element";
+import {GroupVector} from "../../src/group_vector";
+import {ZqGroup} from "../../src/math/zq_group";
+
+
+const randomService: RandomService = new RandomService();
+
+describe('Random service validations', () => {
+	test("genRandomInteger test", () => {
+		const upperBound: BigInteger = new BigInteger("100");
+		for (let index = 0; index < 1000; index++) {
+			const randomInteger: BigInteger = randomService.genRandomInteger(upperBound);
+
+			expect(randomInteger.compareTo(upperBound) < 0).toBe(true);
+			expect(randomInteger.compareTo(BigInteger.ZERO) >= 0).toBe(true);
+		}
+	});
+
+	test("genRandomInteger with invalid upper bounds", () => {
+		expect(() => randomService.genRandomInteger(null)).toThrow(NullPointerError);
+		expect(() => randomService.genRandomInteger(BigInteger.ZERO)).toThrow(IllegalArgumentError);
+		const minusOne: BigInteger = BigInteger.ONE.negate();
+		expect(() => randomService.genRandomInteger(minusOne)).toThrow(IllegalArgumentError);
+	});
+
+	test("genRandomVector test", () => {
+		const upperBound: BigInteger = new BigInteger("100");
+		const length: number = 20;
+		const randomVector: GroupVector<ZqElement, ZqGroup> = randomService.genRandomVector(upperBound, length);
+
+		expect(length).toEqual(randomVector.size);
+		expect(randomVector.elements.every(e => e.value.compareTo(upperBound) >= 0)).toBe(false);
+		expect(randomVector.elements.every(e => randomVector.elements[0].group.equals(e.group))).toBe(true);
+	});
+
+	test("genRandomVector with invalid parameters", () => {
+		expect(() => randomService.genRandomVector(null, 1)).toThrow(NullPointerError);
+		expect(() => randomService.genRandomVector(BigInteger.ZERO, 1)).toThrow(IllegalArgumentError);
+		expect(() => randomService.genRandomVector(BigInteger.ONE, 0)).toThrow(IllegalArgumentError);
+	});
+
+	test("nextInt test", () => {
+		const upperBound: number = 100;
+		for (let index = 0; index < 1000; index++) {
+			const randomNumber: number = randomService.nextInt(upperBound);
+
+			expect(randomNumber < upperBound).toBe(true);
+			expect(randomNumber >= 0).toBe(true);
+		}
+	});
+
+	test("nextInt with invalid upper bounds", () => {
+		expect(() => randomService.nextInt(null)).toThrow(NullPointerError);
+		expect(() => randomService.nextInt(0)).toThrow(IllegalArgumentError);
+		expect(() => randomService.nextInt(-1)).toThrow(IllegalArgumentError);
+	});
+
+});

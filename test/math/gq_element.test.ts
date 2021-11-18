@@ -26,7 +26,7 @@ describe('Object creation validations', () => {
 	test("Given a value when a group element is created with that value then has that value", () => {
 		const value: BigInteger = new BigInteger("2");
 		const element: GqElement = GqElement.create(value, group);
-		expect(value).toEqual(element.value);
+		expect(value.equals(element.value)).toBe(true);
 	});
 
 	test("When create an element with value zero then error", () => {
@@ -174,17 +174,17 @@ describe('Exponentiation method validations', () => {
 		expect(() => element.exponentiate(null)).toThrow(NullPointerError);
 	});
 
-	test("Test inverse of one equals one", () => {
+	test("Test invert one equals one", () => {
 		const one: GqElement = group.identity;
-		const inverse = one.inverse();
+		const inverse = one.invert();
 		expect(one.equals(inverse)).toBe(true);
 	});
 
-	test("Test inverse", () => {
+	test("Test invert", () => {
 		for (let i = 1; i < group.q.intValue(); i++) {
 			const exponent: ZqElement = ZqElement.create(i, ZqGroup.sameOrderAs(group));
 			const element: GqElement = group.generator.exponentiate(exponent);
-			expect(group.identity.equals(element.multiply(element.inverse()))).toBe(true);
+			expect(group.identity.equals(element.multiply(element.invert()))).toBe(true);
 		}
 	});
 

@@ -128,3 +128,26 @@ describe("Method 'multiModExp' validations", () => {
 		expect(() => BigIntegerOperations.multiModExp(bases, [...exponents, FIVE], SEVEN)).toThrow(IllegalArgumentError);
 	});
 });
+
+describe("Method 'modInvert' validations", () => {
+	test("modInvert", () => {
+		expect(ONE.equals(BigIntegerOperations.modInvert(ONE, SEVEN))).toBe(true);
+		expect(FIVE.equals(BigIntegerOperations.modInvert(THREE, SEVEN))).toBe(true);
+	})
+
+	test("modInvert null arguments", () => {
+		expect(() => BigIntegerOperations.modInvert(null, SEVEN)).toThrow(NullPointerError);
+		expect(() => BigIntegerOperations.modInvert(ONE, null)).toThrow(NullPointerError);
+	})
+
+	test("modInvert invalid modulus", () => {
+		expect(() => BigIntegerOperations.modInvert(TWO, ONE)).toThrow(IllegalArgumentError);
+		expect(() => BigIntegerOperations.modInvert(TWO, ZERO)).toThrow(IllegalArgumentError);
+		expect(() => BigIntegerOperations.modInvert(TWO, MINUS_ONE)).toThrow(IllegalArgumentError);
+	})
+
+	test("modInvert non invertible element", () => {
+		expect(() => BigIntegerOperations.modInvert(TWO, SIX)).toThrow(IllegalArgumentError);
+		expect(() => BigIntegerOperations.modInvert(THREE, SIX)).toThrow(IllegalArgumentError);
+	})
+})

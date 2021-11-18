@@ -83,10 +83,6 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 			BigIntegerOperations.modExponentiate(value, this.qInternal, this.pInternal).compareTo(BigInteger.ONE) == 0;
 	}
 
-	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {
-		return this.q.equals(other.q);
-	}
-
 	public equals(o: GqGroup): boolean {
 		if (this == o) {
 			return true;
@@ -96,6 +92,10 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 		}
 
 		return this.pInternal.equals(o.pInternal) && this.qInternal.equals(o.qInternal) && this.generatorInternal.value.equals(o.generatorInternal.value);
+	}
+
+	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {
+		return this.q.equals(other.q);
 	}
 
 }

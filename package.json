@@ -24,6 +24,7 @@
 	},
 	"dependencies": {
 		"@types/jsbn": "^1.2.29",
-		"jsbn": "^1.1.0"
+		"jsbn": "^1.1.0",
+		"js-base64": "^3.6.1"
 	}
 }

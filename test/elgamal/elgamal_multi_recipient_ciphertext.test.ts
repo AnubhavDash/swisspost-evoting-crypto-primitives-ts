@@ -1,0 +1,196 @@
+import {BigInteger} from "jsbn";
+import {GqGroup} from "../../src/math/gq_group";
+import {GqElement} from "../../src/math/gq_element";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {GqGroupGenerator} from "../tools/gq_group_generator";
+import {ElGamalMultiRecipientCiphertext} from "../../src/elgamal/elgamal_multi_recipient_ciphertext";
+import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
+import {ElGamalMultiRecipientMessage} from "../../src/elgamal/elgamal_multi_recipient_message";
+import {ZqElement} from "../../src/math/zq_element";
+import {RandomService} from "../../src/math/random_service";
+import {ZqGroup} from "../../src/math/zq_group";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+
+let gqGroup: GqGroup;
+let generator: GqGroupGenerator;
+const randomService: RandomService = new RandomService();
+
+const NUM_RECIPIENTS: number = 10;
+const PUBLIC_KEY_SIZE: number = 10;
+
+function initializeTest() {
+	const p: BigInteger = new BigInteger("23");
+	const q: BigInteger = new BigInteger("11");
+	const g: BigInteger = new BigInteger("2");
+
+	gqGroup = new GqGroup(p, q, g);
+	generator = new GqGroupGenerator(gqGroup);
+}
+
+beforeEach(() => {
+	initializeTest();
+});
+
+describe("Get a ciphertext", () => {
+	describe('with invalid parameters', () => {
+		interface InvalidArgument {
+			message: ElGamalMultiRecipientMessage;
+			exponent: ZqElement;
+			publicKey: ElGamalMultiRecipientPublicKey
+			exception: Error;
+		}
+
+		function createInvalidArgumentsProvider(): InvalidArgument[] {
+
+			initializeTest();
+			// Valid parameters
+			const validMessage: ElGamalMultiRecipientMessage = generateRandomMessage();
+			const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
+			const validExponent: ZqElement = ZqElement.create(randomService.genRandomInteger(zqGroup.q), zqGroup);
+			const validPK: ElGamalMultiRecipientPublicKey = generateRandomPublicKey(randomService.nextInt(PUBLIC_KEY_SIZE) + 1);
+
+			// Invalid parameters
+			const otherP: BigInteger = new BigInteger("47");
+			const otherQ: BigInteger = new BigInteger("23");
+			const otherG: BigInteger = new BigInteger("2");
+			const otherGroup: GqGroup = new GqGroup(otherP, otherQ, otherG);
+			const otherZqGroup: ZqGroup = ZqGroup.sameOrderAs(otherGroup);
+			const otherGroupExponent: ZqElement = ZqElement.create(randomService.genRandomInteger(otherZqGroup.q), otherZqGroup);
+			const otherGroupPublicKey: ElGamalMultiRecipientPublicKey = generateRandomPublicKey(randomService.nextInt(PUBLIC_KEY_SIZE) + 1, otherGroup);
+			const tooShortPK: ElGamalMultiRecipientPublicKey = generateRandomPublicKey(NUM_RECIPIENTS - 1);
+
+			return [
+				{message: null, exponent: validExponent, publicKey: validPK, exception: new NullPointerError()},
+				{message: validMessage, exponent: null, publicKey: validPK, exception: new NullPointerError()},
+				{message: validMessage, exponent: validExponent, publicKey: null, exception: new NullPointerError()},
+				{
+					message: validMessage,
+					exponent: otherGroupExponent,
+					publicKey: validPK,
+					exception: new IllegalArgumentError("Exponent and message groups must be of the same order.")
+				},
+				{
+					message: validMessage,
+					exponent: validExponent,
+					publicKey: otherGroupPublicKey,
+					exception: new IllegalArgumentError("Message and public key must belong to the same group.")
+				},
+				{
+					message: validMessage,
+					exponent: validExponent,
+					publicKey: tooShortPK,
+					exception: new IllegalArgumentError("There cannot be more message elements than public key elements.")
+				}
+			]
+		}
+
+		test.each(createInvalidArgumentsProvider())("throws $exception", ({message, exponent, publicKey, exception}) => {
+			expect(() => ElGamalMultiRecipientCiphertext.getCiphertext(message, exponent, publicKey)).toThrow(exception);
+		});
+	});
+});
+
+describe("Get a ciphertext", () => {
+	let validPK: ElGamalMultiRecipientPublicKey;
+	beforeEach(() => {
+		validPK = generateRandomPublicKey(PUBLIC_KEY_SIZE);
+	});
+
+	test("when identity randomness with no compression and identity message elements then gamma is generator and ciphertext is publicKey", () => {
+		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
+		const one: ZqElement = ZqElement.create(BigInteger.ONE, zqGroup);
+		const onesMessage: ElGamalMultiRecipientMessage = generateMessage(gqGroup.identity);
+
+		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(onesMessage, one, validPK);
+
+		expect(gqGroup.generator.equals(ciphertext.gamma)).toBe(true);
+		expect(validPK.stream().every((keyElement, index) => keyElement.equals(ciphertext.get(index)))).toBe(true);
+	});
+
+	test("fewer messages than keys with identity randomness and identity message elements then compression", () => {
+		const nMessages: number = NUM_RECIPIENTS / 2;
+		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
+		const oneExponent: ZqElement = ZqElement.create(BigInteger.ONE, zqGroup);
+		const smallOneMessage: ElGamalMultiRecipientMessage = generateMessage(GqElement.create(BigInteger.ONE, gqGroup), nMessages);
+		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(smallOneMessage, oneExponent, validPK);
+
+		// With a exponent of one and message of ones, the ciphertext phis is just the public key
+		const keyElements = validPK.stream().slice(0, nMessages - 1); // limit to nMessages -1
+		const phisElements = ciphertext.stream().slice(1); // skip gamma
+		expect(keyElements.every((keyElement, index) => keyElement.equals(phisElements[index]))).toBe(true);
+
+		// Ciphertext last element equals the compressed last elements of the key
+		const compressedKey: GqElement = validPK.stream().slice(nMessages - 1)
+				.reduce((compressed: GqElement, currentValue: GqElement) => compressed.multiply(currentValue));
+		expect(compressedKey.equals(ciphertext.get(nMessages - 1))).toBe(true);
+	});
+
+	test("when zero exponent gives message", () => {
+		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
+		const zeroExponent: ZqElement = ZqElement.create(BigInteger.ZERO, zqGroup);
+		const validMessage: ElGamalMultiRecipientMessage = generateRandomMessage();
+		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(validMessage, zeroExponent, validPK);
+
+		const messageElements = validMessage.stream();
+		const phisElements = ciphertext.stream().slice(1); // skip gamma
+		expect(messageElements.every((messageElement, index) => messageElement.equals(phisElements[index]))).toBe(true);
+
+		expect(gqGroup.identity.equals(ciphertext.gamma)).toBe(true);
+	});
+
+	test("with specific values", () => {
+		const group: GqGroup = new GqGroup(new BigInteger("11"), new BigInteger("5"), new BigInteger("3"));
+		const message: ElGamalMultiRecipientMessage =
+			new ElGamalMultiRecipientMessage([
+					GqElement.create(new BigInteger("4"), group),
+					GqElement.create(new BigInteger("5"), group)
+			]);
+		const exponent: ZqElement = ZqElement.create(new BigInteger("2"), ZqGroup.sameOrderAs(group));
+		const publicKey: ElGamalMultiRecipientPublicKey =
+			new ElGamalMultiRecipientPublicKey([
+					GqElement.create(new BigInteger("5"), group),
+					GqElement.create(new BigInteger("9"), group)
+			]);
+		const ciphertext: ElGamalMultiRecipientCiphertext =
+			ElGamalMultiRecipientCiphertext.create(
+				GqElement.create(new BigInteger("9"), group),
+				[GqElement.create(BigInteger.ONE, group),
+					GqElement.create(new BigInteger("9"), group)]
+			);
+
+		expect(ciphertext.equals(ElGamalMultiRecipientCiphertext.getCiphertext(message, exponent, publicKey))).toBe(true);
+	});
+});
+
+
+function generateRandomMessage(): ElGamalMultiRecipientMessage {
+	const messageElements: GqElement[] = [];
+	for (let i = 0; i < NUM_RECIPIENTS; i++) {
+		messageElements.push(generator.genMember());
+	}
+	return new ElGamalMultiRecipientMessage(messageElements);
+}
+
+function generateMessage(element: GqElement, nMessages?: number): ElGamalMultiRecipientMessage {
+	let numberOfMessages = NUM_RECIPIENTS;
+	if (nMessages) {
+		numberOfMessages = nMessages;
+	}
+	const messageElements: GqElement[] = [];
+	for (let i = 0; i < numberOfMessages; i++) {
+		messageElements.push(element);
+	}
+	return new ElGamalMultiRecipientMessage(messageElements);
+}
+
+function generateRandomPublicKey(length: number, gqGroup?: GqGroup): ElGamalMultiRecipientPublicKey {
+	let generatorInternal: GqGroupGenerator = generator;
+	if (gqGroup) {
+		generatorInternal = new GqGroupGenerator(gqGroup);
+	}
+	const keyElements: GqElement[] = [];
+	for (let i = 0; i < length; i++) {
+		keyElements.push(generatorInternal.genMember());
+	}
+	return new ElGamalMultiRecipientPublicKey(keyElements);
+}

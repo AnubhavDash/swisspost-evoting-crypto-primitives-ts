@@ -1,9 +1,10 @@
 import {BigInteger, RandomGenerator} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+import {GqElement} from "../../src/math/gq_element";
 
 export class GqGroupGenerator {
-	private groupInternal: GqGroup;
+	private readonly groupInternal: GqGroup;
 	private readonly randomInternal: RandomGenerator;
 
 	constructor(group: GqGroup) {
@@ -32,6 +33,24 @@ export class GqGroupGenerator {
 			member = randomInteger.modPow(new BigInteger("2"), this.groupInternal.p);
 		} while (member.compareTo(BigInteger.ZERO) <= 0 || member.compareTo(this.groupInternal.p) >= 0);
 		return member;
+	}
+
+	/**
+	 * Generate a GqElement belonging to the group.
+	 */
+	public genMember(): GqElement {
+		return GqElement.create(this.genMemberValue(), this.groupInternal);
+	}
+
+	/**
+	 * Generate a non identity member of the group.
+	 */
+	public genNonIdentityMember(): GqElement {
+		let nonIdentityMember: GqElement;
+		do {
+			nonIdentityMember = this.genMember();
+		} while (nonIdentityMember.equals(this.groupInternal.identity));
+		return nonIdentityMember;
 	}
 
 	private randomBigInteger(bitLength: number): BigInteger {

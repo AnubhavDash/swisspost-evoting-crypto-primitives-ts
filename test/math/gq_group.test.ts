@@ -1,20 +1,20 @@
-import {BigInteger} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {GqElement} from "../../src/math/gq_element";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 
-let p: BigInteger;
-let q: BigInteger;
-let g: BigInteger;
+let p: ImmutableBigInteger;
+let q: ImmutableBigInteger;
+let g: ImmutableBigInteger;
 let smallGroup: GqGroup;
 let smallGroupGenerator: GqGroupGenerator;
 
 beforeAll(() => {
-	p = new BigInteger("23");
-	q = new BigInteger("11");
-	g = new BigInteger("2");
+	p = ImmutableBigInteger.fromNumber(23);
+	q = ImmutableBigInteger.fromNumber(11);
+	g = ImmutableBigInteger.fromNumber(2);
 
 	smallGroup = new GqGroup(p, q, g);
 	smallGroupGenerator = new GqGroupGenerator(smallGroup);
@@ -23,22 +23,22 @@ beforeAll(() => {
 
 describe('Object instantiation validations', () => {
 	test("Create group with non prime p fails", () => {
-		const nonPrime: BigInteger = new BigInteger("22");
+		const nonPrime: ImmutableBigInteger = ImmutableBigInteger.fromNumber(22);
 		expect(() => new GqGroup(nonPrime, q, g)).toThrow(IllegalArgumentError);
 	});
 
 	test("Create group with non prime q fails", () => {
-		const nonPrime: BigInteger = new BigInteger("10");
+		const nonPrime: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
 		expect(() => new GqGroup(p, nonPrime, g)).toThrow(IllegalArgumentError);
 	});
 
 	test("Create group with non safe q fails", () => {
-		const nonSafePrimeQ: BigInteger = new BigInteger("7");
+		const nonSafePrimeQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(7);
 		expect(() => new GqGroup(p, nonSafePrimeQ, g)).toThrow(IllegalArgumentError);
 	});
 
 	test("Create group with non member generator fails", () => {
-		const nonMember: BigInteger = smallGroupGenerator.genNonMemberValue();
+		const nonMember: ImmutableBigInteger = smallGroupGenerator.genNonMemberValue();
 		expect(() => new GqGroup(p, q, nonMember)).toThrow(IllegalArgumentError);
 	});
 });
@@ -46,17 +46,17 @@ describe('Object instantiation validations', () => {
 
 describe('Methods validations', () => {
 	test("Group member returns true for group member", () => {
-		const member: BigInteger = smallGroupGenerator.genMemberValue();
+		const member: ImmutableBigInteger = smallGroupGenerator.genMemberValue();
 		expect(smallGroup.isGroupMember(member)).toBe(true);
 	});
 
 	test("Group member returns false for non group member", () => {
-		const nonMember: BigInteger = smallGroupGenerator.genNonMemberValue();
+		const nonMember: ImmutableBigInteger = smallGroupGenerator.genNonMemberValue();
 		expect(smallGroup.isGroupMember(nonMember)).toBe(false);
 	});
 
 	test("0 is not a group member", () => {
-		expect(smallGroup.isGroupMember(BigInteger.ZERO)).toBe(false);
+		expect(smallGroup.isGroupMember(ImmutableBigInteger.ZERO)).toBe(false);
 	});
 
 	test("P is not a group member", () => {
@@ -68,12 +68,12 @@ describe('Methods validations', () => {
 	});
 
 	test("Get identity element once", () => {
-		const identity: GqElement = GqElement.create(BigInteger.ONE, smallGroup);
+		const identity: GqElement = GqElement.create(ImmutableBigInteger.ONE, smallGroup);
 		expect(identity.equals(smallGroup.identity)).toBe(true);
 	});
 
 	test("Get identity element twice", () => {
-		const identityElement: GqElement = GqElement.create(BigInteger.ONE, smallGroup);
+		const identityElement: GqElement = GqElement.create(ImmutableBigInteger.ONE, smallGroup);
 		const firstIdentity: GqElement = smallGroup.identity;
 		const secondIdentity: GqElement = smallGroup.identity;
 		expect(identityElement.equals(firstIdentity)).toBe(true);

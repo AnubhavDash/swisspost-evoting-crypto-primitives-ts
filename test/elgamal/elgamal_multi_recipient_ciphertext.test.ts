@@ -1,4 +1,3 @@
-import {BigInteger} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {GqElement} from "../../src/math/gq_element";
 import {NullPointerError} from "../../src/error/null_pointer_error";
@@ -10,6 +9,7 @@ import {ZqElement} from "../../src/math/zq_element";
 import {RandomService} from "../../src/math/random_service";
 import {ZqGroup} from "../../src/math/zq_group";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 let gqGroup: GqGroup;
 let generator: GqGroupGenerator;
@@ -19,9 +19,9 @@ const NUM_RECIPIENTS: number = 10;
 const PUBLIC_KEY_SIZE: number = 10;
 
 function initializeTest() {
-	const p: BigInteger = new BigInteger("23");
-	const q: BigInteger = new BigInteger("11");
-	const g: BigInteger = new BigInteger("2");
+	const p: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+	const q: ImmutableBigInteger = ImmutableBigInteger.fromNumber(11);
+	const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 
 	gqGroup = new GqGroup(p, q, g);
 	generator = new GqGroupGenerator(gqGroup);
@@ -50,9 +50,9 @@ describe("Get a ciphertext", () => {
 			const validPK: ElGamalMultiRecipientPublicKey = generateRandomPublicKey(randomService.nextInt(PUBLIC_KEY_SIZE) + 1);
 
 			// Invalid parameters
-			const otherP: BigInteger = new BigInteger("47");
-			const otherQ: BigInteger = new BigInteger("23");
-			const otherG: BigInteger = new BigInteger("2");
+			const otherP: ImmutableBigInteger = ImmutableBigInteger.fromNumber(47);
+			const otherQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+			const otherG: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 			const otherGroup: GqGroup = new GqGroup(otherP, otherQ, otherG);
 			const otherZqGroup: ZqGroup = ZqGroup.sameOrderAs(otherGroup);
 			const otherGroupExponent: ZqElement = ZqElement.create(randomService.genRandomInteger(otherZqGroup.q), otherZqGroup);
@@ -98,7 +98,7 @@ describe("Get a ciphertext", () => {
 
 	test("when identity randomness with no compression and identity message elements then gamma is generator and ciphertext is publicKey", () => {
 		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
-		const one: ZqElement = ZqElement.create(BigInteger.ONE, zqGroup);
+		const one: ZqElement = ZqElement.create(ImmutableBigInteger.ONE, zqGroup);
 		const onesMessage: ElGamalMultiRecipientMessage = generateMessage(gqGroup.identity);
 
 		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(onesMessage, one, validPK);
@@ -110,8 +110,8 @@ describe("Get a ciphertext", () => {
 	test("fewer messages than keys with identity randomness and identity message elements then compression", () => {
 		const nMessages: number = NUM_RECIPIENTS / 2;
 		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
-		const oneExponent: ZqElement = ZqElement.create(BigInteger.ONE, zqGroup);
-		const smallOneMessage: ElGamalMultiRecipientMessage = generateMessage(GqElement.create(BigInteger.ONE, gqGroup), nMessages);
+		const oneExponent: ZqElement = ZqElement.create(ImmutableBigInteger.ONE, zqGroup);
+		const smallOneMessage: ElGamalMultiRecipientMessage = generateMessage(GqElement.create(ImmutableBigInteger.ONE, gqGroup), nMessages);
 		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(smallOneMessage, oneExponent, validPK);
 
 		// With a exponent of one and message of ones, the ciphertext phis is just the public key
@@ -127,7 +127,7 @@ describe("Get a ciphertext", () => {
 
 	test("when zero exponent gives message", () => {
 		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
-		const zeroExponent: ZqElement = ZqElement.create(BigInteger.ZERO, zqGroup);
+		const zeroExponent: ZqElement = ZqElement.create(ImmutableBigInteger.ZERO, zqGroup);
 		const validMessage: ElGamalMultiRecipientMessage = generateRandomMessage();
 		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(validMessage, zeroExponent, validPK);
 
@@ -139,23 +139,23 @@ describe("Get a ciphertext", () => {
 	});
 
 	test("with specific values", () => {
-		const group: GqGroup = new GqGroup(new BigInteger("11"), new BigInteger("5"), new BigInteger("3"));
+		const group: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(11), ImmutableBigInteger.fromNumber(5), ImmutableBigInteger.fromNumber(3));
 		const message: ElGamalMultiRecipientMessage =
 			new ElGamalMultiRecipientMessage([
-					GqElement.create(new BigInteger("4"), group),
-					GqElement.create(new BigInteger("5"), group)
+					GqElement.create(ImmutableBigInteger.fromNumber(4), group),
+					GqElement.create(ImmutableBigInteger.fromNumber(5), group)
 			]);
-		const exponent: ZqElement = ZqElement.create(new BigInteger("2"), ZqGroup.sameOrderAs(group));
+		const exponent: ZqElement = ZqElement.create(ImmutableBigInteger.fromNumber(2), ZqGroup.sameOrderAs(group));
 		const publicKey: ElGamalMultiRecipientPublicKey =
 			new ElGamalMultiRecipientPublicKey([
-					GqElement.create(new BigInteger("5"), group),
-					GqElement.create(new BigInteger("9"), group)
+					GqElement.create(ImmutableBigInteger.fromNumber(5), group),
+					GqElement.create(ImmutableBigInteger.fromNumber(9), group)
 			]);
 		const ciphertext: ElGamalMultiRecipientCiphertext =
 			ElGamalMultiRecipientCiphertext.create(
-				GqElement.create(new BigInteger("9"), group),
-				[GqElement.create(BigInteger.ONE, group),
-					GqElement.create(new BigInteger("9"), group)]
+				GqElement.create(ImmutableBigInteger.fromNumber(9), group),
+				[GqElement.create(ImmutableBigInteger.ONE, group),
+					GqElement.create(ImmutableBigInteger.fromNumber(9), group)]
 			);
 
 		expect(ciphertext.equals(ElGamalMultiRecipientCiphertext.getCiphertext(message, exponent, publicKey))).toBe(true);

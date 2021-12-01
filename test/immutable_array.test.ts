@@ -1,6 +1,6 @@
 import {Hashable} from "../src/hashing/hashable";
 import {ImmutableArray} from "../src/immutable_array";
-import {BigInteger} from "jsbn";
+import {ImmutableBigInteger} from "../src/immutable_big_integer";
 
 test("pushing to original array does not modify immutable array", () => {
 	const array: Hashable[] = ["12", "34"];
@@ -36,12 +36,12 @@ test("using map on immutable array does not modify immutable array", () => {
 });
 
 test("using map on original array does not modify immutable array", () => {
-	const a = new BigInteger("12");
-	const b = new BigInteger("34");
-	const array: BigInteger[] = [a, b];
+	const a = ImmutableBigInteger.fromNumber(12);
+	const b = ImmutableBigInteger.fromNumber(34);
+	const array: ImmutableBigInteger[] = [a, b];
 	const immutableArray = new ImmutableArray(...array);
 
-	array.map(b => b.add(BigInteger.ONE));
+	array.map(b => b.add(ImmutableBigInteger.ONE));
 
 	expect(immutableArray.length).toBe(2);
 	expect(immutableArray.get(0)).toEqual(a);

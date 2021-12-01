@@ -1,5 +1,5 @@
-import {BigInteger} from "jsbn";
 import {GroupElement} from "./group_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 /**
  * Representation of a mathematical group.
@@ -16,7 +16,7 @@ export interface MathematicalGroup<G extends MathematicalGroup<G>> {
 	 * @param value group element to check.
 	 * @return true if the value is a member of the group and false otherwise.
 	 */
-	isGroupMember(value: BigInteger): boolean;
+	isGroupMember(value: ImmutableBigInteger): boolean;
 
 	/**
 	 * Returns the identity element of the group.
@@ -26,7 +26,7 @@ export interface MathematicalGroup<G extends MathematicalGroup<G>> {
 	/**
 	 * Returns the q parameter, which is the order of the group.
 	 */
-	q: BigInteger;
+	q: ImmutableBigInteger;
 
 	/**
 	 * Compares mathematical groups based on their order.

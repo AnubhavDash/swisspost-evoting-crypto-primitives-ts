@@ -1,8 +1,8 @@
-import {BigInteger} from "jsbn";
 import {GroupElement} from "./group_element";
 import {ZqGroup} from "./zq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 
 /**
@@ -14,7 +14,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 
 	// Private constructor without input validation. Used only for operations that provide a mathematical guarantee that the element is within the
 	// group (such as multiplying two elements of the same group).
-	private constructor(value: BigInteger, group: ZqGroup) {
+	private constructor(value: ImmutableBigInteger, group: ZqGroup) {
 		super(value, group);
 	}
 
@@ -25,13 +25,13 @@ export class ZqElement extends GroupElement<ZqGroup> {
 	 * @param group the {@link ZqGroup} to which this element belongs.
 	 * @return a new ZqElement with the specified value in the given group.
 	 */
-	public static create(value: BigInteger | number, group: ZqGroup): ZqElement {
+	public static create(value: ImmutableBigInteger | number, group: ZqGroup): ZqElement {
 		checkNotNull(value);
 		checkNotNull(group);
 
-		let val: BigInteger;
+		let val: ImmutableBigInteger;
 		if (typeof value === "number") {
-			val = new BigInteger(value.toString());
+			val = ImmutableBigInteger.fromNumber(value);
 		} else {
 			val = value;
 		}
@@ -50,7 +50,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 		checkNotNull(other);
 		checkArgument(this.group.equals(other.group));
 
-		const result: BigInteger = this.value.add(other.value).mod(this.group.q);
+		const result: ImmutableBigInteger = this.value.add(other.value).mod(this.group.q);
 		return new ZqElement(result, this.group);
 	}
 
@@ -64,7 +64,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 		checkNotNull(other);
 		checkArgument(this.group.equals(other.group));
 
-		const result: BigInteger = this.value.subtract(other.value).mod(this.group.q);
+		const result: ImmutableBigInteger = this.value.subtract(other.value).mod(this.group.q);
 		return new ZqElement(result, this.group);
 	}
 
@@ -75,7 +75,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 	 * @return <code>(this * other) mod q</code>.
 	 */
 	public multiply(other: ZqElement): ZqElement {
-		const resultValue: BigInteger = BigIntegerOperations.modMultiply(this.value, other.value, this.group.q);
+		const resultValue: ImmutableBigInteger = BigIntegerOperations.modMultiply(this.value, other.value, this.group.q);
 		return new ZqElement(resultValue, this.group);
 	}
 
@@ -85,11 +85,11 @@ export class ZqElement extends GroupElement<ZqGroup> {
 	 * @param exponent the exponent. It must be non null and non negative.
 	 * @return <code>(this ^ exponent) mod q</code>.
 	 */
-	public exponentiate(exponent: BigInteger): ZqElement {
+	public exponentiate(exponent: ImmutableBigInteger): ZqElement {
 		checkNotNull(exponent);
-		checkArgument(exponent.compareTo(BigInteger.ZERO) >= 0, "The exponent must be positive.");
+		checkArgument(exponent.compareTo(ImmutableBigInteger.ZERO) >= 0, "The exponent must be positive.");
 
-		const result: BigInteger = BigIntegerOperations.modExponentiate(this.value, exponent, this.group.q);
+		const result: ImmutableBigInteger = BigIntegerOperations.modExponentiate(this.value, exponent, this.group.q);
 		return new ZqElement(result, this.group);
 	}
 

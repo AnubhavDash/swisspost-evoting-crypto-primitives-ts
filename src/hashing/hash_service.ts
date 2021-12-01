@@ -1,11 +1,11 @@
 import {MessageDigest} from "./message_digest";
 import {Hashable} from "./hashable";
-import {BigInteger} from "jsbn";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableArray} from "../immutable_array";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {concat} from "../arrays";
 import {integerToByteArray, stringToByteArray} from "../conversions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 export class HashService {
 
@@ -49,8 +49,8 @@ export class HashService {
 			return this.messageDigest.digest(w);
 		} else if (typeof w === "string") {
 			return this.messageDigest.digest(stringToByteArray(w));
-		} else if (w instanceof BigInteger) {
-			checkArgument(w.compareTo(BigInteger.ZERO) >= 0);
+		} else if (w instanceof ImmutableBigInteger) {
+			checkArgument(w.compareTo(ImmutableBigInteger.ZERO) >= 0);
 			return this.messageDigest.digest(integerToByteArray(w));
 		} else {
 			checkArgument(w.length !== 0, "Cannot hash an empty array.");

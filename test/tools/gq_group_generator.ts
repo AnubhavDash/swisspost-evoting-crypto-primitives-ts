@@ -1,7 +1,8 @@
-import {BigInteger, RandomGenerator} from "jsbn";
+import {RandomGenerator} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 import {GqElement} from "../../src/math/gq_element";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 export class GqGroupGenerator {
 	private readonly groupInternal: GqGroup;
@@ -15,23 +16,23 @@ export class GqGroupGenerator {
 	/**
 	 * Generate a BigInteger value that does not belong to the group.
 	 */
-	public genNonMemberValue(): BigInteger {
-		let nonMember: BigInteger;
+	public genNonMemberValue(): ImmutableBigInteger {
+		let nonMember: ImmutableBigInteger;
 		do {
 			nonMember = this.randomBigInteger(this.groupInternal.p.bitLength());
-		} while (nonMember.compareTo(BigInteger.ZERO) <= 0 || nonMember.compareTo(this.groupInternal.p) >= 0 || this.groupInternal.isGroupMember(nonMember));
+		} while (nonMember.compareTo(ImmutableBigInteger.ZERO) <= 0 || nonMember.compareTo(this.groupInternal.p) >= 0 || this.groupInternal.isGroupMember(nonMember));
 		return nonMember;
 	}
 
 	/**
 	 * Generate a BigInteger value that belongs to the group.
 	 */
-	public genMemberValue(): BigInteger {
-		let member: BigInteger;
+	public genMemberValue(): ImmutableBigInteger {
+		let member: ImmutableBigInteger;
 		do {
-			const randomInteger: BigInteger = this.randomBigInteger(this.groupInternal.p.bitLength());
-			member = randomInteger.modPow(new BigInteger("2"), this.groupInternal.p);
-		} while (member.compareTo(BigInteger.ZERO) <= 0 || member.compareTo(this.groupInternal.p) >= 0);
+			const randomInteger: ImmutableBigInteger = this.randomBigInteger(this.groupInternal.p.bitLength());
+			member = randomInteger.modPow(ImmutableBigInteger.fromNumber(2), this.groupInternal.p);
+		} while (member.compareTo(ImmutableBigInteger.ZERO) <= 0 || member.compareTo(this.groupInternal.p) >= 0);
 		return member;
 	}
 
@@ -53,7 +54,7 @@ export class GqGroupGenerator {
 		return nonIdentityMember;
 	}
 
-	private randomBigInteger(bitLength: number): BigInteger {
-		return new BigInteger(bitLength, this.randomInternal);
+	private randomBigInteger(bitLength: number): ImmutableBigInteger {
+		return ImmutableBigInteger.random(bitLength, this.randomInternal);
 	}
 }

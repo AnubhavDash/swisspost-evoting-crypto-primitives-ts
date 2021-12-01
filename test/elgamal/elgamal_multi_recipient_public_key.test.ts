@@ -1,4 +1,3 @@
-import {BigInteger} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {GqElement} from "../../src/math/gq_element";
 import {NullPointerError} from "../../src/error/null_pointer_error";
@@ -6,6 +5,7 @@ import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
 import {RandomService} from "../../src/math/random_service";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 let generator: GqGroupGenerator;
 const randomService: RandomService = new RandomService();
@@ -13,9 +13,9 @@ const randomService: RandomService = new RandomService();
 const PUBLIC_KEY_SIZE: number = 10;
 
 function initializeGenerator() {
-	const p: BigInteger = new BigInteger("23");
-	const q: BigInteger = new BigInteger("11");
-	const g: BigInteger = new BigInteger("2");
+	const p: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+	const q: ImmutableBigInteger = ImmutableBigInteger.fromNumber(11);
+	const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 
 	const gqGroup = new GqGroup(p, q, g);
 	generator = new GqGroupGenerator(gqGroup);
@@ -57,9 +57,9 @@ describe("A multi-recipient public key", () => {
 			keyElementsSecondNull.push(generator.genMember());
 			keyElementsSecondNull.push(null);
 
-			const otherP: BigInteger = new BigInteger("47");
-			const otherQ: BigInteger = new BigInteger("23");
-			const otherG: BigInteger = new BigInteger("2");
+			const otherP: ImmutableBigInteger = ImmutableBigInteger.fromNumber(47);
+			const otherQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+			const otherG: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 			const otherGroup: GqGroup = new GqGroup(otherP, otherQ, otherG);
 
 			const keyElementsDifferentGroups: GqElement[] = [];

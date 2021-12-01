@@ -5,7 +5,7 @@ import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 import {IllegalStateError} from "../src/error/illegal_state_error";
 import {RandomService} from "../src/math/random_service";
 import {TestValuedElement} from "./tools/math/test_valued_element";
-import {BigInteger} from "jsbn";
+import {ImmutableBigInteger} from "../src/immutable_big_integer";
 
 describe("GroupVector method validations", () => {
 	test("of with valid parameters", () => {
@@ -100,9 +100,9 @@ describe("GroupVector method validations", () => {
 
 	test("from with three elements with same property are all equal and different property not equal", () => {
 		const group: TestGroup = new TestGroup();
-		const first: TestValuedElement = new TestValuedElement(BigInteger.ONE, group);
-		const second: TestValuedElement = new TestValuedElement(new BigInteger("2"), group);
-		const third: TestValuedElement = new TestValuedElement(new BigInteger("3"), group);
+		const first: TestValuedElement = new TestValuedElement(ImmutableBigInteger.ONE, group);
+		const second: TestValuedElement = new TestValuedElement(ImmutableBigInteger.fromNumber(2), group);
+		const third: TestValuedElement = new TestValuedElement(ImmutableBigInteger.fromNumber(3), group);
 
 		const vector: GroupVector<TestValuedElement, TestGroup> = GroupVector.from([first, second, third]);
 		expect(vector.elements.every(e => vector.elements[0].value.equals(e.value))).toBe(false);

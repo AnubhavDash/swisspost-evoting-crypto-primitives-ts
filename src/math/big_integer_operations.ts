@@ -1,5 +1,5 @@
-import {BigInteger} from "jsbn";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 export class BigIntegerOperations {
 
@@ -13,45 +13,33 @@ export class BigIntegerOperations {
 	 * @param modulus the modulus &gt; 1
 	 * @return the product n1 &times; n2 mod modulus
 	 */
-	static modMultiply(n1: BigInteger, n2: BigInteger, modulus: BigInteger): BigInteger {
+	static modMultiply(n1: ImmutableBigInteger, n2: ImmutableBigInteger, modulus: ImmutableBigInteger): ImmutableBigInteger {
 		checkNotNull(n1);
 		checkNotNull(n2);
 		checkNotNull(modulus);
-		checkArgument(modulus.compareTo(BigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
+		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
 
 		return n1.multiply(n2).mod(modulus);
 	}
 
 	/**
-	 * Exponentiates a {@link BigInteger} by another and take the modulus. If the exponent is negative, base and modulus must be relatively prime.
+	 * Exponentiates an {@link ImmutableBigInteger} by another and take the modulus. If the exponent is negative, base and modulus must be relatively prime.
 	 *
 	 * @param base     the base
 	 * @param exponent the exponent
 	 * @param modulus  the modulus &gt; 1
 	 * @return the power base<sup>exponent</sup> mod modulus
 	 */
-	static modExponentiate(base: BigInteger, exponent: BigInteger, modulus: BigInteger) {
+	static modExponentiate(base: ImmutableBigInteger, exponent: ImmutableBigInteger, modulus: ImmutableBigInteger): ImmutableBigInteger {
 		checkNotNull(base);
 		checkNotNull(exponent);
 		checkNotNull(modulus);
-		checkArgument(exponent.compareTo(BigInteger.ZERO) >= 0 || base.gcd(modulus).equals(BigInteger.ONE),
+		checkArgument(exponent.compareTo(ImmutableBigInteger.ZERO) >= 0 || base.gcd(modulus).equals(ImmutableBigInteger.ONE),
 			"When the exponent is negative, base and modulus must be relatively prime");
-		checkArgument(modulus.compareTo(BigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
+		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
+		checkArgument(modulus.testBit(0), "The modulus must be odd");
 
-		// Handle negative base and base >= modulus
-		let b: BigInteger;
-		b = base.signum() < 0 || base.compareTo(modulus) >= 0 ? base.mod(modulus) : base;
-
-		// Handle negative exponent
-		let e: BigInteger;
-		if (exponent.signum() < 0) {
-			e = exponent.negate();
-			b = b.modInverse(modulus);
-		} else {
-			e = exponent;
-		}
-
-		return b.modPow(e, modulus);
+		return base.modPow(exponent, modulus);
 	}
 
 	/**
@@ -63,27 +51,27 @@ export class BigIntegerOperations {
 	 * @param modulus   the modulus &gt; 1
 	 * @return the product of the powers b[0]^e[0] * b[1]^e[1] * ... * b[n-1]^e[n-1] mod modulus
 	 */
-	public static multiModExp(bases: BigInteger[], exponents: BigInteger[], modulus: BigInteger): BigInteger {
+	public static multiModExp(bases: ImmutableBigInteger[], exponents: ImmutableBigInteger[], modulus: ImmutableBigInteger): ImmutableBigInteger {
 		checkNotNull(bases);
 		checkArgument(bases.every((e) => e != null), "Elements must not contain nulls");
-		const basesCopy: BigInteger[] = [...bases];
+		const basesCopy: ImmutableBigInteger[] = [...bases];
 		checkArgument(basesCopy.length > 0, "Bases must be non empty.");
 
 		checkNotNull(exponents);
 		checkArgument(exponents.every((e) => e != null), "Elements must not contain nulls");
-		const exponentsCopy: BigInteger[] = [...exponents];
+		const exponentsCopy: ImmutableBigInteger[] = [...exponents];
 
 		// The next check assures also that exponentsCopy is not empty
 		checkArgument(basesCopy.length == exponentsCopy.length, "Bases and exponents must have the same size");
 		checkNotNull(modulus);
-		checkArgument(modulus.compareTo(BigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
+		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
 
-		const modExps: BigInteger[] = [];
+		const modExps: ImmutableBigInteger[] = [];
 		for (let i = 0; i < basesCopy.length; i++) {
 			modExps[i] = BigIntegerOperations.modExponentiate(basesCopy[i], exponents[i], modulus)
 		}
-		const reducer = (accumulator: BigInteger, currentValue: BigInteger) => BigIntegerOperations.modMultiply(accumulator, currentValue, modulus);
-		return modExps.reduce(reducer, BigInteger.ONE);
+		const reducer = (accumulator: ImmutableBigInteger, currentValue: ImmutableBigInteger) => BigIntegerOperations.modMultiply(accumulator, currentValue, modulus);
+		return modExps.reduce(reducer, ImmutableBigInteger.ONE);
 	}
 
 	/**
@@ -93,11 +81,11 @@ export class BigIntegerOperations {
 	 * @param modulus the modulus &gt; 1
 	 * @return n<sup>-1</sup> mod modulus
 	 */
-	public static modInvert(n: BigInteger, modulus: BigInteger): BigInteger {
+	public static modInvert(n: ImmutableBigInteger, modulus: ImmutableBigInteger): ImmutableBigInteger {
 		checkNotNull(n);
 		checkNotNull(modulus);
-		checkArgument(modulus.compareTo(BigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
-		checkArgument(n.gcd(modulus).equals(BigInteger.ONE), "The number to be inverted must be relatively prime to the modulus.")
+		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
+		checkArgument(n.gcd(modulus).equals(ImmutableBigInteger.ONE), "The number to be inverted must be relatively prime to the modulus.")
 
 		return n.modInverse(modulus);
 	}

@@ -1,6 +1,6 @@
-import {BigInteger} from "jsbn";
 import {MathematicalGroup} from "./mathematical_group";
 import {GroupVectorElement} from "../group_vector_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 /**
  * Representation of a mathematical group element.
@@ -11,10 +11,10 @@ import {GroupVectorElement} from "../group_vector_element";
  */
 export abstract class GroupElement<G extends MathematicalGroup<G>> implements GroupVectorElement<G> {
 
-	protected readonly valueInternal: BigInteger;
+	protected readonly valueInternal: ImmutableBigInteger;
 	protected readonly groupInternal: G;
 
-	protected constructor(value: BigInteger, group: G) {
+	protected constructor(value: ImmutableBigInteger, group: G) {
 		this.valueInternal = value;
 		this.groupInternal = group;
 	}
@@ -24,7 +24,7 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> implements Gr
 	 *
 	 * @return element value.
 	 */
-	get value(): BigInteger {
+	get value(): ImmutableBigInteger {
 		return this.valueInternal;
 	}
 

@@ -1,9 +1,9 @@
-import {BigInteger} from "jsbn";
 import {GroupElement} from "./group_element";
 import {GqGroup} from "./gq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 
 /**
@@ -15,7 +15,7 @@ export class GqElement extends GroupElement<GqGroup> {
 
 	// Private constructor without input validation. Used only for operations that provide a mathematical guarantee that the element is within the
 	// group (such as multiplying two elements of the same group).
-	private constructor(value: BigInteger, group: GqGroup) {
+	private constructor(value: ImmutableBigInteger, group: GqGroup) {
 		super(value, group);
 	}
 
@@ -26,7 +26,7 @@ export class GqElement extends GroupElement<GqGroup> {
 	 * @param group the {@link GqGroup} to which this element belongs.
 	 * @return a new GqElement with the specified value in the given group
 	 */
-	public static create(value: BigInteger, group: GqGroup) {
+	public static create(value: ImmutableBigInteger, group: GqGroup) {
 		checkNotNull(value);
 		checkNotNull(group);
 		checkArgument(
@@ -47,7 +47,7 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(other);
 		checkArgument(this.group.equals(other.group));
 
-		const resultValue: BigInteger = BigIntegerOperations.modMultiply(this.value, other.value, this.group.p);
+		const resultValue: ImmutableBigInteger = BigIntegerOperations.modMultiply(this.value, other.value, this.group.p);
 		return new GqElement(resultValue, this.group);
 	}
 
@@ -62,7 +62,7 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(exponent);
 		checkArgument(this.isOfSameOrderGroup(exponent));
 
-		const valueExponentiated: BigInteger = BigIntegerOperations.modExponentiate(this.value, exponent.value, this.group.p);
+		const valueExponentiated: ImmutableBigInteger = BigIntegerOperations.modExponentiate(this.value, exponent.value, this.group.p);
 		return new GqElement(valueExponentiated, this.group);
 	}
 
@@ -71,7 +71,7 @@ export class GqElement extends GroupElement<GqGroup> {
 	}
 
 	public invert(): GqElement {
-		const invertedValue: BigInteger = BigIntegerOperations.modInvert(this.value, this.group.p);
+		const invertedValue: ImmutableBigInteger = BigIntegerOperations.modInvert(this.value, this.group.p);
 		return new GqElement(invertedValue, this.group);
 	}
 }

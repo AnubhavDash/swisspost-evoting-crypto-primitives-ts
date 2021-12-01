@@ -1,6 +1,6 @@
-import {BigInteger} from "jsbn";
 import {checkArgument, checkNotNull} from "./validation/preconditions";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
+import {ImmutableBigInteger} from "./immutable_big_integer";
 
 /**
  * Converts a string to a byte array representation as {@link Uint8Array}.
@@ -15,14 +15,14 @@ export function stringToByteArray(s: string): ImmutableUint8Array {
 }
 
 /**
- * Converts a BigInteger to a byte array representation.
+ * Converts an ImmutableBigInteger to a byte array representation.
  *
  * @param x the positive BigInteger to convert.
  * @return the byte array representation of this BigInteger as {@link Uint8Array}.
  */
-export function integerToByteArray(x: BigInteger): ImmutableUint8Array {
+export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array {
 	checkNotNull(x);
-	checkArgument(x.compareTo(BigInteger.ZERO) >= 0);
+	checkArgument(x.compareTo(ImmutableBigInteger.ZERO) >= 0);
 
 	const twosComplement = x.toByteArray();
 	let result: ImmutableUint8Array;
@@ -39,13 +39,13 @@ export function integerToByteArray(x: BigInteger): ImmutableUint8Array {
 /**
  * Converts a byte array to its BigInteger equivalent.
  * <p>
- * Uses the BigInteger implementation of the byte array to integer transformation, which is equivalent to the specification of
+ * Uses the ImmutableBigInteger implementation of the byte array to integer transformation, which is equivalent to the specification of
  * ByteArrayToInteger.
  *
  * @param bytes B, the byte array to convert. Must be non-null and non-empty.
- * @return a BigInteger corresponding to the provided byte array representation.
+ * @return a ImmutableBigInteger corresponding to the provided byte array representation.
  */
-export function byteArrayToInteger(bytes: ImmutableUint8Array): BigInteger {
+export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInteger {
 	checkNotNull(bytes);
 	checkArgument(bytes.length > 0, "The byte array to convert must be non-empty.");
 
@@ -55,5 +55,5 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): BigInteger {
 		x = 256 * x + bytes.get(i);
 	}
 
-	return new BigInteger(x.toString());
+	return ImmutableBigInteger.fromNumber(x);
 }

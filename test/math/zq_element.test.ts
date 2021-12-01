@@ -1,20 +1,20 @@
-import {BigInteger} from "jsbn";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 
 let smallQGroup: ZqGroup;
 let largeQGroup: ZqGroup;
-let smallQGroupMember: BigInteger;
-let largeQGroupMember: BigInteger;
+let smallQGroupMember: ImmutableBigInteger;
+let largeQGroupMember: ImmutableBigInteger;
 
 beforeAll(() => {
-	smallQGroup = new ZqGroup(new BigInteger("11"));
-	smallQGroupMember = new BigInteger("2")
+	smallQGroup = new ZqGroup(ImmutableBigInteger.fromNumber(11));
+	smallQGroupMember = ImmutableBigInteger.fromNumber(2)
 
-	largeQGroup = new ZqGroup(new BigInteger(
+	largeQGroup = new ZqGroup(ImmutableBigInteger.fromString(
 		"12939396283335421049921068858211433233126495514407886569514225839757682339812461790679331327844644602883220990119774411868903477"
 		+
 		"19850970560112206096787622837469088478251583519395743196778894805821282742465329909275399786894625491980847224803685372266"
@@ -26,7 +26,7 @@ beforeAll(() => {
 		"05714250940923155511355580701633572104273292197035454235983393288056275740012167103086634201440132309660110514958956970530"
 		+ "3"));
 
-	largeQGroupMember = new BigInteger(
+	largeQGroupMember = ImmutableBigInteger.fromString(
 		"23337993065784550228812110720552652305178266477392633588884900695706615523553977368516877521940228584865573144621632575456086035"
 		+
 		"44011891370789571610936664154174680840991717947829295213927339653106002172998547312136859057411022087014982249515151970621"
@@ -46,33 +46,33 @@ describe('Object creation validations', () => {
 	});
 
 	test("Given null group and valid value when attempt to create exponent then exception", () => {
-		expect(() => ZqElement.create(new BigInteger("10"), null)).toThrow(NullPointerError);
+		expect(() => ZqElement.create(ImmutableBigInteger.fromNumber(10), null)).toThrow(NullPointerError);
 	});
 
 	test("Given a non random exponent value less than q get exponent value", () => {
-		const exponentValue: BigInteger = BigInteger.ONE;
+		const exponentValue: ImmutableBigInteger = ImmutableBigInteger.ONE;
 		const exponent: ZqElement = ZqElement.create(exponentValue, smallQGroup);
 		expect(exponentValue.equals(exponent.value)).toBe(true);
 	});
 
 	test("Given a negative value should throw", () => {
-		const value: BigInteger = new BigInteger("-1");
+		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
 		expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
 	});
 
 	test("Given a value equal to q should throw", () => {
-		const value: BigInteger = smallQGroup.q;
+		const value: ImmutableBigInteger = smallQGroup.q;
 		expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
 	});
 
 	test("Given a value above q should throw", () => {
-		const value: BigInteger = smallQGroup.q.add(new BigInteger("10"));
+		const value: ImmutableBigInteger = smallQGroup.q.add(ImmutableBigInteger.fromNumber(10));
 		expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
 	});
 
 	test("Given an exponent when get q then expected q returned", () => {
-		const exponentValue: BigInteger = new BigInteger("2");
-		const expectedQ: BigInteger = new BigInteger("11");
+		const exponentValue: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const expectedQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(11);
 		const exponent: ZqElement = ZqElement.create(exponentValue, smallQGroup);
 		expect(expectedQ.equals(exponent.group.q)).toBe(true);
 	});
@@ -85,7 +85,7 @@ describe('Object creation validations', () => {
 
 		test("a valid int value less than q returns the expected exponent.", () => {
 			const value: number = 1;
-			const exponentValue: BigInteger = new BigInteger(value.toString());
+			const exponentValue: ImmutableBigInteger = ImmutableBigInteger.fromNumber(value);
 			const exponent: ZqElement = ZqElement.create(value, smallQGroup);
 			expect(exponentValue.equals(exponent.value)).toBe(true);
 		});
@@ -100,13 +100,13 @@ describe('Object creation validations', () => {
 		});
 
 		test("an int value above q throws an IllegalArgumentError.", () => {
-			const value: number = smallQGroup.q.add(new BigInteger("10")).intValue();
+			const value: number = smallQGroup.q.add(ImmutableBigInteger.fromNumber(10)).intValue();
 			expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
 		});
 
 		test("a valid int returns the expected q value when getting q.", () => {
 			const value: number = 2;
-			const expectedQ: BigInteger = new BigInteger("11");
+			const expectedQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(11);
 			const exponent: ZqElement = ZqElement.create(value, smallQGroup);
 			expect(expectedQ.equals(exponent.group.q)).toBe(true);
 		});
@@ -126,41 +126,41 @@ describe('Add method validations', () => {
 	});
 
 	test("Given two exponents when added then less than q", () => {
-		const exponent1Value: BigInteger = new BigInteger("2");
-		const exponent2Value: BigInteger = new BigInteger("3");
-		const expectedResult: BigInteger = new BigInteger("5");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(5);
 
 		addExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given two exponents when added then equals to q", () => {
-		const exponent1Value: BigInteger = new BigInteger("5");
-		const exponent2Value: BigInteger = new BigInteger("6");
-		const expectedResult: BigInteger = BigInteger.ZERO;
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(5);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(6);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ZERO;
 
 		addExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given two exponents when added then greater than q", () => {
-		const exponent1Value: BigInteger = new BigInteger("10");
-		const exponent2Value: BigInteger = new BigInteger("2");
-		const expectedResult: BigInteger = BigInteger.ONE;
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ONE;
 
 		addExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given two equals exponents when added then greater than q", () => {
-		const exponent1Value: BigInteger = new BigInteger("10");
-		const exponent2Value: BigInteger = new BigInteger("10");
-		const expectedResult: BigInteger = new BigInteger("9");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(9);
 
 		addExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given two exponents one equal to zero when added then succeeds", () => {
-		const exponent1Value: BigInteger = BigInteger.ZERO;
-		const exponent2Value: BigInteger = new BigInteger("4");
-		const expectedResult: BigInteger = new BigInteger("4");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
 
 		addExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
@@ -169,15 +169,15 @@ describe('Add method validations', () => {
 
 describe('Negate method validations', () => {
 	test("Given an exponent with value zero when negated then result is zero", () => {
-		const exponentValue: BigInteger = BigInteger.ZERO;
-		const expectedResult: BigInteger = BigInteger.ZERO;
+		const exponentValue: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ZERO;
 
 		negateExponentAndAssert(exponentValue, expectedResult);
 	});
 
 	test("Given an exponent less than q when negated then succeeds", () => {
-		const exponentValue: BigInteger = new BigInteger("9");
-		const expectedResult: BigInteger = new BigInteger("2");
+		const exponentValue: ImmutableBigInteger = ImmutableBigInteger.fromNumber(9);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 
 		negateExponentAndAssert(exponentValue, expectedResult);
 	});
@@ -186,33 +186,33 @@ describe('Negate method validations', () => {
 
 describe('Subtract method validations', () => {
 	test("Given two exponents when subtracted result is positive", () => {
-		const exponent1Value: BigInteger = new BigInteger("3");
-		const exponent2Value: BigInteger = new BigInteger("2");
-		const expectedResult: BigInteger = BigInteger.ONE;
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ONE;
 
 		subtractExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given two exponents when subtracted result is zero", () => {
-		const exponent1Value: BigInteger = new BigInteger("10");
-		const exponent2Value: BigInteger = new BigInteger("10");
-		const expectedResult: BigInteger = BigInteger.ZERO;
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ZERO;
 
 		subtractExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given two exponents when subtracted result is negative", () => {
-		const exponent1Value: BigInteger = new BigInteger("2");
-		const exponent2Value: BigInteger = new BigInteger("3");
-		const expectedResult: BigInteger = new BigInteger("10");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
 
 		subtractExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given an exponent when subtracted zero then result is the exponent", () => {
-		const exponent1Value: BigInteger = new BigInteger("4");
-		const exponent2Value: BigInteger = BigInteger.ZERO;
-		const expectedResult: BigInteger = new BigInteger("4");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
 
 		subtractExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
@@ -221,33 +221,33 @@ describe('Subtract method validations', () => {
 
 describe('Multiply method validations', () => {
 	test("Given an exponent when multiplied small then result is correct", () => {
-		const exponent1Value: BigInteger = new BigInteger("2");
-		const exponent2Value: BigInteger = new BigInteger("3");
-		const expectedResult: BigInteger = new BigInteger("6");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(6);
 
 		multiplyExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given an exponent when multiplied big then result is correct", () => {
-		const exponent1Value: BigInteger = new BigInteger("2");
-		const exponent2Value: BigInteger = new BigInteger("6");
-		const expectedResult: BigInteger = BigInteger.ONE;
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(6);
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ONE;
 
 		multiplyExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given an exponent when multiplied one then result is equal to exponent", () => {
-		const exponent1Value: BigInteger = new BigInteger("2");
-		const exponent2Value: BigInteger = BigInteger.ONE;
-		const expectedResult: BigInteger = new BigInteger("2");
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.ONE;
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 
 		multiplyExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
 
 	test("Given an exponent when multiplied zero then result is zero", () => {
-		const exponent1Value: BigInteger = new BigInteger("2");
-		const exponent2Value: BigInteger = BigInteger.ZERO;
-		const expectedResult: BigInteger = BigInteger.ZERO;
+		const exponent1Value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const exponent2Value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.ZERO;
 
 		multiplyExponentsAndAssert(exponent1Value, exponent2Value, expectedResult);
 	});
@@ -262,29 +262,29 @@ describe('Exponentiate method validations', () => {
 
 	test("When exponentiated negative then throw", () => {
 		const element: ZqElement = ZqElement.create(smallQGroupMember, smallQGroup);
-		const minusOne: BigInteger = new BigInteger("-1");
+		const minusOne: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
 		expect(() => element.exponentiate(minusOne)).toThrow(IllegalArgumentError);
 	});
 
 	test("When exponentiated zero then result is one", () => {
-		exponentiateAndAssert(smallQGroupMember, BigInteger.ZERO, BigInteger.ONE);
+		exponentiateAndAssert(smallQGroupMember, ImmutableBigInteger.ZERO, ImmutableBigInteger.ONE);
 	});
 
 	test("When exponentiated small then result is correct", () => {
-		exponentiateAndAssert(smallQGroupMember, new BigInteger("6"), new BigInteger("9"));
+		exponentiateAndAssert(smallQGroupMember, ImmutableBigInteger.fromNumber(6), ImmutableBigInteger.fromNumber(9));
 	});
 });
 
 
 test("Equals method validation", () => {
-	const groupOrder11: ZqGroup = new ZqGroup(new BigInteger("11"));
-	const groupOrder12: ZqGroup = new ZqGroup(new BigInteger("12"));
-	const value: BigInteger = new BigInteger("10");
+	const groupOrder11: ZqGroup = new ZqGroup(ImmutableBigInteger.fromNumber(11));
+	const groupOrder12: ZqGroup = new ZqGroup(ImmutableBigInteger.fromNumber(12));
+	const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(10);
 
 	const same1: ZqElement = ZqElement.create(value, groupOrder11);
 	const same2: ZqElement = ZqElement.create(value, groupOrder11);
 
-	const differentValueSameQ: ZqElement = ZqElement.create(new BigInteger("7"), groupOrder11);
+	const differentValueSameQ: ZqElement = ZqElement.create(ImmutableBigInteger.fromNumber(7), groupOrder11);
 	const sameValueDifferentQ: ZqElement = ZqElement.create(value, groupOrder12);
 
 	expect(same1.equals(same2)).toBe(true);
@@ -301,7 +301,7 @@ test("Equals method validation", () => {
  * @param exponent2Value The exponent2 value.
  * @param expectedResult The expected value of the result of adding those two exponents.
  */
-function addExponentsAndAssert(exponent1Value: BigInteger, exponent2Value: BigInteger, expectedResult: BigInteger) {
+function addExponentsAndAssert(exponent1Value: ImmutableBigInteger, exponent2Value: ImmutableBigInteger, expectedResult: ImmutableBigInteger) {
 
 	let exponent1: ZqElement = ZqElement.create(exponent1Value, smallQGroup);
 	const exponent2: ZqElement = ZqElement.create(exponent2Value, smallQGroup);
@@ -317,7 +317,7 @@ function addExponentsAndAssert(exponent1Value: BigInteger, exponent2Value: BigIn
  * @param exponentValue The value for the exponent.
  * @param expectedValue The expected value for the negated exponent.
  */
-function negateExponentAndAssert(exponentValue: BigInteger, expectedValue: BigInteger) {
+function negateExponentAndAssert(exponentValue: ImmutableBigInteger, expectedValue: ImmutableBigInteger) {
 	const exponent: ZqElement = ZqElement.create(exponentValue, smallQGroup);
 	const negated: ZqElement = exponent.negate();
 
@@ -332,7 +332,7 @@ function negateExponentAndAssert(exponentValue: BigInteger, expectedValue: BigIn
  * @param exponent2Value The exponent2 value.
  * @param expectedResult The expected value of the result of subtracting those two exponents: <code>(exponent1 - exponent2)</code>.
  */
-function subtractExponentsAndAssert(exponent1Value: BigInteger, exponent2Value: BigInteger, expectedResult: BigInteger) {
+function subtractExponentsAndAssert(exponent1Value: ImmutableBigInteger, exponent2Value: ImmutableBigInteger, expectedResult: ImmutableBigInteger) {
 	let exponent1: ZqElement = ZqElement.create(exponent1Value, smallQGroup);
 	const exponent2: ZqElement = ZqElement.create(exponent2Value, smallQGroup);
 
@@ -349,7 +349,7 @@ function subtractExponentsAndAssert(exponent1Value: BigInteger, exponent2Value: 
  * @param exponent2Value The exponent2 value.
  * @param expectedResult The expected value of the result of multiplying those two exponents: {@code (exponent1 * exponent2)}.
  */
-function multiplyExponentsAndAssert(exponent1Value: BigInteger, exponent2Value: BigInteger, expectedResult: BigInteger) {
+function multiplyExponentsAndAssert(exponent1Value: ImmutableBigInteger, exponent2Value: ImmutableBigInteger, expectedResult: ImmutableBigInteger) {
 	let exponent1: ZqElement = ZqElement.create(exponent1Value, smallQGroup);
 	const exponent2: ZqElement = ZqElement.create(exponent2Value, smallQGroup);
 
@@ -366,7 +366,7 @@ function multiplyExponentsAndAssert(exponent1Value: BigInteger, exponent2Value: 
  * @param exponent       The exponent.
  * @param expectedResult The expected value of the result of exponentiating the base with the exponent: {@code (element ^ exponent)}
  */
-function exponentiateAndAssert(elementValue: BigInteger, exponent: BigInteger, expectedResult: BigInteger) {
+function exponentiateAndAssert(elementValue: ImmutableBigInteger, exponent: ImmutableBigInteger, expectedResult: ImmutableBigInteger) {
 	const element: ZqElement = ZqElement.create(elementValue, smallQGroup);
 
 	const result: ZqElement = element.exponentiate(exponent);

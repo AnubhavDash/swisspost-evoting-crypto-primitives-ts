@@ -36,7 +36,7 @@ export class SecureRandomGenerator implements RandomGenerator {
 
 	/**
 	 * Implements the jsbn {@link RandomGenerator} contract to generate random values.
-	 * jsbn library relies on the implementation of this method when <code>new BigInteger(number,RNG)</code> is called.
+	 * jsbn library relies on the implementation of this method when <code>new BigInteger(number, RNG)</code> is called.
 	 *
 	 * @param bytes The array of bytes to be filled with random values. Must be non null.
 	 */

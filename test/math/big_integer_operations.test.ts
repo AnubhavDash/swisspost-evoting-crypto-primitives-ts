@@ -1,23 +1,25 @@
-import {BigInteger} from "jsbn";
 import {BigIntegerOperations} from "../../src/math/big_integer_operations";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
-const MINUS_ONE: BigInteger = new BigInteger("-1");
-const ZERO: BigInteger = BigInteger.ZERO;
-const ONE: BigInteger = BigInteger.ONE;
-const TWO: BigInteger = new BigInteger("2");
-const THREE: BigInteger = new BigInteger("3");
-const FOUR: BigInteger = new BigInteger("4");
-const FIVE: BigInteger = new BigInteger("5");
-const SIX: BigInteger = new BigInteger("6");
-const SEVEN: BigInteger = new BigInteger("7");
+const MINUS_ONE: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
+const ZERO: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+const ONE: ImmutableBigInteger = ImmutableBigInteger.ONE;
+const TWO: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+const THREE: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+const FOUR: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
+const FIVE: ImmutableBigInteger = ImmutableBigInteger.fromNumber(5);
+const SIX: ImmutableBigInteger = ImmutableBigInteger.fromNumber(6);
+const SEVEN: ImmutableBigInteger = ImmutableBigInteger.fromNumber(7);
+const EIGHT: ImmutableBigInteger = ImmutableBigInteger.fromNumber(8);
+const NINE: ImmutableBigInteger = ImmutableBigInteger.fromNumber(9);
 
 
 interface Argument {
-	b1: BigInteger;
-	b2: BigInteger;
-	modulus: BigInteger;
+	b1: ImmutableBigInteger;
+	b2: ImmutableBigInteger;
+	modulus: ImmutableBigInteger;
 }
 
 function provideArguments(): Argument[] {
@@ -28,8 +30,8 @@ function provideArguments(): Argument[] {
 	]
 }
 
-let bases: BigInteger[];
-let exponents: BigInteger[];
+let bases: ImmutableBigInteger[];
+let exponents: ImmutableBigInteger[];
 
 beforeAll(() => {
 	bases = [TWO, THREE];
@@ -75,12 +77,13 @@ describe("Method 'modExponentiate' validations", () => {
 		expect(() => BigIntegerOperations.modExponentiate(TWO, SIX, ONE)).toThrow(IllegalArgumentError);
 		expect(() => BigIntegerOperations.modExponentiate(TWO, SIX, ZERO)).toThrow(IllegalArgumentError);
 		expect(() => BigIntegerOperations.modExponentiate(TWO, SIX, MINUS_ONE)).toThrow(IllegalArgumentError);
+		expect(() => BigIntegerOperations.modExponentiate(TWO, SIX, TWO)).toThrow(IllegalArgumentError);
 	});
 
 	test("modExponentiate base modulus not relatively prime", () => {
-		expect(TWO.equals(BigIntegerOperations.modExponentiate(TWO, THREE, SIX))).toBe(true);
-		const negativeThree: BigInteger = THREE.negate()
-		expect(() => BigIntegerOperations.modExponentiate(TWO, negativeThree, SIX)).toThrow(IllegalArgumentError);
+		expect(EIGHT.equals(BigIntegerOperations.modExponentiate(TWO, THREE, NINE))).toBe(true);
+		const negativeThree: ImmutableBigInteger = THREE.negate()
+		expect(() => BigIntegerOperations.modExponentiate(THREE, negativeThree, NINE)).toThrow(IllegalArgumentError);
 	});
 });
 
@@ -108,18 +111,18 @@ describe("Method 'multiModExp' validations", () => {
 	});
 
 	test("multiModExp bases modulus not relatively prime", () => {
-		expect(ZERO.equals(BigIntegerOperations.multiModExp(bases, exponents, SIX))).toBe(true);
+		expect(ZERO.equals(BigIntegerOperations.multiModExp(bases, exponents, NINE))).toBe(true);
 		const exponentsOneNegative = [FIVE, SIX.negate()];
-		expect(() => BigIntegerOperations.multiModExp(bases, exponentsOneNegative, SIX)).toThrow(IllegalArgumentError);
+		expect(() => BigIntegerOperations.multiModExp(bases, exponentsOneNegative, NINE)).toThrow(IllegalArgumentError);
 	});
 
 	test("multiModExp empty bases", () => {
-		const emptyBases: BigInteger[] = [];
+		const emptyBases: ImmutableBigInteger[] = [];
 		expect(() => BigIntegerOperations.multiModExp(emptyBases, exponents, SEVEN)).toThrow(IllegalArgumentError);
 	});
 
 	test("multiModExp empty exponents", () => {
-		const emptyExponents: BigInteger[] = [];
+		const emptyExponents: ImmutableBigInteger[] = [];
 		expect(() => BigIntegerOperations.multiModExp(bases, emptyExponents, SEVEN)).toThrow(IllegalArgumentError);
 	});
 

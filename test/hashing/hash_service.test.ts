@@ -1,7 +1,6 @@
 import {HashService} from "../../src/hashing/hash_service";
 import {Base64} from 'js-base64';
 import recursiveHashJson from './recursive_hash_sha256.json';
-import {BigInteger} from "jsbn";
 import {Hashable} from "../../src/hashing/hashable";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
@@ -11,6 +10,7 @@ import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {concat} from "../../src/arrays";
 import {integerToByteArray, stringToByteArray} from "../../src/conversions";
 import {RandomService} from "../../src/math/random_service";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 const TEST_INPUT_LENGTH = 5;
 
@@ -60,7 +60,7 @@ describe("recursiveHash", () => {
 	});
 
 	test("of a random BigInteger returns same hash of its integer value", () => {
-		const bigInteger: BigInteger = new BigInteger(2048, secureRandom);
+		const bigInteger: ImmutableBigInteger = ImmutableBigInteger.random(2048, secureRandom);
 		const recursiveHash: ImmutableUint8Array = hashService.recursiveHash(bigInteger);
 		const regularHash: ImmutableUint8Array = messageDigest.digest(integerToByteArray(bigInteger));
 
@@ -119,13 +119,13 @@ describe("recursiveHash", () => {
 
 	test("of nested empty array throws", () => {
 		const emptyArray: ImmutableArray<Hashable> = new ImmutableArray();
-		const array: ImmutableArray<Hashable> = new ImmutableArray<Hashable>(BigInteger.ONE, emptyArray);
+		const array: ImmutableArray<Hashable> = new ImmutableArray<Hashable>(ImmutableBigInteger.ONE, emptyArray);
 
 		expect(() => hashService.recursiveHash(array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."))
 	});
 
 	test("of varargs gives same result as with array", () => {
-		const first: BigInteger = genRandomHashableBigInteger();
+		const first: ImmutableBigInteger = genRandomHashableBigInteger();
 		const second: string = genRandomHashableString();
 		const third = genRandomHashableByteArray();
 		const array: ImmutableArray<ImmutableUint8Array> = new ImmutableArray(third);
@@ -138,7 +138,7 @@ describe("recursiveHash", () => {
 	});
 
 	test("with collisions", () => {
-		const num: BigInteger = new BigInteger("33");
+		const num: ImmutableBigInteger = ImmutableBigInteger.fromNumber(33);
 		const string = "!";
 
 		expect(hashService.recursiveHash(num)).toEqual<ImmutableUint8Array>(hashService.recursiveHash(string));
@@ -198,14 +198,14 @@ function readValue(input: any): Hashable {
 		case "string":
 			return stringToByteArray(input.value);
 		case "integer":
-			return new BigInteger(input.value.substring(2), 16);
+			return ImmutableBigInteger.fromString(input.value.substring(2), 16);
 		default:
 			throw new IllegalArgumentError(`Unknown type: ${input.type}`);
 	}
 }
 
 function genRandomHashableByteArray(): ImmutableUint8Array {
-	const size = randomService.nextInt(500);
+	const size = randomService.nextInt(500) + 1;
 	return SecureRandomGenerator.genRandomBytes(size);
 }
 
@@ -213,8 +213,8 @@ function genRandomHashableString(): string {
 	return String.fromCharCode(...genRandomHashableByteArray().toArray());
 }
 
-function genRandomHashableBigInteger(): BigInteger {
-	return new BigInteger(50, secureRandom);
+function genRandomHashableBigInteger(): ImmutableBigInteger {
+	return ImmutableBigInteger.random(50, secureRandom);
 }
 
 function arrayEquals(first: ImmutableUint8Array, second: ImmutableUint8Array): boolean {

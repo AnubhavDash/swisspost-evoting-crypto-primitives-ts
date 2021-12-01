@@ -1,10 +1,10 @@
 import {byteArrayToInteger, integerToByteArray} from "../src/conversions";
 import {NullPointerError} from "../src/error/null_pointer_error";
-import {BigInteger} from "jsbn";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
 import {RandomService} from "../src/math/random_service";
+import {ImmutableBigInteger} from "../src/immutable_big_integer";
 
 const secureRandomGenerator = new SecureRandomGenerator();
 
@@ -14,7 +14,7 @@ describe("integerToByteArray of", () => {
 	});
 
 	test("zero biginteger is one zero byte", () => {
-		const zero: BigInteger = BigInteger.ZERO;
+		const zero: ImmutableBigInteger = ImmutableBigInteger.ZERO;
 		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0]);
 		const converted: ImmutableUint8Array = integerToByteArray(zero);
 
@@ -22,7 +22,7 @@ describe("integerToByteArray of", () => {
 	});
 
 	test("256 biginteger is two bytes", () => {
-		const value: BigInteger = new BigInteger("256");
+		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
 		const expected: ImmutableUint8Array = ImmutableUint8Array.from([1, 0])
 		const converted: ImmutableUint8Array = integerToByteArray(value);
 
@@ -30,7 +30,7 @@ describe("integerToByteArray of", () => {
 	});
 
 	test("integer max value plus one is correct", () => {
-		const value: BigInteger = new BigInteger(Number.MAX_SAFE_INTEGER.toString()).add(BigInteger.ONE);
+		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(Number.MAX_SAFE_INTEGER).add(ImmutableBigInteger.ONE);
 		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0b100000, 0, 0, 0, 0, 0, 0]);
 		const converted: ImmutableUint8Array = integerToByteArray(value);
 
@@ -38,7 +38,7 @@ describe("integerToByteArray of", () => {
 	});
 
 	test("negative biginteger throws", () => {
-		const value: BigInteger = new BigInteger("-1");
+		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
 
 		expect(() => integerToByteArray(value)).toThrow(IllegalArgumentError);
 	});
@@ -57,22 +57,22 @@ describe("byteArrayToInteger of", () => {
 
 	test("byte array with leading 1 to biginteger is positive", () => {
 		const bytes: ImmutableUint8Array = ImmutableUint8Array.from([0x80]);
-		const converted: BigInteger = byteArrayToInteger(bytes);
-		expect(converted.compareTo(BigInteger.ZERO) > 0).toBe(true);
+		const converted: ImmutableBigInteger = byteArrayToInteger(bytes);
+		expect(converted.compareTo(ImmutableBigInteger.ZERO) > 0).toBe(true);
 	});
 
 	test("256 byte array representation is 256", () => {
 		const bytes: ImmutableUint8Array = ImmutableUint8Array.from([1, 0]);
-		const converted: BigInteger = byteArrayToInteger(bytes);
-		expect(converted.compareTo(new BigInteger("256")) == 0).toBe(true);
+		const converted: ImmutableBigInteger = byteArrayToInteger(bytes);
+		expect(converted.compareTo(ImmutableBigInteger.fromNumber(256)) == 0).toBe(true);
 	});
 
 	test("random biginteger to byte and back is original value", () => {
 		const randomService = new RandomService();
 		for (let i = 0; i < 100; i++) {
 			const size = randomService.nextInt(32);
-			const value: BigInteger = new BigInteger(size, secureRandomGenerator);
-			const cycledValue: BigInteger = byteArrayToInteger(integerToByteArray(value));
+			const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
+			const cycledValue: ImmutableBigInteger = byteArrayToInteger(integerToByteArray(value));
 
 			expect(cycledValue.equals(value)).toBe(true);
 		}

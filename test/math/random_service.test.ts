@@ -1,34 +1,34 @@
-import {BigInteger} from "jsbn";
 import {RandomService} from "../../src/math/random_service";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
 import {ZqGroup} from "../../src/math/zq_group";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 
 const randomService: RandomService = new RandomService();
 
 describe('Random service validations', () => {
 	test("genRandomInteger test", () => {
-		const upperBound: BigInteger = new BigInteger("100");
+		const upperBound: ImmutableBigInteger = ImmutableBigInteger.fromNumber(100);
 		for (let index = 0; index < 1000; index++) {
-			const randomInteger: BigInteger = randomService.genRandomInteger(upperBound);
+			const randomInteger: ImmutableBigInteger = randomService.genRandomInteger(upperBound);
 
 			expect(randomInteger.compareTo(upperBound) < 0).toBe(true);
-			expect(randomInteger.compareTo(BigInteger.ZERO) >= 0).toBe(true);
+			expect(randomInteger.compareTo(ImmutableBigInteger.ZERO) >= 0).toBe(true);
 		}
 	});
 
 	test("genRandomInteger with invalid upper bounds", () => {
 		expect(() => randomService.genRandomInteger(null)).toThrow(NullPointerError);
-		expect(() => randomService.genRandomInteger(BigInteger.ZERO)).toThrow(IllegalArgumentError);
-		const minusOne: BigInteger = BigInteger.ONE.negate();
+		expect(() => randomService.genRandomInteger(ImmutableBigInteger.ZERO)).toThrow(IllegalArgumentError);
+		const minusOne: ImmutableBigInteger = ImmutableBigInteger.ONE.negate();
 		expect(() => randomService.genRandomInteger(minusOne)).toThrow(IllegalArgumentError);
 	});
 
 	test("genRandomVector test", () => {
-		const upperBound: BigInteger = new BigInteger("100");
+		const upperBound: ImmutableBigInteger = ImmutableBigInteger.fromNumber(100);
 		const length: number = 20;
 		const randomVector: GroupVector<ZqElement, ZqGroup> = randomService.genRandomVector(upperBound, length);
 
@@ -39,8 +39,8 @@ describe('Random service validations', () => {
 
 	test("genRandomVector with invalid parameters", () => {
 		expect(() => randomService.genRandomVector(null, 1)).toThrow(NullPointerError);
-		expect(() => randomService.genRandomVector(BigInteger.ZERO, 1)).toThrow(IllegalArgumentError);
-		expect(() => randomService.genRandomVector(BigInteger.ONE, 0)).toThrow(IllegalArgumentError);
+		expect(() => randomService.genRandomVector(ImmutableBigInteger.ZERO, 1)).toThrow(IllegalArgumentError);
+		expect(() => randomService.genRandomVector(ImmutableBigInteger.ONE, 0)).toThrow(IllegalArgumentError);
 	});
 
 	test("nextInt test", () => {

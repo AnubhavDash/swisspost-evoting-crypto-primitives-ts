@@ -1,23 +1,20 @@
-import {BigInteger} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {GqElement} from "../../src/math/gq_element";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {ElGamalMultiRecipientCiphertext} from "../../src/elgamal/elgamal_multi_recipient_ciphertext";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
-let p: BigInteger;
-let q: BigInteger;
-let g: BigInteger;
 let gqGroup: GqGroup;
 let generator: GqGroupGenerator;
 let validGamma: GqElement;
 let validPhis: GqElement[];
 
 function initializeTest() {
-	p = new BigInteger("23");
-	q = new BigInteger("11");
-	g = new BigInteger("2");
+	const p: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+	const q: ImmutableBigInteger = ImmutableBigInteger.fromNumber(11);
+	const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 
 	gqGroup = new GqGroup(p, q, g);
 	generator = new GqGroupGenerator(gqGroup);
@@ -61,11 +58,11 @@ describe("A ElGamalMultiRecipientCiphertext", () => {
 
 			initializeTest();
 
-			const invalidPhis: GqElement[] = [GqElement.create(BigInteger.ONE, gqGroup), null];
+			const invalidPhis: GqElement[] = [GqElement.create(ImmutableBigInteger.ONE, gqGroup), null];
 
-			const otherP: BigInteger = new BigInteger("47");
-			const otherQ: BigInteger = new BigInteger("23");
-			const otherG: BigInteger = new BigInteger("2");
+			const otherP: ImmutableBigInteger = ImmutableBigInteger.fromNumber(47);
+			const otherQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+			const otherG: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
 			const otherGroup: GqGroup = new GqGroup(otherP, otherQ, otherG);
 			const otherGenerator: GqGroupGenerator = new GqGroupGenerator(otherGroup);
 			const differentGroupPhis: GqElement[] = [generator.genMember(), otherGenerator.genMember()];

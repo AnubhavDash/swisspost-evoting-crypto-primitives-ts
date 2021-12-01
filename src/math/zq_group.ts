@@ -1,8 +1,8 @@
-import {BigInteger} from "jsbn";
 import {MathematicalGroup} from "./mathematical_group";
 import {ZqElement} from "./zq_element";
 import {GqGroup} from "./gq_group";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 /**
  * Group of integers modulo q.
@@ -10,15 +10,15 @@ import {checkArgument, checkNotNull} from "../validation/preconditions";
  * <p> Instances of this class are immutable.</p>
  */
 export class ZqGroup implements MathematicalGroup<ZqGroup> {
-	private readonly qInternal: BigInteger;
+	private readonly qInternal: ImmutableBigInteger;
 	private readonly identityInternal: ZqElement;
 
-	constructor(q: BigInteger) {
+	constructor(q: ImmutableBigInteger) {
 		checkNotNull(q);
-		checkArgument(q.compareTo(new BigInteger("2")) >= 0);
+		checkArgument(q.compareTo(ImmutableBigInteger.fromNumber(2)) >= 0);
 
 		this.qInternal = q;
-		this.identityInternal = ZqElement.create(BigInteger.ZERO, this);
+		this.identityInternal = ZqElement.create(ImmutableBigInteger.ZERO, this);
 	}
 
 	/**
@@ -29,7 +29,7 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 		return new ZqGroup(gqGroup.q);
 	}
 
-	get q(): BigInteger {
+	get q(): ImmutableBigInteger {
 		return this.qInternal;
 	}
 
@@ -37,8 +37,8 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 		return this.identityInternal;
 	}
 
-	public isGroupMember(value: BigInteger): boolean {
-		return value != null && value.compareTo(BigInteger.ZERO) >= 0 && value.compareTo(this.qInternal) < 0;
+	public isGroupMember(value: ImmutableBigInteger): boolean {
+		return value != null && value.compareTo(ImmutableBigInteger.ZERO) >= 0 && value.compareTo(this.qInternal) < 0;
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {

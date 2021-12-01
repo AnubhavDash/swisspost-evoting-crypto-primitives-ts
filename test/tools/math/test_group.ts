@@ -1,12 +1,12 @@
 import {MathematicalGroup} from "../../../src/math/mathematical_group";
 import {GroupElement} from "../../../src/math/group_element";
 import {UnsupportedOperationError} from "../../../src/error/unsupported_operation_error";
-import {BigInteger} from "jsbn";
+import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 
 export class TestGroup implements MathematicalGroup<TestGroup> {
 
-	public isGroupMember(value: BigInteger): boolean {
+	public isGroupMember(value: ImmutableBigInteger): boolean {
 		console.log(value);
 		throw new UnsupportedOperationError(`Unsupported operation error`);
 	}
@@ -15,7 +15,7 @@ export class TestGroup implements MathematicalGroup<TestGroup> {
 		throw new UnsupportedOperationError();
 	}
 
-	get q(): BigInteger {
+	get q(): ImmutableBigInteger {
 		throw new UnsupportedOperationError();
 	}
 

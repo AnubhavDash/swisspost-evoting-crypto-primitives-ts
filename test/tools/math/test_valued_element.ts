@@ -1,9 +1,9 @@
-import {BigInteger} from "jsbn";
 import {TestGroup} from "./test_group";
 import {GroupElement} from "../../../src/math/group_element";
+import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 export class TestValuedElement extends GroupElement<TestGroup>{
-	constructor(value: BigInteger, group: TestGroup) {
+	constructor(value: ImmutableBigInteger, group: TestGroup) {
 		super(value, group);
 	}
 }

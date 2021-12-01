@@ -1,0 +1,203 @@
+/**
+ * Wraps a jsbn {@link BigInteger} to provide immutability.
+ */
+import {BigInteger, RandomGenerator} from "jsbn";
+
+export class ImmutableBigInteger {
+
+	static ZERO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ZERO);
+	static ONE: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ONE);
+	private readonly bigIntegerInternal: BigInteger;
+
+	private constructor(value: BigInteger) {
+		this.bigIntegerInternal = value;
+	}
+
+	/**
+	 * Copies an ImmutableBigInteger from the provided ImmutableBigInteger.
+	 *
+	 * @param value the ImmutableBigInteger from which to construct an ImmutableBigInteger.
+	 */
+	static copy(value: ImmutableBigInteger): ImmutableBigInteger {
+		return new this(value.bigIntegerInternal);
+	}
+
+	/**
+	 * Creates an ImmutableBigInteger from the provided BigInteger.
+	 *
+	 * @param value the number from which to construct an ImmutableBigInteger.
+	 */
+	static fromBigInteger(value: BigInteger): ImmutableBigInteger {
+		return new this(new BigInteger(value.toRadix(10)));
+	}
+
+	/**
+	 * Creates an ImmutableBigInteger from the provided number.
+	 *
+	 * @param value the number from which to construct an ImmutableBigInteger.
+	 */
+	static fromNumber(value: number): ImmutableBigInteger {
+		return new this(new BigInteger(value.toString(), 10));
+	}
+
+	/**
+	 * Creates an ImmutableBigInteger from the provided string.
+	 *
+	 * @param value the string from which to construct an ImmutableBigInteger.
+	 * @param radix radix to be used in interpreting <code>value</code>
+	 */
+	static fromString(value: string, radix: number = 10): ImmutableBigInteger {
+		return new this(new BigInteger(value, radix));
+	}
+
+	/**
+	 * Constructs a randomly generated ImmutableBigInteger.
+	 *
+	 * @param numBits maximum bitLength of the new ImmutableBigInteger.
+	 * @param rng source of randomness to be used in computing the new ImmutableBigInteger
+	 */
+	static random(numBits: number, rng: RandomGenerator): ImmutableBigInteger {
+		return new this(new BigInteger(numBits, rng));
+	}
+
+	/**
+	 * Delegates the add function to the backing jsbn {@link BigInteger}.
+	 */
+	public add(val: ImmutableBigInteger): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.add(val.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the bitLength function to the backing jsbn {@link BigInteger}.
+	 */
+	public bitLength(): number {
+		return this.bigIntegerInternal.bitLength();
+	}
+
+	/**
+	 * Delegates the compareTo function to the backing jsbn {@link BigInteger}.
+	 */
+	public compareTo(val: ImmutableBigInteger): number {
+		return this.bigIntegerInternal.compareTo(val.bigIntegerInternal);
+	}
+
+	/**
+	 * Delegates the equals function to the backing jsbn {@link BigInteger}.
+	 */
+	public equals(val: ImmutableBigInteger): boolean {
+		return this.bigIntegerInternal.equals(val.bigIntegerInternal);
+	}
+
+	/**
+	 * Delegates the gcd function to the backing jsbn {@link BigInteger}.
+	 */
+	public gcd(val: ImmutableBigInteger): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.gcd(val.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the intValue function to the backing jsbn {@link BigInteger}.
+	 */
+	public intValue(): number {
+		return this.bigIntegerInternal.intValue();
+	}
+
+	/**
+	 * Delegates the isProbablePrime function to the backing jsbn {@link BigInteger}.
+	 */
+	public isProbablePrime(n: number): boolean {
+		return this.bigIntegerInternal.isProbablePrime(n);
+	}
+
+	/**
+	 * Delegates the mod function to the backing jsbn {@link BigInteger}.
+	 */
+	public mod(val: ImmutableBigInteger): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.mod(val.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the modInverse function to the backing jsbn {@link BigInteger}.
+	 */
+	public modInverse(val: ImmutableBigInteger): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.modInverse(val.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the modPow function to the backing jsbn {@link BigInteger}.
+	 */
+	public modPow(exponent: ImmutableBigInteger, modulus: ImmutableBigInteger): ImmutableBigInteger {
+
+		// Handle negative base and base >= modulus
+		let b: ImmutableBigInteger;
+		b = this.signum() < 0 || this.compareTo(modulus) >= 0 ? this.mod(modulus) : this;
+
+		// Handle negative exponent
+		let e: ImmutableBigInteger;
+		if (exponent.signum() < 0) {
+			e = exponent.negate();
+			b = b.modInverse(modulus);
+		} else {
+			e = exponent;
+		}
+
+		return new ImmutableBigInteger(b.bigIntegerInternal.modPow(e.bigIntegerInternal, modulus.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the multiply function to the backing jsbn {@link BigInteger}.
+	 */
+	public multiply(val: ImmutableBigInteger): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.multiply(val.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the negate function to the backing jsbn {@link BigInteger}.
+	 */
+	public negate(): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.negate());
+	}
+
+	/**
+	 * Delegates the signum function to the backing jsbn {@link BigInteger}.
+	 */
+	public signum(): number {
+		return this.bigIntegerInternal.signum();
+	}
+
+	/**
+	 * Delegates the subtract function to the backing jsbn {@link BigInteger}.
+	 */
+	public subtract(val: ImmutableBigInteger): ImmutableBigInteger {
+		return new ImmutableBigInteger(this.bigIntegerInternal.subtract(val.bigIntegerInternal));
+	}
+
+	/**
+	 * Delegates the testBit function to the backing jsbn {@link BigInteger}.
+	 */
+	public testBit(n: number): boolean {
+		return this.bigIntegerInternal.testBit(n);
+	}
+
+	/**
+	 * Delegates the toByteArray function to the backing jsbn {@link BigInteger}.
+	 */
+	public toByteArray(): number[] {
+		return [...this.bigIntegerInternal.toByteArray()];
+	}
+
+	/**
+	 * Delegates the toString function to the backing jsbn {@link BigInteger}.
+	 */
+	public toString(): string {
+		return this.bigIntegerInternal.toString();
+	}
+
+	/**
+	 * Returns a jsbn BigInteger from the backing jsbn {@link BigInteger}.
+	 */
+	public toBigInteger(): BigInteger {
+		return new BigInteger(this.bigIntegerInternal.toString());
+	}
+
+}

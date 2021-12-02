@@ -3,19 +3,29 @@ import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {ImmutableBigInteger} from "./immutable_big_integer";
 
 /**
- * Converts a string to a byte array representation as {@link Uint8Array}.
+ * Converts a byte array to its {@link ImmutableBigInteger} equivalent.
+ * <p>
+ * Uses the ImmutableBigInteger implementation of the byte array to integer transformation, which is equivalent to the specification of
+ * ByteArrayToInteger.
  *
- * @param s S, the string to convert.
- * @return the byte array representation of the string.
+ * @param bytes B, the byte array to convert. Must be non-null and non-empty.
+ * @return an ImmutableBigInteger corresponding to the provided byte array representation.
  */
-export function stringToByteArray(s: string): ImmutableUint8Array {
-	checkNotNull(s);
+export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInteger {
+	checkNotNull(bytes);
+	checkArgument(bytes.length > 0, "The byte array to convert must be non-empty.");
 
-	return ImmutableUint8Array.from(s.split('').map(str => str.charCodeAt(0)));
+	let x: number = 0;
+	const n = bytes.length;
+	for (let i = 0; i < n; i++) {
+		x = 256 * x + bytes.get(i);
+	}
+
+	return ImmutableBigInteger.fromNumber(x);
 }
 
 /**
- * Converts an ImmutableBigInteger to a byte array representation.
+ * Converts an {@link ImmutableBigInteger} to a byte array representation.
  *
  * @param x the positive BigInteger to convert.
  * @return the byte array representation of this BigInteger as {@link Uint8Array}.
@@ -37,23 +47,29 @@ export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array 
 }
 
 /**
- * Converts a byte array to its BigInteger equivalent.
- * <p>
- * Uses the ImmutableBigInteger implementation of the byte array to integer transformation, which is equivalent to the specification of
- * ByteArrayToInteger.
+ * Converts a string to a byte array representation as {@link ImmutableUint8Array}.
  *
- * @param bytes B, the byte array to convert. Must be non-null and non-empty.
- * @return a ImmutableBigInteger corresponding to the provided byte array representation.
+ * @param s S, the string to convert.
+ * @return the byte array representation of the string.
  */
-export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInteger {
-	checkNotNull(bytes);
-	checkArgument(bytes.length > 0, "The byte array to convert must be non-empty.");
+export function stringToByteArray(s: string): ImmutableUint8Array {
+	checkNotNull(s);
 
-	let x: number = 0;
-	const n = bytes.length;
-	for (let i = 0; i < n; i++) {
-		x = 256 * x + bytes.get(i);
-	}
+	return ImmutableUint8Array.from(s.split('').map(str => str.charCodeAt(0)));
+}
 
-	return ImmutableBigInteger.fromNumber(x);
+/**
+ * Converts a decimal string representation to an {@link ImmutableBigInteger} representation.
+ *
+ * @param s S, the decimal string representation to convert. Not Null, not empty and all characters must be decimal characters.
+ * @return x, the {@link ImmutableBigInteger} representation of the string.
+ * @throws NullPointerError if the string is null.
+ * @throws IllegalArgumentError if the string s is empty or not a valid decimal representation of an ImmutableBigInteger.
+ */
+export function stringToInteger(s: string): ImmutableBigInteger {
+	checkNotNull(s);
+	checkArgument(s.length > 0, "The string to convert cannot be empty.");
+	checkArgument(s.match("^[0-9]+$") != null, "The string to convert is not a valid decimal representation of an ImmutableBigInteger.");
+
+	return ImmutableBigInteger.fromString(s, 10);
 }

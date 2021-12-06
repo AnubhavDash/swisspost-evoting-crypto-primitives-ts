@@ -4,7 +4,7 @@ import {ImmutableBigInteger} from "../src/immutable_big_integer";
 
 test("pushing to original array does not modify immutable array", () => {
 	const array: Hashable[] = ["12", "34"];
-	const immutableArray = new ImmutableArray(...array);
+	const immutableArray = ImmutableArray.from(array);
 
 	array.push("56");
 
@@ -15,7 +15,7 @@ test("pushing to original array does not modify immutable array", () => {
 
 test("changing original array value does not modify immutable array", () => {
 	const array: Hashable[] = ["12", "34"];
-	const immutableArray = new ImmutableArray(...array);
+	const immutableArray = ImmutableArray.from(array);
 
 	array[0] = "56";
 
@@ -26,7 +26,7 @@ test("changing original array value does not modify immutable array", () => {
 
 test("using map on immutable array does not modify immutable array", () => {
 	const array: Hashable[] = ["12", "34"];
-	const immutableArray = new ImmutableArray(...array);
+	const immutableArray = ImmutableArray.from(array);
 
 	immutableArray.map(_ => "0");
 
@@ -39,7 +39,7 @@ test("using map on original array does not modify immutable array", () => {
 	const a = ImmutableBigInteger.fromNumber(12);
 	const b = ImmutableBigInteger.fromNumber(34);
 	const array: ImmutableBigInteger[] = [a, b];
-	const immutableArray = new ImmutableArray(...array);
+	const immutableArray = ImmutableArray.from(array);
 
 	array.map(b => b.add(ImmutableBigInteger.ONE));
 

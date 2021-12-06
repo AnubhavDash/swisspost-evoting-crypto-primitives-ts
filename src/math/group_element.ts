@@ -36,6 +36,10 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> implements Gr
 		return 1;
 	}
 
+	public toHashableForm(): ImmutableBigInteger {
+		return this.valueInternal;
+	}
+
 	public equals(o: GroupElement<G>): boolean {
 		if (this == o) {
 			return true;

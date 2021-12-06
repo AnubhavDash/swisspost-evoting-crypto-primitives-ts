@@ -39,7 +39,7 @@ export class HashService {
 		checkArgument(values.length != 0, "Cannot hash no values.");
 
 		if (values.length > 1) {
-			const v: ImmutableArray<Hashable> = new ImmutableArray(...values);
+			const v: ImmutableArray<Hashable> = ImmutableArray.from(values);
 			return this.recursiveHash(v);
 		}
 

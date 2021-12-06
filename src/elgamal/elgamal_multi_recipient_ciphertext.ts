@@ -6,6 +6,8 @@ import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
 import {ZqElement} from "../math/zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
+import {Hashable} from "../hashing/hashable";
+import {ImmutableArray} from "../immutable_array";
 
 /**
  * An ElGamal multi-recipient ciphertext composed of a gamma and a list of phi (γ, 𝜙₀,..., 𝜙ₗ₋₁). The gamma is the left-hand side of a standard
@@ -62,7 +64,8 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 	 * @param publicKey pk, the public key to use to encrypt the message. Must be non null.
 	 * @return A ciphertext containing the encrypted message.
 	 */
-	public static getCiphertext(message: ElGamalMultiRecipientMessage, exponent: ZqElement, publicKey: ElGamalMultiRecipientPublicKey): ElGamalMultiRecipientCiphertext {
+	public static getCiphertext(message: ElGamalMultiRecipientMessage, exponent: ZqElement,
+								publicKey: ElGamalMultiRecipientPublicKey): ElGamalMultiRecipientCiphertext {
 
 		checkNotNull(message);
 		checkNotNull(exponent);
@@ -118,11 +121,15 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 	 * @return the ith phi element.
 	 */
 	get(i: number): GqElement {
-		return this.phisInternal.elements[i];
+		return this.phisInternal.get(i);
 	}
 
 	stream(): GqElement[] {
 		return [this.gammaInternal, ...this.phisInternal.elements];
+	}
+
+	toHashableForm(): Hashable {
+		return ImmutableArray.from(this.stream().map(el => el.toHashableForm()));
 	}
 
 	equals(o: ElGamalMultiRecipientCiphertext): boolean {
@@ -135,9 +142,8 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 
 		return this.gammaInternal.equals(o.gammaInternal)
 			&& this.phisInternal.group.equals(o.phisInternal.group)
-			&& this.phisInternal.elements.every((el, index) => el.equals(o.phisInternal.elements[index]));
+			&& this.phisInternal.elements.every((el, index) => el.equals(o.phisInternal.get(index)));
 	}
-
 
 
 }

@@ -73,7 +73,7 @@ describe("recursiveHash", () => {
 
 	test("of array of one element returns hash of element", () => {
 		const bytes: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
-		const array: ImmutableArray<ImmutableUint8Array> = new ImmutableArray(bytes);
+		const array: ImmutableArray<ImmutableUint8Array> = ImmutableArray.of(bytes);
 
 		const expected: ImmutableUint8Array = hashService.recursiveHash(bytes);
 		const hash: ImmutableUint8Array = hashService.recursiveHash(array);
@@ -84,7 +84,7 @@ describe("recursiveHash", () => {
 	test("of two byte arrays returns hash of concatenated individual hashes", () => {
 		const bytes1: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
 		const bytes2: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
-		const array: ImmutableArray<ImmutableUint8Array> = new ImmutableArray(bytes1, bytes2);
+		const array: ImmutableArray<ImmutableUint8Array> = ImmutableArray.of(bytes1, bytes2);
 
 		const hash: ImmutableUint8Array = hashService.recursiveHash(array);
 
@@ -99,12 +99,12 @@ describe("recursiveHash", () => {
 		const bytes1: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
 		const bytes2: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
 		const bytes3: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
-		const array: ImmutableArray<ImmutableUint8Array> = new ImmutableArray(bytes2, bytes3);
-		const input: ImmutableArray<Hashable> = new ImmutableArray<Hashable>(bytes1, array);
+		const array: ImmutableArray<ImmutableUint8Array> = ImmutableArray.of(bytes2, bytes3);
+		const input: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(bytes1, array);
 
 		const hash: ImmutableUint8Array = hashService.recursiveHash(input);
 
-		const subConcatenation: ImmutableUint8Array = concat(...array.map(a => messageDigest.digest(a as ImmutableUint8Array)));
+		const subConcatenation: ImmutableUint8Array = concat(...array.map(a => messageDigest.digest(a)).elements());
 		const subHash: ImmutableUint8Array = messageDigest.digest(subConcatenation);
 		const concatenation: ImmutableUint8Array = concat(messageDigest.digest(bytes1), subHash);
 		const expected: ImmutableUint8Array = messageDigest.digest(concatenation);
@@ -113,13 +113,13 @@ describe("recursiveHash", () => {
 	});
 
 	test("of empty array throws", () => {
-		const array: ImmutableArray<Hashable> = new ImmutableArray();
+		const array: ImmutableArray<Hashable> = ImmutableArray.of();
 		expect(() => hashService.recursiveHash(array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."));
 	});
 
 	test("of nested empty array throws", () => {
-		const emptyArray: ImmutableArray<Hashable> = new ImmutableArray();
-		const array: ImmutableArray<Hashable> = new ImmutableArray<Hashable>(ImmutableBigInteger.ONE, emptyArray);
+		const emptyArray: ImmutableArray<Hashable> = ImmutableArray.of();
+		const array: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(ImmutableBigInteger.ONE, emptyArray);
 
 		expect(() => hashService.recursiveHash(array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."))
 	});
@@ -128,8 +128,8 @@ describe("recursiveHash", () => {
 		const first: ImmutableBigInteger = genRandomHashableBigInteger();
 		const second: string = genRandomHashableString();
 		const third = genRandomHashableByteArray();
-		const array: ImmutableArray<ImmutableUint8Array> = new ImmutableArray(third);
-		const input: ImmutableArray<Hashable> = new ImmutableArray<Hashable>(array, first, second);
+		const array: ImmutableArray<ImmutableUint8Array> = ImmutableArray.of(third);
+		const input: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(array, first, second);
 
 		const varargsHash: ImmutableUint8Array = hashService.recursiveHash(array, first, second);
 		const inputHash: ImmutableUint8Array = hashService.recursiveHash(input);
@@ -188,7 +188,7 @@ function readInput(input: any): ImmutableArray<Hashable> {
 		values.push(readValue(input));
 	}
 
-	return new ImmutableArray(...values);
+	return ImmutableArray.of(...values);
 }
 
 function readValue(input: any): Hashable {

@@ -2,6 +2,8 @@ import {GroupVectorElement} from "./group_vector_element";
 import {MathematicalGroup} from "./math/mathematical_group";
 import {checkArgument, checkNotNull} from "./validation/preconditions";
 import {IllegalStateError} from "./error/illegal_state_error";
+import {ImmutableArray} from "./immutable_array";
+import {Hashable} from "./hashing/hashable";
 
 /**
  * Represents a vector of {@link GroupElement} belonging to the same {@link MathematicalGroup} and having the same size.
@@ -34,7 +36,7 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	 *                 <li>all elements must be of the same size</li>
 	 *                 </ul>
 	 */
-	public static from <E extends GroupVectorElement<G>, G extends MathematicalGroup<G>> (elements: E[]): GroupVector<E, G> {
+	public static from<E extends GroupVectorElement<G>, G extends MathematicalGroup<G>>(elements: E[]): GroupVector<E, G> {
 		//Check null values
 		checkNotNull(elements);
 		checkArgument(elements.every((e) => e != null), "Elements must not contain nulls");
@@ -59,10 +61,14 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	 * @param <G>      The group of the elements.
 	 * @return A GroupVector containing {@code elements}.
 	 */
-	public static of <E extends GroupVectorElement<G>, G extends MathematicalGroup<G>> (...elements: E[]): GroupVector<E, G> {
+	public static of<E extends GroupVectorElement<G>, G extends MathematicalGroup<G>>(...elements: E[]): GroupVector<E, G> {
 		checkArgument(elements.every(e => e != null), "Elements must not contain nulls");
 
 		return GroupVector.from(elements);
+	}
+
+	public get(index: number): E {
+		return this.elementsInternal[index];
 	}
 
 	/**
@@ -90,6 +96,20 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	 */
 	get elementSize(): number {
 		return this.elementSizeInternal;
+	}
+
+	public toHashableForm(): ImmutableArray<Hashable> {
+		return ImmutableArray.from(this.elementsInternal.map(el => el.toHashableForm()));
+	}
+
+	public equals(o: GroupVector<E, G>): boolean {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || typeof this != typeof o) {
+			return false;
+		}
+		return this.elements.every((el, i) => el.equals(o.elementsInternal[i]));
 	}
 
 }

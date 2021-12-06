@@ -3,6 +3,7 @@ import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
 import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
+import {Hashable} from "src/hashing/hashable";
 
 /**
  * Encapsulates an ElGamal multi recipient public key with N elements, each corresponding to a different recipient. The order of the elements must
@@ -68,11 +69,25 @@ export class ElGamalMultiRecipientPublicKey implements ElGamalMultiRecipientObje
 	}
 
 	get(i: number): GqElement {
-		return this.publicKeyElementsInternal.elements[i];
+		return this.publicKeyElementsInternal.get(i);
 	}
 
 	stream(): GqElement[] {
 		return this.publicKeyElementsInternal.elements;
+	}
+
+	toHashableForm(): Hashable {
+		return this.publicKeyElementsInternal.toHashableForm();
+	}
+
+	equals(o: ElGamalMultiRecipientPublicKey): boolean {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || typeof this != typeof o) {
+			return false;
+		}
+		return this.publicKeyElementsInternal.equals(o.publicKeyElementsInternal);
 	}
 
 }

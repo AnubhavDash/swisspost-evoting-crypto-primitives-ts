@@ -8,8 +8,10 @@ export function checkArgument(b: boolean, message?: string): void {
 	}
 }
 
-export function checkNotNull<T>(reference: T, message?: string): void {
+export function checkNotNull<T>(reference: T, message?: string): T {
 	if (reference == null) {
 		throw new NullPointerError(message);
+	} else {
+		return reference;
 	}
 }

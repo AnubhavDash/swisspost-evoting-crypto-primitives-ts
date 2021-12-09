@@ -13,7 +13,7 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 	private readonly qInternal: ImmutableBigInteger;
 	private readonly identityInternal: ZqElement;
 
-	constructor(q: ImmutableBigInteger) {
+	public constructor(q: ImmutableBigInteger) {
 		checkNotNull(q);
 		checkArgument(q.compareTo(ImmutableBigInteger.fromNumber(2)) >= 0);
 

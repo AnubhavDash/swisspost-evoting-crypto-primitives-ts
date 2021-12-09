@@ -15,13 +15,14 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
 	checkNotNull(bytes);
 	checkArgument(bytes.length > 0, "The byte array to convert must be non-empty.");
 
-	let x: number = 0;
+	let x: ImmutableBigInteger = ImmutableBigInteger.ZERO;
 	const n = bytes.length;
+	const twoHundredFiftySix = ImmutableBigInteger.fromString("256");
 	for (let i = 0; i < n; i++) {
-		x = 256 * x + bytes.get(i);
+		x = twoHundredFiftySix.multiply(x).add(ImmutableBigInteger.fromString(bytes.get(i).toString()));
 	}
 
-	return ImmutableBigInteger.fromNumber(x);
+	return x;
 }
 
 /**

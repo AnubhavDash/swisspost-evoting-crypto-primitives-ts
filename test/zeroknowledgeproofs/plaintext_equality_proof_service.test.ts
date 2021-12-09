@@ -230,7 +230,7 @@ describe("PlaintextEqualityProofService calling", () => {
 
 			const zqZero = ZqElement.create(0, zqGroup);
 			const zqTwo = ZqElement.create(2, zqGroup);
-			const zqFour = ZqElement.create(4, zqGroup);
+			const zqThree = ZqElement.create(3, zqGroup);
 
 			const gqOne = GqElement.create(ImmutableBigInteger.fromString("1"), gqGroup);
 			const gqThree = GqElement.create(ImmutableBigInteger.fromString("3"), gqGroup);
@@ -254,8 +254,8 @@ describe("PlaintextEqualityProofService calling", () => {
 			const plaintextEqualityProofService = new PlaintextEqualityProofService(mockRandomService, testHashService);
 
 			// Expected proof.
-			const e = ZqElement.create(1, zqGroup);
-			const z: GroupVector<ZqElement, ZqGroup> = GroupVector.of(zqTwo, zqFour);
+			const e = ZqElement.create(4, zqGroup);
+			const z: GroupVector<ZqElement, ZqGroup> = GroupVector.of(zqThree, zqZero);
 			const expectedProof = new PlaintextEqualityProof(e, z);
 
 			const plaintextEqualityProof = plaintextEqualityProofService

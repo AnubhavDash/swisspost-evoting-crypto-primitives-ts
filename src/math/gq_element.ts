@@ -3,6 +3,7 @@ import {GqGroup} from "./gq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {HashService} from "../hashing/hash_service";
 import {ImmutableBigInteger} from "../immutable_big_integer";
 
 
@@ -64,6 +65,27 @@ export class GqElement extends GroupElement<GqGroup> {
 
 		const valueExponentiated: ImmutableBigInteger = BigIntegerOperations.modExponentiate(this.value, exponent.value, this.group.p);
 		return new GqElement(valueExponentiated, this.group);
+	}
+
+	/**
+	 * Hashes and squares an {@link ImmutableBigInteger}
+	 *
+	 * @param x the integer to be hashed and squared
+	 * @param group the group in which the output should be
+	 * @param hashService the hash service to be used
+	 * @return the squared hash as a {@link GqElement}
+	 */
+	public static hashAndSquare(x: ImmutableBigInteger, group: GqGroup, hashService: HashService): GqElement {
+		checkNotNull(x);
+		checkNotNull(group);
+		checkNotNull(hashService);
+
+		checkArgument(hashService.getHashLength() * 8 < group.q.bitLength(), "The hash length must be smaller than the bit length of this GqGroup's q.")
+
+		const x_h = hashService.recursiveHashToZq(group.q.subtract(ImmutableBigInteger.ONE), x).value.add(ImmutableBigInteger.ONE);
+
+		const x_h_2: ImmutableBigInteger = BigIntegerOperations.modExponentiate(x_h, ImmutableBigInteger.fromNumber(2), group.p);
+		return new GqElement(x_h_2, group);
 	}
 
 	private isOfSameOrderGroup(exponent: ZqElement): boolean {

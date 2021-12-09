@@ -1,6 +1,9 @@
-import {concat} from "../src/arrays";
+import {concat, cutToBitLength} from "../src/arrays";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
+import {NullPointerError} from "../src/error/null_pointer_error";
+import cutToBitLengthJson from "./cut-to-bit-length.json"
+import {Base64} from "js-base64";
 
 describe("concatenation of", () => {
 	test("0 array gives empty array", () => {
@@ -41,5 +44,35 @@ describe("concatenation of", () => {
 		const empty = ImmutableUint8Array.from([]);
 		const expected = ImmutableUint8Array.from([]);
 		expect(concat(empty)).toEqual(expected);
+	});
+});
+
+describe('cutToBitLength of', () => {
+	test("null array throws NullPointerError", () => {
+		expect(() => cutToBitLength(null, 1)).toThrow(NullPointerError);
+	});
+
+	test("null length throws IllegalArgumentError", () => {
+		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), null)).toThrow(NullPointerError);
+	});
+
+	test("requested length 0 throws IllegalArgumentError", () => {
+		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), 0)).toThrow(IllegalArgumentError);
+	});
+
+	test("too long requested length throws IllegalArgumentError", () => {
+		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), 17)).toThrow(IllegalArgumentError);
+	});
+
+	test("specific input gives expected output", () => {
+		const parameters = JSON.parse(JSON.stringify(cutToBitLengthJson));
+
+		parameters.forEach((x: any) => {
+			const requiredLength = x.input.bit_length;
+			const byteArray: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.input.value));
+			const result: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.output.result));
+
+			expect(cutToBitLength(byteArray, requiredLength)).toEqual(result);
+		})
 	});
 });

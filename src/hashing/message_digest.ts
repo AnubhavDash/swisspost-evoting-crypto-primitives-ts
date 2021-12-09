@@ -3,26 +3,30 @@ import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkNotNull} from "../validation/preconditions";
 
 /**
- * Provides functionality of a message digest algorithm. The SHA-256 algorithm is used as the hashing algorithm.
+ * Provides functionality of a message digest algorithm. The SHA3 algorithm is used as the hashing algorithm.
  */
 export class MessageDigest {
 
-	private readonly algorithmInternal = 'sha256';
+	private readonly algorithmInternal = 'sha3-256';
 
 	/**
 	 * Performs an update on the digest with the data, and then completes the hash computations.
 	 *
 	 * @param data the data to for update before the digest is completed.
+	 * @param outputLength the desired length
 	 * @return the computed hash as an array of bytes.
 	 */
-	public digest(data: ImmutableUint8Array): ImmutableUint8Array {
+	public digest(data: ImmutableUint8Array, outputLength?: number): ImmutableUint8Array {
 		checkNotNull(data);
-
-		// TODO Use window.crypto.subtle.digest or another npm dependency because NodeJS crypto is not available in pure JS context
 
 		// NodeJS Crypto module fallback
 		if (nodeJsCrypto && nodeJsCrypto.randomBytes) {
-			const hash = nodeJsCrypto.createHash(this.algorithmInternal);
+			let hash: nodeJsCrypto.Hash;
+			if (outputLength) {
+				hash = nodeJsCrypto.createHash('shake256', { outputLength:outputLength }); // NOSONAR
+			} else {
+				hash = nodeJsCrypto.createHash(this.algorithmInternal); // NOSONAR
+			}
 			hash.update(data.value());
 
 			return ImmutableUint8Array.from(hash.digest());

@@ -4,6 +4,8 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
  * Wraps a Uint8Array to provide immutability.
  */
 export class ImmutableUint8Array {
+	public static readonly BYTE_SIZE = 8;
+
 	private readonly arrayInternal: Uint8Array;
 
 	private constructor(array: Uint8Array) {
@@ -27,6 +29,11 @@ export class ImmutableUint8Array {
 	get length() {
 		return this.arrayInternal.length;
 	}
+
+	get bitLength() {
+		return this.arrayInternal.length * ImmutableUint8Array.BYTE_SIZE;
+	}
+
 
 	/**
 	 * Returns the element at index.

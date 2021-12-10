@@ -1,4 +1,4 @@
-import {byteArrayToInteger, integerToByteArray, stringToByteArray, stringToInteger} from "../src/conversions";
+import {byteArrayToInteger, integerToByteArray, integerToString, stringToByteArray, stringToInteger} from "../src/conversions";
 import {NullPointerError} from "../src/error/null_pointer_error";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
@@ -120,4 +120,32 @@ describe("stringToInteger of", () => {
 	test("numeric string with leading zeros to biginteger is correct", () => {
 		expect(stringToInteger("0021").equals(ImmutableBigInteger.fromNumber(21))).toBe(true);
 	});
+});
+
+describe("integerToString of", () => {
+    test("null biginteger to string throws", () => {
+        expect(() => integerToString(null)).toThrow(NullPointerError)
+    });
+
+    test("negative bigInteger to string throws", () => {
+        expect(() => integerToString(ImmutableBigInteger.fromNumber(-1))).toThrow(new IllegalArgumentError());
+    });
+
+    test("zero biginteger to string and back is original value", () => {
+        const value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+        const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
+
+        expect(cycledValue.equals(value)).toBe(true);
+    });
+
+    test("random biginteger to string and back is original value", () => {
+        const randomService = new RandomService();
+        for (let i = 0; i < 100; i++) {
+            const size = randomService.nextInt(32);
+            const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
+            const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
+
+            expect(cycledValue.equals(value)).toBe(true);
+        }
+    });
 });

@@ -74,3 +74,18 @@ export function stringToInteger(s: string): ImmutableBigInteger {
 
 	return ImmutableBigInteger.fromString(s, 10);
 }
+
+/**
+ * Converts a {@link ImmutableBigInteger} representation to a string representation.
+ *
+ * @param x, the {@link ImmutableBigInteger} representation to convert. Not Null, positive (including 0).
+ * @return S, the string representation of the {@link ImmutableBigInteger}.
+ * @throws NullPointerError if the {@Link ImmutableBigInteger} is null.
+ * @throws IllegalArgumentError if the {@Link ImmutableBigInteger} x is not positive.
+ */
+export function integerToString(x: ImmutableBigInteger): string {
+    checkNotNull(x);
+    checkArgument(x.compareTo(ImmutableBigInteger.ZERO) >= 0);
+
+    return x.toString(10);
+}

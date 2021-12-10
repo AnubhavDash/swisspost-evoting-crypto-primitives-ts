@@ -186,12 +186,17 @@ export class ImmutableBigInteger {
 		return [...this.bigIntegerInternal.toByteArray()];
 	}
 
-	/**
-	 * Delegates the toString function to the backing jsbn {@link BigInteger}.
-	 */
-	public toString(): string {
-		return this.bigIntegerInternal.toString();
-	}
+    /**
+     * Delegates the toString function to the backing jsbn {@link BigInteger}.
+     * @param r the radix for the string representation. If radix is omitted or defined outside the range from 2 to 36 inclusive, it will default to 10.
+     */
+    public toString(r?: number): string {
+		let radix : number = r;
+        if (r == null || r < 2 || r > 36) {
+			radix = 10;
+		}
+        return this.bigIntegerInternal.toString(radix);
+    }
 
 	/**
 	 * Returns a jsbn BigInteger from the backing jsbn {@link BigInteger}.

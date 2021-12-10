@@ -118,6 +118,35 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 	}
 
 	/**
+	 * Implements the specification GetCiphertextExponentiation algorithm. It exponentiates each element of the multi-recipient ciphertext by an exponent a.
+	 * <p>
+	 * The {@code exponent} parameter must comply with the following:
+	 * <ul>
+	 *     <li>the ciphertext to exponentiate and the exponent must belong to groups of same order.</li>
+	 * </ul>
+	 *
+	 * @param exponent a, a {@code ZqElement}. Must be non null.
+	 * @return a ciphertext whose gamma and phis values are exponentiated with {@code exponent}.
+	 * @throws NullPointerError if the exponent is null
+	 * @throws IllegalArgumentError if the exponent's group does not have the same order as this ciphertext's group
+	 */
+	public exponentiate(exponent: ZqElement): ElGamalMultiRecipientCiphertext {
+		checkNotNull(exponent);
+		checkArgument(this.group.hasSameOrderAs(exponent.group));
+		const a: ZqElement = exponent;
+		const l = this.phis.size;
+
+		const gamma: GqElement = this.gamma.exponentiate(a);
+		const phi: GqElement[] = [];
+		phi.length = l;
+		for (let i = 0; i < l; i++) {
+			phi[i] = this.phis.get(i).exponentiate(a);
+		}
+
+		return new ElGamalMultiRecipientCiphertext(gamma, GroupVector.from(phi));
+	}
+
+	/**
 	 * @return the ith phi element.
 	 */
 	get(i: number): GqElement {

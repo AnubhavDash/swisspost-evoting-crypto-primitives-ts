@@ -10,6 +10,7 @@ import {RandomService} from "../../src/math/random_service";
 import {ZqGroup} from "../../src/math/zq_group";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ElGamalGenerator} from "../tools/generators/elgamal_generator";
 
 let gqGroup: GqGroup;
 let generator: GqGroupGenerator;
@@ -121,7 +122,7 @@ describe("Get a ciphertext", () => {
 
 		// Ciphertext last element equals the compressed last elements of the key
 		const compressedKey: GqElement = validPK.stream().slice(nMessages - 1)
-				.reduce((compressed: GqElement, currentValue: GqElement) => compressed.multiply(currentValue));
+			.reduce((compressed: GqElement, currentValue: GqElement) => compressed.multiply(currentValue));
 		expect(compressedKey.equals(ciphertext.get(nMessages - 1))).toBe(true);
 	});
 
@@ -142,14 +143,14 @@ describe("Get a ciphertext", () => {
 		const group: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(11), ImmutableBigInteger.fromNumber(5), ImmutableBigInteger.fromNumber(3));
 		const message: ElGamalMultiRecipientMessage =
 			new ElGamalMultiRecipientMessage([
-					GqElement.create(ImmutableBigInteger.fromNumber(4), group),
-					GqElement.create(ImmutableBigInteger.fromNumber(5), group)
+				GqElement.create(ImmutableBigInteger.fromNumber(4), group),
+				GqElement.create(ImmutableBigInteger.fromNumber(5), group)
 			]);
 		const exponent: ZqElement = ZqElement.create(ImmutableBigInteger.fromNumber(2), ZqGroup.sameOrderAs(group));
 		const publicKey: ElGamalMultiRecipientPublicKey =
 			new ElGamalMultiRecipientPublicKey([
-					GqElement.create(ImmutableBigInteger.fromNumber(5), group),
-					GqElement.create(ImmutableBigInteger.fromNumber(9), group)
+				GqElement.create(ImmutableBigInteger.fromNumber(5), group),
+				GqElement.create(ImmutableBigInteger.fromNumber(9), group)
 			]);
 		const ciphertext: ElGamalMultiRecipientCiphertext =
 			ElGamalMultiRecipientCiphertext.create(
@@ -159,6 +160,45 @@ describe("Get a ciphertext", () => {
 			);
 
 		expect(ciphertext.equals(ElGamalMultiRecipientCiphertext.getCiphertext(message, exponent, publicKey))).toBe(true);
+	});
+});
+
+
+describe("Exponentiate a ciphertext", () => {
+	test("with null argument throws", () => {
+		const ciphertext: ElGamalMultiRecipientCiphertext = new ElGamalGenerator(gqGroup).genRandomCiphertext(5);
+
+		expect(() => ciphertext.exponentiate(null)).toThrow(NullPointerError);
+	});
+
+	test("with exponent of different group size throws", () => {
+		const ciphertext: ElGamalMultiRecipientCiphertext = new ElGamalGenerator(gqGroup).genRandomCiphertext(5);
+		const exponentDifferentGroup: ZqElement = ZqElement.create(1, new ZqGroup(gqGroup.q.add(ImmutableBigInteger.ONE)));
+
+		expect(() => ciphertext.exponentiate(exponentDifferentGroup)).toThrow(IllegalArgumentError);
+	});
+
+	test("with specific values returns expected result", () => {
+		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
+		const zZero: ZqElement = ZqElement.create(0, zqGroup);
+		const zOne: ZqElement = ZqElement.create(1, zqGroup);
+		const zTwo: ZqElement = ZqElement.create(2, zqGroup);
+
+		const gOne: GqElement = GqElement.create(ImmutableBigInteger.ONE, gqGroup);
+		const gFour: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup);
+		const gEight: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(8), gqGroup);
+		const gThirteen: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(13), gqGroup);
+		const gSixteen: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(16), gqGroup);
+		const gEighteen: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(18), gqGroup);
+
+		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(gThirteen, [gFour, gEight]);
+
+		const oneCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(gOne, [gOne, gOne]);
+		const squaredCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(gEight, [gSixteen, gEighteen]);
+
+		expect(ciphertext.exponentiate(zZero).equals(oneCiphertext)).toBe(true);
+		expect(ciphertext.exponentiate(zOne).equals(ciphertext)).toBe(true);
+		expect(ciphertext.exponentiate(zTwo).equals(squaredCiphertext)).toBe(true);
 	});
 });
 

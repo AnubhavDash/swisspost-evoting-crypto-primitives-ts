@@ -1,4 +1,4 @@
-import * as nodeJsCrypto from "crypto";
+import jsSHA from "jssha";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkNotNull} from "../validation/preconditions";
 
@@ -7,32 +7,28 @@ import {checkNotNull} from "../validation/preconditions";
  */
 export class MessageDigest {
 
-	private readonly algorithmInternal = 'sha3-256';
+	private readonly formatInternal = "UINT8ARRAY";
+	private readonly algorithmInternal = "SHA3-256";
+
+	constructor() {
+		if (!jsSHA) {
+			throw new Error(`"jsSHA" is not available`);
+		}
+	}
 
 	/**
 	 * Performs an update on the digest with the data, and then completes the hash computations.
 	 *
-	 * @param data the data to for update before the digest is completed.
-	 * @param outputLength the desired length
+	 * @param data the data to use for update before the digest is completed.
 	 * @return the computed hash as an array of bytes.
 	 */
-	public digest(data: ImmutableUint8Array, outputLength?: number): ImmutableUint8Array {
+	public digest(data: ImmutableUint8Array): ImmutableUint8Array {
 		checkNotNull(data);
+		let hash = new jsSHA(this.algorithmInternal, this.formatInternal);
 
-		// NodeJS Crypto module fallback
-		if (nodeJsCrypto && nodeJsCrypto.randomBytes) {
-			let hash: nodeJsCrypto.Hash;
-			if (outputLength) {
-				hash = nodeJsCrypto.createHash('shake256', { outputLength:outputLength }); // NOSONAR
-			} else {
-				hash = nodeJsCrypto.createHash(this.algorithmInternal); // NOSONAR
-			}
-			hash.update(data.value());
+		hash.update(data.value());
 
-			return ImmutableUint8Array.from(hash.digest());
-		}
-
-		throw new Error(`"NodeJS Crypto" is not available`);
+		return ImmutableUint8Array.from(hash.getHash(this.formatInternal));
 	}
 
 }

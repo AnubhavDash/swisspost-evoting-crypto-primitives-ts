@@ -30,10 +30,6 @@ export class ImmutableUint8Array {
 		return this.arrayInternal.length;
 	}
 
-	get bitLength() {
-		return this.arrayInternal.length * ImmutableUint8Array.BYTE_SIZE;
-	}
-
 
 	/**
 	 * Returns the element at index.

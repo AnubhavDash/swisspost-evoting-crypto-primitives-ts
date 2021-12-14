@@ -9,21 +9,24 @@ import {byteArrayToInteger, integerToByteArray, stringToByteArray} from "../conv
 import {IllegalArgumentError} from "../error/illegal_argument_error";
 import {ZqElement} from "../math/zq_element";
 import {ZqGroup} from "../math/zq_group";
+import {ShakeDigest} from "./shake_digest";
 
 export class HashService {
 
 	private static readonly HASH_LENGTH_BYTES = 32;
 	private readonly messageDigest: MessageDigest;
+	private readonly shakeDigest: ShakeDigest;
 
 	private static readonly BYTE_ARRAY_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x00]);
 	private static readonly BIG_INTEGER_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x01]);
 	private static readonly STRING_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x02]);
 
 	/**
-	 * Instantiates a recursive hash service with a SHA3-256 message digest.
+	 * Instantiates a recursive hash service with a SHA3-256 message digest and a SHAKE-256 digest.
 	 */
 	public constructor() {
 		this.messageDigest = new MessageDigest();
+		this.shakeDigest = new ShakeDigest();
 	}
 
 	/**
@@ -84,9 +87,17 @@ export class HashService {
 	/**
 	 * Computes the hash of multiple (potentially) recursive inputs and returns it as a ZqElement.
 	 *
-	 * @param upperBound the q defining the ZqGroup of the hash output
-	 * @param values the objects to be hashed
+	 * @param upperBound the q defining the ZqGroup of the hash output. Must be strictly greater than 0 with a bit length of at least 512.
+	 * @param values the objects to be hashed. Non-empty. Must not contain null.
 	 * @return the hash of the inputs as a ZqElement
+	 * @throws NullPointerError if any of the arguments is null
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>the values contain null elements</li>
+	 *     <li>the values are empty</li>
+	 *     <li>the upper bound is not positive</li>
+	 *     <li>the upper bound's bit length is smaller than 512</li>
+	 * </ul>
 	 */
 	public recursiveHashToZq(upperBound: ImmutableBigInteger, ...values: Hashable[]): ZqElement {
 		checkNotNull(upperBound);
@@ -97,6 +108,7 @@ export class HashService {
 		const q: ImmutableBigInteger = upperBound;
 
 		checkArgument(k > 0, "There must be at least one value to be hashed.");
+		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive")
 		checkArgument(q.bitLength() >= 512, "The requested bit length must be at least 512.");
 
 		let h: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...values));
@@ -111,9 +123,15 @@ export class HashService {
 	/**
 	 * Computes the hash with a requested bit length of multiple (potentially) recursive inputs.
 	 *
-	 * @param requestedBitlength the requested bit length of the output hash
-	 * @param values the objects to be hashed
+	 * @param requestedBitlength the requested bit length of the output hash. Must be strictly greater than 0 with a bit length of at least 512.
+	 * @param values the objects to be hashed. Non-empty. Must not contain null.
 	 * @return the hash of the input with the requested bit length
+	 * @throws NullPointerError if any of the arguments is null
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>the values contain null elements</li>
+	 *     <li>the requested bit length is smaller than 512</li>
+	 * </ul>
 	 */
 	public recursiveHashOfLength(requestedBitlength: number, ...values: Hashable[]): ImmutableUint8Array {
 		checkNotNull(requestedBitlength);
@@ -132,12 +150,12 @@ export class HashService {
 		} else {
 			const w = values[0];
 			if (w instanceof ImmutableUint8Array) {
-				return cutToBitLength(this.messageDigest.digest(concat(HashService.BYTE_ARRAY_PREFIX, w), L), l);
+				return cutToBitLength(this.shakeDigest.digest(concat(HashService.BYTE_ARRAY_PREFIX, w), L), l);
 			} else if (w instanceof ImmutableBigInteger) {
 				checkArgument(w.compareTo(ImmutableBigInteger.ZERO) >= 0);
-				return cutToBitLength(this.messageDigest.digest(concat(HashService.BIG_INTEGER_PREFIX, integerToByteArray(w)), L), l);
+				return cutToBitLength(this.shakeDigest.digest(concat(HashService.BIG_INTEGER_PREFIX, integerToByteArray(w)), L), l);
 			} else if (typeof w === "string") {
-				return cutToBitLength(this.messageDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)), L), l);
+				return cutToBitLength(this.shakeDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)), L), l);
 			} else if (w instanceof ImmutableArray) {
 				checkArgument(w.length !== 0, "Cannot hash an empty array.");
 
@@ -151,7 +169,7 @@ export class HashService {
 					subHashes[i] = this.recursiveHashOfLength(l, w.get(i));
 				}
 
-				return cutToBitLength(this.messageDigest.digest(concat(...subHashes), L), l);
+				return cutToBitLength(this.shakeDigest.digest(concat(...subHashes), L), l);
 			} else {
 				throw new IllegalArgumentError();
 			}

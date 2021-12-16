@@ -103,10 +103,10 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	}
 
 	public equals(o: GroupVector<E, G>): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 		return this.elements.every((el, i) => el.equals(o.elementsInternal[i]));

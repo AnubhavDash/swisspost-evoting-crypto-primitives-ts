@@ -15,7 +15,7 @@ export class PlaintextEqualityProof implements GroupVectorElement<ZqGroup> {
 		checkNotNull(e);
 		checkNotNull(z);
 
-		checkArgument(z.size == 2, "z must have exactly two elements.");
+		checkArgument(z.size === 2, "z must have exactly two elements.");
 		checkArgument(e.group.equals(z.group), "e and z must be from the same group.");
 
 		this.eInternal = e;
@@ -43,10 +43,10 @@ export class PlaintextEqualityProof implements GroupVectorElement<ZqGroup> {
 	}
 
 	public equals(o: PlaintextEqualityProof): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 		return this.eInternal.equals(o.eInternal) && this.zInternal.equals(o.zInternal);

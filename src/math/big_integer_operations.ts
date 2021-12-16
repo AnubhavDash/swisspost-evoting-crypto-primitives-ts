@@ -62,7 +62,7 @@ export class BigIntegerOperations {
 		const exponentsCopy: ImmutableBigInteger[] = [...exponents];
 
 		// The next check assures also that exponentsCopy is not empty
-		checkArgument(basesCopy.length == exponentsCopy.length, "Bases and exponents must have the same size");
+		checkArgument(basesCopy.length === exponentsCopy.length, "Bases and exponents must have the same size");
 		checkNotNull(modulus);
 		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
 

@@ -100,7 +100,7 @@ describe("A multi-recipient public key", () => {
 			const publicKey: ElGamalMultiRecipientPublicKey = generateRandomPublicKey(length);
 			const compressedPublicKey: ElGamalMultiRecipientPublicKey = publicKey.compress(length);
 
-			expect(length == compressedPublicKey.size).toBe(true);
+			expect(length === compressedPublicKey.size).toBe(true);
 			expect(publicKey.get(0).equals(compressedPublicKey.get(0))).toBe(true);
 		});
 
@@ -109,7 +109,7 @@ describe("A multi-recipient public key", () => {
 			const publicKey: ElGamalMultiRecipientPublicKey = generateRandomPublicKey(PUBLIC_KEY_SIZE);
 			const compressedPublicKey: ElGamalMultiRecipientPublicKey = publicKey.compress(length);
 
-			expect(length == compressedPublicKey.size).toBe(true);
+			expect(length === compressedPublicKey.size).toBe(true);
 		});
 
 		test("any valid length returns a compressed public key with the same first (length - 1) elements as the public key.", () => {

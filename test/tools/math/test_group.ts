@@ -20,10 +20,10 @@ export class TestGroup implements MathematicalGroup<TestGroup> {
 	}
 
 	public equals(o: TestGroup): boolean {
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this == o;
+		return this === o;
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {

@@ -162,10 +162,10 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 	}
 
 	equals(o: ElGamalMultiRecipientCiphertext): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 

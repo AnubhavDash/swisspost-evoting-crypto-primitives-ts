@@ -26,7 +26,7 @@ describe("byteArrayToInteger of", () => {
 	test("256 byte array representation is 256", () => {
 		const bytes: ImmutableUint8Array = ImmutableUint8Array.from([1, 0]);
 		const converted: ImmutableBigInteger = byteArrayToInteger(bytes);
-		expect(converted.compareTo(ImmutableBigInteger.fromNumber(256)) == 0).toBe(true);
+		expect(converted.compareTo(ImmutableBigInteger.fromNumber(256)) === 0).toBe(true);
 	});
 
 	test("random biginteger to byte and back is original value", () => {

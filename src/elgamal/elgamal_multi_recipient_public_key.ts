@@ -81,10 +81,10 @@ export class ElGamalMultiRecipientPublicKey implements ElGamalMultiRecipientObje
 	}
 
 	equals(o: ElGamalMultiRecipientPublicKey): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 		return this.publicKeyElementsInternal.equals(o.publicKeyElementsInternal);

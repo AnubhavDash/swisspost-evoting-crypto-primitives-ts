@@ -48,7 +48,7 @@ export class HashService {
 	public recursiveHash(...values: Hashable[]): ImmutableUint8Array {
 		checkNotNull(values);
 		checkArgument(values.every(v => v !== null), "Values contain a null value which cannot be hashed.");
-		checkArgument(values.length != 0, "Cannot hash no values.");
+		checkArgument(values.length !== 0, "Cannot hash no values.");
 
 		if (values.length > 1) {
 			const v: ImmutableArray<Hashable> = ImmutableArray.from(values);
@@ -66,7 +66,7 @@ export class HashService {
 			} else if (w instanceof ImmutableArray) {
 				checkArgument(w.length !== 0, "Cannot hash an empty array.");
 
-				if (w.length == 1) {
+				if (w.length === 1) {
 					return this.recursiveHash(w.get(0));
 				}
 
@@ -161,7 +161,7 @@ export class HashService {
 				checkArgument(w.length !== 0, "Cannot hash an empty array.");
 
 				const j = w.length;
-				if (j == 1) {
+				if (j === 1) {
 					return this.recursiveHashOfLength(l, w.get(0));
 				}
 				const subHashes: ImmutableUint8Array[] = [];

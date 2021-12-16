@@ -35,10 +35,10 @@ export class ElGamalMultiRecipientMessage implements ElGamalMultiRecipientObject
 	}
 
 	equals(o: ElGamalMultiRecipientMessage): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 		return this.messageElementsInternal.equals(o.messageElementsInternal);

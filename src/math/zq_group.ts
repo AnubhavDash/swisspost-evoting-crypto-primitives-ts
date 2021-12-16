@@ -46,10 +46,10 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 	}
 
 	public equals(o: ZqGroup): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 		return this.qInternal.equals(o.qInternal);

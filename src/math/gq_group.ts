@@ -80,14 +80,14 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
 		return value != null && value.compareTo(ImmutableBigInteger.ZERO) > 0 && value.compareTo(this.pInternal) < 0 &&
-			BigIntegerOperations.modExponentiate(value, this.qInternal, this.pInternal).compareTo(ImmutableBigInteger.ONE) == 0;
+			BigIntegerOperations.modExponentiate(value, this.qInternal, this.pInternal).compareTo(ImmutableBigInteger.ONE) === 0;
 	}
 
 	public equals(o: GqGroup): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 

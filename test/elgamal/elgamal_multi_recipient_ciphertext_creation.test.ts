@@ -42,7 +42,7 @@ describe("A ElGamalMultiRecipientCiphertext", () => {
 		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(validGamma, validPhis);
 		expect(validGamma.equals(ciphertext.gamma)).toBe(true);
 		expect(gqGroup.equals(ciphertext.group)).toBe(true);
-		expect(validPhis.length == ciphertext.size).toBe(true);
+		expect(validPhis.length === ciphertext.size).toBe(true);
 		expect(validPhis.every((phisElement, index) => phisElement.equals(ciphertext.get(index)))).toBe(true);
 	});
 

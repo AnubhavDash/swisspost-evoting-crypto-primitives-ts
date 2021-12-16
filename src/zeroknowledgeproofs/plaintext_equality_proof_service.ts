@@ -48,7 +48,7 @@ export class PlaintextEqualityProofService {
 		checkNotNull(preImage);
 		checkNotNull(firstPublicKey);
 		checkNotNull(secondPublicKey);
-		checkArgument(preImage.size == 2, "The preImage must be of size 2.");
+		checkArgument(preImage.size === 2, "The preImage must be of size 2.");
 
 		// Cross group checking.
 		checkArgument(firstPublicKey.group.equals(secondPublicKey.group), "The two public keys must have the same group.");
@@ -95,9 +95,9 @@ export class PlaintextEqualityProofService {
 		checkArgument(auxiliaryInformation.every(ai => ai != null), "The auxiliary information must not contain null objects.");
 
 		// Dimensions checking.
-		checkArgument(firstCiphertext.size == 1, "The first ciphertext must have exactly one phi.");
-		checkArgument(secondCiphertext.size == 1, "The second ciphertext must have exactly one phi.");
-		checkArgument(randomness.size == 2, "The randomness vector must have exactly two elements.");
+		checkArgument(firstCiphertext.size === 1, "The first ciphertext must have exactly one phi.");
+		checkArgument(secondCiphertext.size === 1, "The second ciphertext must have exactly one phi.");
+		checkArgument(randomness.size === 2, "The randomness vector must have exactly two elements.");
 
 		// Cross group checking.
 		const gqGroup: GqGroup = firstCiphertext.group;
@@ -127,7 +127,7 @@ export class PlaintextEqualityProofService {
 		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.multiply(c_1_prime.invert()));
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length != 0) {
+		if (i_aux.length !== 0) {
 			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
 				c_1_prime.toHashableForm(), i_aux);
 		} else {

@@ -13,7 +13,7 @@ import {ZqGroup} from "../math/zq_group";
 export function vectorAddition(first: GroupVector<ZqElement, ZqGroup>, second: GroupVector<ZqElement, ZqGroup>): GroupVector<ZqElement, ZqGroup> {
 	checkNotNull(first);
 	checkNotNull(second);
-	checkArgument(first.size == second.size, "The vectors to be added must have the same size.");
+	checkArgument(first.size === second.size, "The vectors to be added must have the same size.");
 	checkArgument(first.group.equals(second.group), "Both vectors must have the same group.");
 
 	let l: number = first.size;

@@ -41,10 +41,10 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> implements Gr
 	}
 
 	public equals(o: GroupElement<G>): boolean {
-		if (this == o) {
+		if (this === o) {
 			return true;
 		}
-		if (o == null || typeof this != typeof o) {
+		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
 

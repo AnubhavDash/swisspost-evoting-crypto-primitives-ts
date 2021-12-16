@@ -3,6 +3,7 @@ import {GqGroup} from "../../src/math/gq_group";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 import {GqElement} from "../../src/math/gq_element";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {GroupVector} from "../../src/group_vector";
 
 export class GqGroupGenerator {
 	private readonly groupInternal: GqGroup;
@@ -20,7 +21,8 @@ export class GqGroupGenerator {
 		let nonMember: ImmutableBigInteger;
 		do {
 			nonMember = this.randomBigInteger(this.groupInternal.p.bitLength());
-		} while (nonMember.compareTo(ImmutableBigInteger.ZERO) <= 0 || nonMember.compareTo(this.groupInternal.p) >= 0 || this.groupInternal.isGroupMember(nonMember));
+		} while (nonMember.compareTo(ImmutableBigInteger.ZERO) <= 0 || nonMember.compareTo(
+			this.groupInternal.p) >= 0 || this.groupInternal.isGroupMember(nonMember));
 		return nonMember;
 	}
 
@@ -52,6 +54,23 @@ export class GqGroupGenerator {
 			nonIdentityMember = this.genMember();
 		} while (nonIdentityMember.equals(this.groupInternal.identity));
 		return nonIdentityMember;
+	}
+
+	/**
+	 * Generate a random {@link GroupVector} of {@link GqElement} in this {@code group}.
+	 *
+	 * @param numElements the number of elements to generate.
+	 * @return a vector of {@code numElements} random {@link GqElement}.
+	 */
+	public genRandomGqElementVector(numElements: number): GroupVector<GqElement, GqGroup> {
+		const vector: GqElement[] = [];
+		vector.length = numElements;
+
+		for (let i = 0; i < numElements; i++) {
+			vector[i] = this.genMember();
+		}
+
+		return GroupVector.from(vector);
 	}
 
 	private randomBigInteger(bitLength: number): ImmutableBigInteger {

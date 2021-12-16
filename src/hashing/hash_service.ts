@@ -10,6 +10,7 @@ import {IllegalArgumentError} from "../error/illegal_argument_error";
 import {ZqElement} from "../math/zq_element";
 import {ZqGroup} from "../math/zq_group";
 import {ShakeDigest} from "./shake_digest";
+import {BYTE_SIZE} from "../constants";
 
 export class HashService {
 
@@ -143,7 +144,7 @@ export class HashService {
 
 		checkArgument(l >= 512, "The requested bit length must be at least 512.");
 
-		const L = Math.ceil(l / ImmutableUint8Array.BYTE_SIZE);
+		const L = Math.ceil(l / BYTE_SIZE);
 		if (k > 1) {
 			const v: ImmutableArray<Hashable> = ImmutableArray.of(...values);
 			return this.recursiveHashOfLength(l, v);

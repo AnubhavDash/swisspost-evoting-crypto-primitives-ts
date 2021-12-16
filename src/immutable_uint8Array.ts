@@ -4,7 +4,6 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
  * Wraps a Uint8Array to provide immutability.
  */
 export class ImmutableUint8Array {
-	public static readonly BYTE_SIZE = 8;
 
 	private readonly arrayInternal: Uint8Array;
 

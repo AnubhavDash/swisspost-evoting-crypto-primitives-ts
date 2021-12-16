@@ -1,6 +1,7 @@
 import jsSHA from "jssha";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {BYTE_SIZE} from "../constants";
 
 /**
  * Provides functionality of a message digest algorithm. The SHAKE256 algorithm is used as the hashing algorithm.
@@ -31,7 +32,7 @@ export class ShakeDigest {
 
 		hash.update(data.value());
 
-		return ImmutableUint8Array.from(hash.getHash(this.formatInternal, {outputLen: outputLength * ImmutableUint8Array.BYTE_SIZE}));
+		return ImmutableUint8Array.from(hash.getHash(this.formatInternal, {outputLen: outputLength * BYTE_SIZE}));
 	}
 
 }

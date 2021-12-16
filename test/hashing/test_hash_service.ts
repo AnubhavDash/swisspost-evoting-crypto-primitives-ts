@@ -42,7 +42,7 @@ export class TestHashService extends HashService {
 	}
 
 	public getHashLength(): number {
-		return (this.upperBoundInternal.subtract(ImmutableBigInteger.ONE).bitLength()) / 8;
+		return Math.floor((this.upperBoundInternal.subtract(ImmutableBigInteger.ONE).bitLength()) / 8);
 	}
 
 }

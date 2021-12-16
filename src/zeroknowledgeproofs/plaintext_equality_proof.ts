@@ -4,8 +4,9 @@ import {ZqGroup} from "../math/zq_group";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableArray} from "../immutable_array";
 import {Hashable} from "../hashing/hashable";
+import {GroupVectorElement} from "../group_vector_element";
 
-export class PlaintextEqualityProof {
+export class PlaintextEqualityProof implements GroupVectorElement<ZqGroup> {
 
 	private readonly eInternal: ZqElement;
 	private readonly zInternal: GroupVector<ZqElement, ZqGroup>;
@@ -27,6 +28,14 @@ export class PlaintextEqualityProof {
 
 	get z(): GroupVector<ZqElement, ZqGroup> {
 		return this.zInternal;
+	}
+
+	get group(): ZqGroup {
+		return this.eInternal.group;
+	}
+
+	get size(): number {
+		return this.zInternal.size;
 	}
 
 	public toHashableForm(): ImmutableArray<Hashable> {

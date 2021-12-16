@@ -1,5 +1,6 @@
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {checkArgument, checkNotNull} from "./validation/preconditions";
+import {BYTE_SIZE} from "./constants";
 
 export function concat(...arrays: ImmutableUint8Array[]): ImmutableUint8Array {
 	checkArgument(arrays.every(e => e != null), "Arrays must not contain nulls")
@@ -25,16 +26,16 @@ export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLengt
 	const B = byteArray;
 	const n = requestedBitLength;
 
-	const eight: number = ImmutableUint8Array.BYTE_SIZE;
+	const eight: number = BYTE_SIZE;
 
 	checkArgument(0 < n, "The requested length must be strictly positive");
 	checkArgument(n <= B.length * eight, "The requested length must not be greater than the bit length of the byte array");
 
-	const length = Math.ceil(n/eight);
+	const length = Math.ceil(n / eight);
 	const offset = B.length - length;
 	const B_prime = [];
 	if (n % eight != 0) {
-		B_prime[0] = B.get(offset) & (2**(n % eight) - 1);
+		B_prime[0] = B.get(offset) & (2 ** (n % eight) - 1);
 	} else {
 		B_prime[0] = B.get(offset);
 	}

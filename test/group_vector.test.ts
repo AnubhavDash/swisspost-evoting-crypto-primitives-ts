@@ -59,7 +59,7 @@ describe("GroupVector method validations", () => {
 		const group: TestGroup = new TestGroup();
 		const elements: TestGroupElement[] = [];
 		const randomService: RandomService = new RandomService();
-		const n: number = randomService.nextInt(100);
+		const n: number = randomService.nextInt(100) + 1;
 
 		for (let i = 0; i < n; i++) {
 			elements[i] = new TestGroupElement(group);
@@ -76,7 +76,7 @@ describe("GroupVector method validations", () => {
 		const group: TestGroup = new TestGroup();
 		const elements: TestGroupElement[] = [];
 		const randomService: RandomService = new RandomService();
-		const n: number = randomService.nextInt(100);
+		const n: number = randomService.nextInt(100) + 1;
 
 		for (let i = 0; i < n; i++) {
 			elements[i] = new TestGroupElement(group);
@@ -90,7 +90,7 @@ describe("GroupVector method validations", () => {
 		const expectedGroup: TestGroup = new TestGroup();
 		const elements: TestGroupElement[] = [];
 		const randomService: RandomService = new RandomService();
-		const n: number = randomService.nextInt(100);
+		const n: number = randomService.nextInt(100) + 1;
 
 		for (let i = 0; i < n; i++) {
 			elements[i] = new TestGroupElement(expectedGroup);

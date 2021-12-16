@@ -1,0 +1,1 @@
+export const BYTE_SIZE: number = 8;

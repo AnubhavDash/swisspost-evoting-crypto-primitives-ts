@@ -36,17 +36,17 @@ describe("A ElGamalMultiRecipientCiphertext", () => {
 				const gqGroup: GqGroup = new GqGroup(p, q, g);
 				const zqGroup: ZqGroup = new ZqGroup(q);
 
-				const messageList: GqElement[] = readValues(testParameters.input.bold_m).map(m => GqElement.create(m, gqGroup)).elements();
+				const messageList: GqElement[] = readValues(testParameters.input.bold_m).map(m => GqElement.fromValue(m, gqGroup)).elements();
 
 				const r: ImmutableBigInteger = readValue(testParameters.input.r);
 				const exponent: ZqElement = ZqElement.create(r, zqGroup);
 
-				const publicKey: GqElement[] = readValues(testParameters.input.bold_pk).map(pk => GqElement.create(pk, gqGroup)).elements();
+				const publicKey: GqElement[] = readValues(testParameters.input.bold_pk).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
 
 				const gammaOutput: ImmutableBigInteger = readValue(testParameters.output.gamma);
-				const gamma: GqElement = GqElement.create(gammaOutput, gqGroup)
+				const gamma: GqElement = GqElement.fromValue(gammaOutput, gqGroup)
 
-				const phis: GqElement[] = readValues(testParameters.output.phis).map(phi => GqElement.create(phi, gqGroup)).elements();
+				const phis: GqElement[] = readValues(testParameters.output.phis).map(phi => GqElement.fromValue(phi, gqGroup)).elements();
 
 				args.push({
 					messageList: messageList,

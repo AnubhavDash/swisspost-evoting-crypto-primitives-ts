@@ -68,12 +68,12 @@ describe('Methods validations', () => {
 	});
 
 	test("Get identity element once", () => {
-		const identity: GqElement = GqElement.create(ImmutableBigInteger.ONE, smallGroup);
+		const identity: GqElement = GqElement.fromValue(ImmutableBigInteger.ONE, smallGroup);
 		expect(identity.equals(smallGroup.identity)).toBe(true);
 	});
 
 	test("Get identity element twice", () => {
-		const identityElement: GqElement = GqElement.create(ImmutableBigInteger.ONE, smallGroup);
+		const identityElement: GqElement = GqElement.fromValue(ImmutableBigInteger.ONE, smallGroup);
 		const firstIdentity: GqElement = smallGroup.identity;
 		const secondIdentity: GqElement = smallGroup.identity;
 		expect(identityElement.equals(firstIdentity)).toBe(true);

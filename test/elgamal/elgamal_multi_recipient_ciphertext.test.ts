@@ -112,7 +112,7 @@ describe("Get a ciphertext", () => {
 		const nMessages: number = NUM_RECIPIENTS / 2;
 		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
 		const oneExponent: ZqElement = ZqElement.create(ImmutableBigInteger.ONE, zqGroup);
-		const smallOneMessage: ElGamalMultiRecipientMessage = generateMessage(GqElement.create(ImmutableBigInteger.ONE, gqGroup), nMessages);
+		const smallOneMessage: ElGamalMultiRecipientMessage = generateMessage(GqElement.fromValue(ImmutableBigInteger.ONE, gqGroup), nMessages);
 		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(smallOneMessage, oneExponent, validPK);
 
 		// With a exponent of one and message of ones, the ciphertext phis is just the public key
@@ -143,20 +143,20 @@ describe("Get a ciphertext", () => {
 		const group: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(11), ImmutableBigInteger.fromNumber(5), ImmutableBigInteger.fromNumber(3));
 		const message: ElGamalMultiRecipientMessage =
 			new ElGamalMultiRecipientMessage([
-				GqElement.create(ImmutableBigInteger.fromNumber(4), group),
-				GqElement.create(ImmutableBigInteger.fromNumber(5), group)
+				GqElement.fromValue(ImmutableBigInteger.fromNumber(4), group),
+				GqElement.fromValue(ImmutableBigInteger.fromNumber(5), group)
 			]);
 		const exponent: ZqElement = ZqElement.create(ImmutableBigInteger.fromNumber(2), ZqGroup.sameOrderAs(group));
 		const publicKey: ElGamalMultiRecipientPublicKey =
 			new ElGamalMultiRecipientPublicKey([
-				GqElement.create(ImmutableBigInteger.fromNumber(5), group),
-				GqElement.create(ImmutableBigInteger.fromNumber(9), group)
+				GqElement.fromValue(ImmutableBigInteger.fromNumber(5), group),
+				GqElement.fromValue(ImmutableBigInteger.fromNumber(9), group)
 			]);
 		const ciphertext: ElGamalMultiRecipientCiphertext =
 			ElGamalMultiRecipientCiphertext.create(
-				GqElement.create(ImmutableBigInteger.fromNumber(9), group),
-				[GqElement.create(ImmutableBigInteger.ONE, group),
-					GqElement.create(ImmutableBigInteger.fromNumber(9), group)]
+				GqElement.fromValue(ImmutableBigInteger.fromNumber(9), group),
+				[GqElement.fromValue(ImmutableBigInteger.ONE, group),
+					GqElement.fromValue(ImmutableBigInteger.fromNumber(9), group)]
 			);
 
 		expect(ciphertext.equals(ElGamalMultiRecipientCiphertext.getCiphertext(message, exponent, publicKey))).toBe(true);
@@ -184,12 +184,12 @@ describe("Exponentiate a ciphertext", () => {
 		const zOne: ZqElement = ZqElement.create(1, zqGroup);
 		const zTwo: ZqElement = ZqElement.create(2, zqGroup);
 
-		const gOne: GqElement = GqElement.create(ImmutableBigInteger.ONE, gqGroup);
-		const gFour: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup);
-		const gEight: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(8), gqGroup);
-		const gThirteen: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(13), gqGroup);
-		const gSixteen: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(16), gqGroup);
-		const gEighteen: GqElement = GqElement.create(ImmutableBigInteger.fromNumber(18), gqGroup);
+		const gOne: GqElement = GqElement.fromValue(ImmutableBigInteger.ONE, gqGroup);
+		const gFour: GqElement = GqElement.fromValue(ImmutableBigInteger.fromNumber(4), gqGroup);
+		const gEight: GqElement = GqElement.fromValue(ImmutableBigInteger.fromNumber(8), gqGroup);
+		const gThirteen: GqElement = GqElement.fromValue(ImmutableBigInteger.fromNumber(13), gqGroup);
+		const gSixteen: GqElement = GqElement.fromValue(ImmutableBigInteger.fromNumber(16), gqGroup);
+		const gEighteen: GqElement = GqElement.fromValue(ImmutableBigInteger.fromNumber(18), gqGroup);
 
 		const ciphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(gThirteen, [gFour, gEight]);
 

@@ -3,7 +3,6 @@ import {GqGroup} from "./gq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {HashService} from "../hashing/hash_service";
 import {ImmutableBigInteger} from "../immutable_big_integer";
 
 
@@ -27,7 +26,7 @@ export class GqElement extends GroupElement<GqGroup> {
 	 * @param group the {@link GqGroup} to which this element belongs.
 	 * @return a new GqElement with the specified value in the given group
 	 */
-	public static create(value: ImmutableBigInteger, group: GqGroup) {
+	public static fromValue(value: ImmutableBigInteger, group: GqGroup) {
 		checkNotNull(value);
 		checkNotNull(group);
 		checkArgument(
@@ -37,6 +36,25 @@ export class GqElement extends GroupElement<GqGroup> {
 
 		return new GqElement(value, group);
 	}
+
+	/**
+	 * Creates a <code>GqElement</code> from an {@link ImmutableBigInteger} by squaring it modulo p.
+	 *
+	 * @param element the {@link ImmutableBigInteger} to be squared. Must be non-null.
+	 * @param group the {@link GqGroup} in which to get the new GqElement. Must be non-null.
+	 * @return the squared element modulo p.
+	 */
+	public static fromSquareRoot(element: ImmutableBigInteger, group: GqGroup) {
+		checkNotNull(element);
+		checkNotNull(group);
+
+		checkArgument(element.compareTo(ImmutableBigInteger.ZERO) > 0, "The element must be strictly greater than 0");
+		checkArgument(element.compareTo(group.q) < 0, "The element must be smaller than the group's order");
+
+		const y: ImmutableBigInteger = BigIntegerOperations.modExponentiate(element, ImmutableBigInteger.fromNumber(2), group.p);
+		return new GqElement(y, group);
+	}
+
 
 	/**
 	 * Returns a <code>GqElement</code> whose value is <code>(this * element)</code>.
@@ -67,27 +85,6 @@ export class GqElement extends GroupElement<GqGroup> {
 		return new GqElement(valueExponentiated, this.group);
 	}
 
-	/**
-	 * Hashes and squares an {@link ImmutableBigInteger}
-	 *
-	 * @param x the integer to be hashed and squared
-	 * @param group the group in which the output should be
-	 * @param hashService the hash service to be used
-	 * @return the squared hash as a {@link GqElement}
-	 */
-	public static hashAndSquare(x: ImmutableBigInteger, group: GqGroup, hashService: HashService): GqElement {
-		checkNotNull(x);
-		checkNotNull(group);
-		checkNotNull(hashService);
-
-		checkArgument(hashService.getHashLength() * 8 < group.q.bitLength(), "The hash length must be smaller than the bit length of this GqGroup's q.")
-
-		const x_h = hashService.recursiveHashToZq(group.q.subtract(ImmutableBigInteger.ONE), x).value.add(ImmutableBigInteger.ONE);
-
-		const x_h_2: ImmutableBigInteger = BigIntegerOperations.modExponentiate(x_h, ImmutableBigInteger.fromNumber(2), group.p);
-		return new GqElement(x_h_2, group);
-	}
-
 	private isOfSameOrderGroup(exponent: ZqElement): boolean {
 		return this.group.hasSameOrderAs(exponent.group);
 	}
@@ -96,4 +93,6 @@ export class GqElement extends GroupElement<GqGroup> {
 		const invertedValue: ImmutableBigInteger = BigIntegerOperations.modInvert(this.value, this.group.p);
 		return new GqElement(invertedValue, this.group);
 	}
+
+
 }

@@ -58,7 +58,7 @@ describe("A ElGamalMultiRecipientCiphertext", () => {
 
 			initializeTest();
 
-			const invalidPhis: GqElement[] = [GqElement.create(ImmutableBigInteger.ONE, gqGroup), null];
+			const invalidPhis: GqElement[] = [GqElement.fromValue(ImmutableBigInteger.ONE, gqGroup), null];
 
 			const otherP: ImmutableBigInteger = ImmutableBigInteger.fromNumber(47);
 			const otherQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);

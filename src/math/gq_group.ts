@@ -57,9 +57,9 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 		checkArgument(g.compareTo(ImmutableBigInteger.ONE) > 0);
 		checkArgument(g.compareTo(p) < 0);
 		checkArgument(this.isGroupMember(g), `Group Gq generator g ${g} must be a member of the group`);
-		this.generatorInternal = GqElement.create(g, this);
+		this.generatorInternal = GqElement.fromValue(g, this);
 
-		this.identityInternal = GqElement.create(ImmutableBigInteger.ONE, this);
+		this.identityInternal = GqElement.fromValue(ImmutableBigInteger.ONE, this);
 	}
 
 	get p(): ImmutableBigInteger {

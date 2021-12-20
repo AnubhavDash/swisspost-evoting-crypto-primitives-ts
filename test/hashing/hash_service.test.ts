@@ -16,6 +16,9 @@ import {ZqElement} from "../../src/math/zq_element";
 import {ZqGroup} from "../../src/math/zq_group";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {integerToByteArray, stringToByteArray} from "../../src/conversions";
+import {GqElement} from "../../src/math/gq_element";
+import {GqGroup} from "../../src/math/gq_group";
+import {BigIntegerOperations} from "../../src/math/big_integer_operations";
 
 const TEST_INPUT_LENGTH = 5;
 
@@ -239,6 +242,43 @@ describe("recursiveHashToZq", () => {
 
 			expect(actualHash).toEqual(expectedHash);
 		});
+	});
+});
+
+
+describe('hashAndSquare', () => {
+
+	let group: GqGroup;
+	let q: ImmutableBigInteger;
+
+	beforeAll(()=> {
+		q = ImmutableBigInteger.fromNumber(11);
+		const p: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
+		const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+
+		group = new GqGroup(p, q, g);
+	});
+
+	test("of null throws NullPointerError", () => {
+		expect(() => hashService.hashAndSquare(null, group)).toThrow(NullPointerError);
+		expect(() => hashService.hashAndSquare(q, null)).toThrow(NullPointerError);
+	});
+
+	test("of too big hash length throws IllegalArgumentError", () => {
+		expect(() => hashService.hashAndSquare(q, group)).toThrow(IllegalArgumentError);
+	});
+
+	test("of specific value gives expected result", () => {
+		const x: ImmutableBigInteger = ImmutableBigInteger.fromString("4C80B8979704625337153559102FE4C8605CD7B897FC0B0F45B1B0951C4E2747753AD5B5B97E5EDBFE0EAED87CDA7996B5CE0463F22684971721AFE8B4582AA7A399992FE24B4EC85FBA1CBEF8FB73F2EC24F617D0D1408245D83583BDB68630134734B4A9567A3EC1C8DE499AFDC22F5C0F43448AFEDD8C58F8BBCE7D8D59B8AF92E223E97BB2A6E7C005B8AE1FAAC7CE06C61053A8A891F15888C0C514F2687A077F62E38985AB65976C7C13B8052E1A95C1F4506AA350FEFAAD3B7BF94162B87413CCF8B1FC48985D5B72291992D45392C63BAFB7A22E315EB47D6E5AD4964445D8DB9E9231BCDF6624320CF158E4CA077363B5AA95CE8178269487DADB7E", 16);
+
+		const q: ImmutableBigInteger = ImmutableBigInteger.fromString("5BF0A8B1457695355FB8AC404E7A79E3B1738B079C5A6D2B53C26C8228C867F799273B9C49367DF2FA5FC6C6C618EBB1ED0364055D88C2F5A7BE3DABABFACAC24867EA3EBE0CDDA10AC6CAAA7BDA35E76AAE26BCFEAF926B309E18E1C1CD16EFC54D13B5E7DFD0E43BE2B1426D5BCE6A6159949E9074F2F5781563056649F6C3A21152976591C7F772D5B56EC1AFE8D03A9E8547BC729BE95CADDBCEC6E57632160F4F91DC14DAE13C05F9C39BEFC5D98068099A50685EC322E5FD39D30B07FF1C9E2465DDE5030787FC763698DF5AE6776BF9785D84400B8B1DE306FA2D07658DE6944D8365DFF510D68470C23F9FB9BC6AB676CA3206B77869E9BDF34E8031", 16);
+		const p: ImmutableBigInteger = q.multiply(ImmutableBigInteger.fromNumber(2)).add(ImmutableBigInteger.ONE);
+		const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
+		const group: GqGroup = new GqGroup(p, q, g);
+
+		const hashValue: ImmutableBigInteger = ImmutableBigInteger.fromString("32BE0928B88AD7D03948441BDA95DF8E2D1BFE488232E67496B6590252B1819D59D75E376C0FAAE53FF13BDE6F491E965BE4053063A9A014B861B09B26D5D641727A075A882D5C5B50395E5729454D43596D95A2A410A3549450FB1A4B1DCFFB83FE90D7F310AED8D0719275CD5E6979F68131C707952B623C8E34E3E8BA9DDEC8A76838820625F539138B986F7294928C67BC10FD80811A0300BC9B79E1098512FE6108440452ED002283B97C9E099BA83E262D311C94C497F93987F643ABD88188E2CC2A1D4E29504C6B2AA783592C9C76F3906C5EAEDE056228F871159631D57D25B36D1C8D0BB779E0B5EEAD00FBFF5A11B82D116D5CA277CAE3718E0D34", 16);
+		const expected: GqElement = GqElement.fromValue(BigIntegerOperations.modExponentiate(hashValue, ImmutableBigInteger.fromNumber(2), p), group);
+		expect(hashService.hashAndSquare(x, group)).toEqual(expected);
 	});
 });
 

@@ -42,7 +42,7 @@ export class GqGroupGenerator {
 	 * Generate a GqElement belonging to the group.
 	 */
 	public genMember(): GqElement {
-		return GqElement.create(this.genMemberValue(), this.groupInternal);
+		return GqElement.fromValue(this.genMemberValue(), this.groupInternal);
 	}
 
 	/**

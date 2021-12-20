@@ -11,16 +11,17 @@ import {ZqElement} from "../math/zq_element";
 import {ZqGroup} from "../math/zq_group";
 import {ShakeDigest} from "./shake_digest";
 import {BYTE_SIZE} from "../constants";
+import {GqGroup} from "../math/gq_group";
+import {GqElement} from "../math/gq_element";
 
 export class HashService {
 
 	private static readonly HASH_LENGTH_BYTES = 32;
-	private readonly messageDigest: MessageDigest;
-	private readonly shakeDigest: ShakeDigest;
-
 	private static readonly BYTE_ARRAY_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x00]);
 	private static readonly BIG_INTEGER_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x01]);
 	private static readonly STRING_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x02]);
+	private readonly messageDigest: MessageDigest;
+	private readonly shakeDigest: ShakeDigest;
 
 	/**
 	 * Instantiates a recursive hash service with a SHA3-256 message digest and a SHAKE-256 digest.
@@ -40,9 +41,6 @@ export class HashService {
 	 * <ul>
 	 * 	<li>If the input object(s) are modified during the calculation of the hash, the output is undefined.</li>
 	 * 	<li>It is the caller's responsibility to make sure that the input is not infinite (for example if it contains self-references).</li>
-	 * 	<li>Inputs of different type that have the same byte representation can hash to the same value (for example the empty string and the empty
-	 * byte array, or the integer 1 and the byte array 0x1). It is the caller's responsibility to make sure to avoid these collisions by making sure
-	 * the domain of each input element is well defined. </li>
 	 * </ul>
 	 */
 	public recursiveHash(...values: Hashable[]): ImmutableUint8Array {
@@ -86,37 +84,56 @@ export class HashService {
 	}
 
 	/**
-	 * Computes the hash of multiple (potentially) recursive inputs and returns it as a ZqElement.
+	 * Hashes and squares an {@link ImmutableBigInteger} to return a {@link GqElement}.
 	 *
-	 * @param upperBound the q defining the ZqGroup of the hash output. Must be strictly greater than 0 with a bit length of at least 512.
-	 * @param values the objects to be hashed. Non-empty. Must not contain null.
-	 * @return the hash of the inputs as a ZqElement
-	 * @throws NullPointerError if any of the arguments is null
-	 * @throws IllegalArgumentError if
-	 * <ul>
-	 *     <li>the values contain null elements</li>
-	 *     <li>the values are empty</li>
-	 *     <li>the upper bound is not positive</li>
-	 *     <li>the upper bound's bit length is smaller than 512</li>
-	 * </ul>
+	 * @param x the {@link ImmutableBigInteger} to be hashed and squared. Must be non-null.
+	 * @param group The group to which the returned GqElement has to belong. Must be non-null.
+	 * @return the squared hash of x as {@link GqElement}
 	 */
-	public recursiveHashToZq(upperBound: ImmutableBigInteger, ...values: Hashable[]): ZqElement {
-		checkNotNull(upperBound);
+	public hashAndSquare(x: ImmutableBigInteger, group: GqGroup): GqElement {
+		checkNotNull(x);
+		checkNotNull(group);
+
+		checkArgument(this.getHashLength() * BYTE_SIZE < group.q.bitLength(), "The hash length must be smaller than the bit length of this GqGroup's q.")
+
+		const q: ImmutableBigInteger = group.q;
+
+		const x_h = this.recursiveHashToZq(q.subtract(ImmutableBigInteger.ONE), x).value.add(ImmutableBigInteger.ONE);
+
+		return GqElement.fromSquareRoot(x_h, group);
+	}
+
+	/**
+	 * Computes the hash in Z<sub>q</sub> of multiple (potentially) recursive inputs.
+	 *
+	 * @param exclusiveUpperBound the exlusive upper bound for the hash to be returned. Must be strictly positive.
+	 * @param values              the objects to be hashed. Must be non-null.
+	 * @return the result of the hashing as a {@link ZqElement} smaller than q
+	 * @throws NullPointerError     if any of the arguments is null
+	 * @throws IllegalArgumentError if
+	 * 	<ul>
+	 *		<li>values contain null elements</li>
+	 * 		<li>values are empty</li>
+	 * 		<li>the requested bit length is smaller than 512</li>
+	 * 	</ul>
+	 */
+	public recursiveHashToZq(exclusiveUpperBound: ImmutableBigInteger, ...values: Hashable[]): ZqElement {
+		checkNotNull(exclusiveUpperBound);
 		checkNotNull(values);
-		checkArgument(values.every(v => v !== null), "Values contain a null value which cannot be hashed.");
+		checkArgument(values.every(value => value !== null), "Values contain a null value which cannot be hashed.");
 
 		const k = values.length;
-		const q: ImmutableBigInteger = upperBound;
+		const q: ImmutableBigInteger = exclusiveUpperBound;
+		const v: Hashable[] = values;
 
-		checkArgument(k > 0, "There must be at least one value to be hashed.");
-		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive")
-		checkArgument(q.bitLength() >= 512, "The requested bit length must be at least 512.");
+		checkArgument(k > 0, "Cannot hash no values.");
+		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive.")
+		checkArgument(q.bitLength() >= 512, "The exclusive upper bound must have a bit length of at least 512.");
 
-		let h: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...values));
+		let h: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...v));
 		while (h.compareTo(q) >= 0) {
-			let v_prepend_h: Hashable[] = [...values];
-			v_prepend_h.unshift(h);
-			h = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...v_prepend_h));
+			let h_prependedTo_v: Hashable[] = [h, ...v];
+			h = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...h_prependedTo_v));
 		}
 		return ZqElement.create(h, new ZqGroup(q));
 	}

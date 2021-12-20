@@ -169,10 +169,10 @@ class TestValues {
 	private readonly gqGroup = new GqGroup(this.p, this.q, this.g);
 	private readonly zqGroup = new ZqGroup(this.q);
 
-	private readonly gThree = GqElement.create(ImmutableBigInteger.fromNumber(3), this.gqGroup);
-	private readonly gFour = GqElement.create(ImmutableBigInteger.fromNumber(4), this.gqGroup);
-	private readonly gFive = GqElement.create(ImmutableBigInteger.fromNumber(5), this.gqGroup);
-	private readonly gNine = GqElement.create(ImmutableBigInteger.fromNumber(9), this.gqGroup);
+	private readonly gThree = GqElement.fromValue(ImmutableBigInteger.fromNumber(3), this.gqGroup);
+	private readonly gFour = GqElement.fromValue(ImmutableBigInteger.fromNumber(4), this.gqGroup);
+	private readonly gFive = GqElement.fromValue(ImmutableBigInteger.fromNumber(5), this.gqGroup);
+	private readonly gNine = GqElement.fromValue(ImmutableBigInteger.fromNumber(9), this.gqGroup);
 
 	private readonly zTwo = ZqElement.create(ImmutableBigInteger.fromNumber(2), this.zqGroup);
 	private readonly zThree = ZqElement.create(ImmutableBigInteger.fromNumber(3), this.zqGroup);

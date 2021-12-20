@@ -90,10 +90,10 @@ describe("PlaintextEqualityProofService calling", () => {
 			const zqGroup = new ZqGroup(ImmutableBigInteger.fromString("5"));
 			const zero = ZqElement.create(ImmutableBigInteger.fromString("0"), zqGroup);
 			const three = ZqElement.create(ImmutableBigInteger.fromString("3"), zqGroup);
-			const one = GqElement.create(ImmutableBigInteger.fromString("1"), gqGroup);
-			const four = GqElement.create(ImmutableBigInteger.fromString("4"), gqGroup);
-			const five = GqElement.create(ImmutableBigInteger.fromString("5"), gqGroup);
-			const nine = GqElement.create(ImmutableBigInteger.fromString("9"), gqGroup);
+			const one = GqElement.fromValue(ImmutableBigInteger.fromString("1"), gqGroup);
+			const four = GqElement.fromValue(ImmutableBigInteger.fromString("4"), gqGroup);
+			const five = GqElement.fromValue(ImmutableBigInteger.fromString("5"), gqGroup);
+			const nine = GqElement.fromValue(ImmutableBigInteger.fromString("9"), gqGroup);
 
 			const image: GroupVector<GqElement, GqGroup> = computePhiPlaintextEquality(GroupVector.of(zero, three), four, nine);
 			const expectedImage: GroupVector<GqElement, GqGroup> = GroupVector.of(one, five, four);
@@ -232,15 +232,15 @@ describe("PlaintextEqualityProofService calling", () => {
 			const zqTwo = ZqElement.create(2, zqGroup);
 			const zqThree = ZqElement.create(3, zqGroup);
 
-			const gqOne = GqElement.create(ImmutableBigInteger.fromString("1"), gqGroup);
-			const gqThree = GqElement.create(ImmutableBigInteger.fromString("3"), gqGroup);
-			const gqFive = GqElement.create(ImmutableBigInteger.fromString("5"), gqGroup);
+			const gqOne = GqElement.fromValue(ImmutableBigInteger.fromString("1"), gqGroup);
+			const gqThree = GqElement.fromValue(ImmutableBigInteger.fromString("3"), gqGroup);
+			const gqFive = GqElement.fromValue(ImmutableBigInteger.fromString("5"), gqGroup);
 
 			// Inputs.
 			const firstCiphertext = ElGamalMultiRecipientCiphertext.create(gqThree, [gqOne]);
 			const secondCiphertext = ElGamalMultiRecipientCiphertext.create(gqThree, [gqFive]);
-			const firstPublicKey = GqElement.create(ImmutableBigInteger.fromString("4"), gqGroup);
-			const secondPublicKey = GqElement.create(ImmutableBigInteger.fromString("9"), gqGroup);
+			const firstPublicKey = GqElement.fromValue(ImmutableBigInteger.fromString("4"), gqGroup);
+			const secondPublicKey = GqElement.fromValue(ImmutableBigInteger.fromString("9"), gqGroup);
 			const randomness: GroupVector<ZqElement, ZqGroup> = GroupVector.of(zqTwo, zqTwo);
 			const i_aux = ["aux", "info"];
 

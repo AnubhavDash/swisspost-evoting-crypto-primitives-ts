@@ -1,4 +1,4 @@
-import {vectorAddition, vectorScalarMultiplication} from "../../src/zeroknowledgeproofs/vector_utils";
+import {vectorAddition, vectorExponentiation, vectorMultiplication, vectorScalarMultiplication} from "../../src/zeroknowledgeproofs/vector_utils";
 import {ZqGroup} from "../../src/math/zq_group";
 import {GroupVector} from "../../src/group_vector";
 import {ZqElement} from "../../src/math/zq_element";
@@ -8,11 +8,16 @@ import {RandomService} from "../../src/math/random_service";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {GqGroup} from "../../src/math/gq_group";
+import {GqElement} from "../../src/math/gq_element";
+import {GqGroupGenerator} from "../tools/gq_group_generator";
 
 const group = GroupTestData.getGroup();
 const otherGroup = GroupTestData.getDifferentGqGroup(group);
 const zqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(group));
 const otherZqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(otherGroup));
+const gqGroupGenerator = new GqGroupGenerator(group);
+const otherGqGroupGenerator = new GqGroupGenerator(otherGroup);
 
 const MAX_LENGTH = 10;
 const randomService = new RandomService();
@@ -83,6 +88,147 @@ describe("vector addition with", () => {
 			const addition = vectorAddition(first, second);
 
 			expect(addition.equals(expected)).toBe(true);
+		});
+	});
+
+});
+
+describe("vector multiply with", () => {
+
+	let vectorSize: number;
+	let firstVector: GroupVector<GqElement, GqGroup>;
+	let secondVector: GroupVector<GqElement, GqGroup>;
+
+	beforeEach(() => {
+		vectorSize = randomService.nextInt(MAX_LENGTH) + 1;
+		firstVector = gqGroupGenerator.genRandomGqElementVector(vectorSize);
+		secondVector = gqGroupGenerator.genRandomGqElementVector(vectorSize);
+	});
+
+	test("valid parameters gives valid vector", () => {
+		const product: GroupVector<GqElement, GqGroup> = vectorMultiplication(firstVector, secondVector);
+
+		expect(product.size).toEqual(vectorSize);
+		expect(firstVector.group.equals(product.group)).toBe(true);
+	});
+
+	test("any null parameter throws NullPointerError", () => {
+		expect(() => vectorMultiplication(null, secondVector)).toThrow(NullPointerError);
+		expect(() => vectorMultiplication(firstVector, null)).toThrow(NullPointerError);
+	});
+
+	test("vectors of different sizes throws IllegalArgumentException", () => {
+		const tooLongVector = gqGroupGenerator.genRandomGqElementVector(vectorSize + 1);
+
+		expect(() => vectorMultiplication(tooLongVector, secondVector))
+			.toThrow(new IllegalArgumentError("The vectors to be multiplied must have the same size."));
+	});
+
+	test("vectors of different groups throws IllegalArgumentException", () => {
+		const diffGroupVector = otherGqGroupGenerator.genRandomGqElementVector(vectorSize);
+
+		expect(() => vectorMultiplication(diffGroupVector, secondVector)).toThrow(new IllegalArgumentError("Both vectors must have the same group."));
+	});
+
+	describe("specific values gives expected vector multiplication", () => {
+		interface Argument {
+			first: GroupVector<GqElement, GqGroup>;
+			second: GroupVector<GqElement, GqGroup>;
+			expected: GroupVector<GqElement, GqGroup>;
+		}
+
+		function multiplicationArgumentsProvider(): Argument[] {
+			const p = ImmutableBigInteger.fromString("11");
+			const q = ImmutableBigInteger.fromString("5");
+			const g = ImmutableBigInteger.fromString("3");
+			const gqGroup = new GqGroup(p, q, g);
+
+			const firstVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup));
+			const secondVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(3), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup));
+			const oneVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup));
+			const firstVectorInverted = GroupVector.from<GqElement, GqGroup>(firstVector.elements.map(element => (element.invert())));
+
+			const expected = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(3), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(5), gqGroup));
+
+			return [
+				{first: firstVector, second: secondVector, expected: expected},
+				{first: firstVector, second: oneVector, expected: firstVector},
+				{first: firstVector, second: firstVectorInverted, expected: oneVector},
+				{first: oneVector, second: oneVector, expected: oneVector}
+			];
+		}
+
+		test.each(multiplicationArgumentsProvider())("multiplication", ({first, second, expected}) => {
+			const multiplication = vectorMultiplication(first, second);
+
+			expect(multiplication.equals(expected)).toBe(true);
+		});
+	});
+
+});
+
+describe("vector exponentiate with", () => {
+
+	let vectorSize: number;
+	let vector: GroupVector<GqElement, GqGroup>;
+	let exponent: ZqElement;
+
+	beforeEach(() => {
+		vectorSize = randomService.nextInt(MAX_LENGTH) + 1;
+		vector = gqGroupGenerator.genRandomGqElementVector(vectorSize);
+		exponent = zqGroupGenerator.genRandomZqElementMember();
+	});
+
+	test("valid parameters gives valid vector", () => {
+		const product: GroupVector<GqElement, GqGroup> = vectorExponentiation(vector, exponent);
+
+		expect(product.size).toEqual(vectorSize);
+		expect(vector.group.equals(product.group)).toBe(true);
+	});
+
+	test("any null parameter throws NullPointerException", () => {
+		expect(() => vectorExponentiation(null, exponent)).toThrow(NullPointerError);
+		expect(() => vectorExponentiation(vector, null)).toThrow(NullPointerError);
+	});
+
+	describe("specific values gives expected vector exponentation", () => {
+		interface Argument {
+			vector: GroupVector<GqElement, GqGroup>;
+			exponent: ZqElement;
+			expected: GroupVector<GqElement, GqGroup>;
+		}
+
+		function exponentiateArgumentsProvider(): Argument[] {
+			const p = ImmutableBigInteger.fromString("11");
+			const q = ImmutableBigInteger.fromString("5");
+			const g = ImmutableBigInteger.fromString("3");
+			const gqGroup = new GqGroup(p, q, g);
+
+			const oneExponent: ZqElement = ZqElement.create(1, ZqGroup.sameOrderAs(gqGroup));
+			const zeroExponent: ZqElement = ZqElement.create(0, ZqGroup.sameOrderAs(gqGroup));
+
+			const firstVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup));
+			const firstVectorNegated = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup).invert(), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup).invert());
+			const fourExponent: ZqElement = ZqElement.create(4, ZqGroup.sameOrderAs(gqGroup));
+			const threeExponent: ZqElement = ZqElement.create(4, ZqGroup.sameOrderAs(gqGroup));
+			const firstVectorInverted = GroupVector.from<GqElement, GqGroup>(firstVector.elements
+				.map(element => element.exponentiate(threeExponent))
+				.map(exponentiatedElement => (exponentiatedElement.invert())));
+			const oneVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup));
+			const expected = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(3), gqGroup));
+
+			return [
+				{vector: firstVector, exponent: fourExponent, expected: expected},
+				{vector: firstVectorInverted, exponent: threeExponent, expected: firstVectorNegated},
+				{vector: firstVector, exponent: oneExponent, expected: firstVector},
+				{vector: firstVector, exponent: zeroExponent, expected: oneVector}
+			];
+		}
+
+		test.each(exponentiateArgumentsProvider())("exponentiation", ({vector, exponent, expected}) => {
+			const exponentiate = vectorExponentiation(vector, exponent);
+
+			expect(exponentiate.equals(expected)).toBe(true);
 		});
 	});
 

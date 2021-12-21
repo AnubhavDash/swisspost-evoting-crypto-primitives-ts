@@ -16,6 +16,8 @@ import {TestHashService} from "../hashing/test_hash_service";
 import {HashService} from "../../src/hashing/hash_service";
 import {PlaintextEqualityProof} from "../../src/zeroknowledgeproofs/plaintext_equality_proof";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import realValuesJson from './verify-plaintext-equality.json';
+import {ImmutableArray} from "../../src/immutable_array";
 
 const {computePhiPlaintextEquality} = PlaintextEqualityProofService;
 
@@ -51,13 +53,13 @@ describe("PlaintextEqualityProofService calling", () => {
 			expect(image.size).toBe(3);
 		});
 
-		test("null parameters throws NullPointerException", () => {
+		test("null parameters throws NullPointerError", () => {
 			expect(() => computePhiPlaintextEquality(null, firstPublicKey, secondPublicKey)).toThrow(NullPointerError);
 			expect(() => computePhiPlaintextEquality(preImage, null, secondPublicKey)).toThrow(NullPointerError);
 			expect(() => computePhiPlaintextEquality(preImage, firstPublicKey, null)).toThrow(NullPointerError);
 		});
 
-		test("wrong size preImage throws IllegalArgumentException", () => {
+		test("wrong size preImage throws IllegalArgumentError", () => {
 			const tooShortPreImage = zqGroupGenerator.genRandomZqElementVector(1);
 			expect(() => computePhiPlaintextEquality(tooShortPreImage, firstPublicKey, secondPublicKey))
 				.toThrow(new IllegalArgumentError("The preImage must be of size 2."));
@@ -67,7 +69,7 @@ describe("PlaintextEqualityProofService calling", () => {
 				.toThrow(new IllegalArgumentError("The preImage must be of size 2."));
 		});
 
-		test("public keys having different groups throws IllegalArgumentException", () => {
+		test("public keys having different groups throws IllegalArgumentError", () => {
 			const otherGroupFirstPublicKey = otherGqGroupGenerator.genMember();
 			expect(() => computePhiPlaintextEquality(preImage, otherGroupFirstPublicKey, secondPublicKey))
 				.toThrow(new IllegalArgumentError("The two public keys must have the same group."));
@@ -77,7 +79,7 @@ describe("PlaintextEqualityProofService calling", () => {
 				.toThrow(new IllegalArgumentError("The two public keys must have the same group."));
 		});
 
-		test("preImage and keys having different groups throws IllegalArgumentException", () => {
+		test("preImage and keys having different groups throws IllegalArgumentError", () => {
 			const otherGroupPreImage = otherZqGroupGenerator.genRandomZqElementVector(2);
 
 			expect(() => computePhiPlaintextEquality(otherGroupPreImage, firstPublicKey, secondPublicKey))
@@ -128,7 +130,7 @@ describe("PlaintextEqualityProofService calling", () => {
 				randomness, [])).not.toThrow();
 		});
 
-		test("null parameters throws NullPointerException", () => {
+		test("null parameters throws NullPointerError", () => {
 			expect(() => plaintextEqualityProofService.genPlaintextEqualityProof(null, secondCiphertext, firstPublicKey, secondPublicKey, randomness,
 				auxiliaryInformation)).toThrow(NullPointerError);
 			expect(() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, null, firstPublicKey, secondPublicKey, randomness,
@@ -143,14 +145,14 @@ describe("PlaintextEqualityProofService calling", () => {
 				randomness, null)).toThrow(NullPointerError);
 		});
 
-		test("auxiliary information containing null throws IllegalArgumentException", () => {
+		test("auxiliary information containing null throws IllegalArgumentError", () => {
 			auxiliaryInformation[0] = null;
 
 			expect(() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
 				randomness, auxiliaryInformation)).toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
 
-		test("wrong size ciphertexts throws IllegalArgumentException", () => {
+		test("wrong size ciphertexts throws IllegalArgumentError", () => {
 			// Wrong first ciphertext.
 			const wrongSizeFirstCiphertext = elGamalGenerator.genRandomCiphertext(2);
 
@@ -166,7 +168,7 @@ describe("PlaintextEqualityProofService calling", () => {
 				.toThrow(new IllegalArgumentError("The second ciphertext must have exactly one phi."));
 		});
 
-		test("wrong size randomness throws IllegalArgumentException", () => {
+		test("wrong size randomness throws IllegalArgumentError", () => {
 			const shortRandomness = zqGroupGenerator.genRandomZqElementVector(1);
 			expect(() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
 				shortRandomness, auxiliaryInformation)).toThrow(new IllegalArgumentError("The randomness vector must have exactly two elements."));
@@ -176,12 +178,12 @@ describe("PlaintextEqualityProofService calling", () => {
 				longRandomness, auxiliaryInformation)).toThrow(new IllegalArgumentError("The randomness vector must have exactly two elements."));
 		});
 
-		describe("not all inputs from same GqGroup throws IllegalArgumentException", () => {
+		describe("not all inputs from same GqGroup throws IllegalArgumentError", () => {
 			interface Argument {
-				firstC: ElGamalMultiRecipientCiphertext;
-				secondC: ElGamalMultiRecipientCiphertext;
-				firstP: GqElement;
-				secondP: GqElement;
+				firstCiphertext: ElGamalMultiRecipientCiphertext;
+				secondCiphertext: ElGamalMultiRecipientCiphertext;
+				firstPublicKey: GqElement;
+				secondPublicKey: GqElement;
 			}
 
 			function differentGroupInputsProvider(): Argument[] {
@@ -198,22 +200,42 @@ describe("PlaintextEqualityProofService calling", () => {
 				const otherSecondPublicKey = otherGqGroupGenerator.genMember();
 
 				return [
-					{firstC: otherFirstCiphertext, secondC: secondCiphertext, firstP: firstPublicKey, secondP: secondPublicKey},
-					{firstC: firstCiphertext, secondC: otherSecondCiphertext, firstP: firstPublicKey, secondP: secondPublicKey},
-					{firstC: firstCiphertext, secondC: secondCiphertext, firstP: otherFirstPublicKey, secondP: secondPublicKey},
-					{firstC: firstCiphertext, secondC: secondCiphertext, firstP: firstPublicKey, secondP: otherSecondPublicKey}
+					{
+						firstCiphertext: otherFirstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: secondPublicKey
+					},
+					{
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: otherSecondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: secondPublicKey
+					},
+					{
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: otherFirstPublicKey,
+						secondPublicKey: secondPublicKey
+					},
+					{
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: otherSecondPublicKey
+					}
 				];
 			}
 
-			test.each(differentGroupInputsProvider())("throws $exception", ({firstC, secondC, firstP, secondP}) => {
+			test.each(differentGroupInputsProvider())("throws $exception", ({firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey}) => {
 				expect(
-					() => plaintextEqualityProofService.genPlaintextEqualityProof(firstC, secondC, firstP, secondP, randomness, auxiliaryInformation))
+					() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey, randomness, auxiliaryInformation))
 					.toThrow(new IllegalArgumentError("The ciphertexts and public keys must all belong to the same group."));
 			});
 
 		});
 
-		test("randomness with group of different order throws IllegalArgumentException", () => {
+		test("randomness with group of different order throws IllegalArgumentError", () => {
 			const otherRandomness = otherZqGroupGenerator.genRandomZqElementVector(2);
 
 			expect(() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
@@ -265,4 +287,260 @@ describe("PlaintextEqualityProofService calling", () => {
 
 	});
 
+	describe("verifyPlaintextEquality with", () => {
+		let firstCiphertext: ElGamalMultiRecipientCiphertext;
+		let secondCiphertext: ElGamalMultiRecipientCiphertext;
+		let firstPublicKey: GqElement;
+		let secondPublicKey: GqElement;
+		let randomness: GroupVector<ZqElement, ZqGroup>;
+		let plaintextEqualityProof: PlaintextEqualityProof;
+		let auxiliaryInformation: string[];
+
+		beforeEach(() => {
+			firstCiphertext = elGamalGenerator.genRandomCiphertext(1);
+			secondCiphertext = elGamalGenerator.genRandomCiphertext(1);
+			firstPublicKey = gqGroupGenerator.genMember();
+			secondPublicKey = gqGroupGenerator.genMember();
+			randomness = zqGroupGenerator.genRandomZqElementVector(2);
+			auxiliaryInformation = ["asdfsdfglkm", "sdfsd0sdfksédf"];
+			plaintextEqualityProof = plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey,
+				secondPublicKey, randomness, auxiliaryInformation);
+		});
+
+		test("valid parameters does not throw", () => {
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, auxiliaryInformation)).not.toThrow();
+
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, [])).not.toThrow();
+		});
+
+		test("null parameters throws NullPointerError", () => {
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(null, secondCiphertext, firstPublicKey, secondPublicKey, plaintextEqualityProof,
+				auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, null, firstPublicKey, secondPublicKey, plaintextEqualityProof,
+				auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, null, secondPublicKey, plaintextEqualityProof,
+				auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, null, plaintextEqualityProof,
+				auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				null, auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, null)).toThrow(NullPointerError);
+		});
+
+		test("auxiliary information containing null throws IllegalArgumentError", () => {
+			auxiliaryInformation[0] = null;
+
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, auxiliaryInformation)).toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
+		});
+
+		test("wrong size ciphertexts throws IllegalArgumentError", () => {
+			// Wrong first ciphertext.
+			const wrongSizeFirstCiphertext = elGamalGenerator.genRandomCiphertext(2);
+
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(wrongSizeFirstCiphertext, secondCiphertext, firstPublicKey,
+				secondPublicKey, plaintextEqualityProof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The first ciphertext must have exactly one phi."));
+
+			// Wrong second ciphertext.
+			const wrongSizeSecondCiphertext = elGamalGenerator.genRandomCiphertext(2);
+
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, wrongSizeSecondCiphertext, firstPublicKey,
+				secondPublicKey, plaintextEqualityProof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The second ciphertext must have exactly one phi."));
+		});
+
+		describe("not all inputs from same GqGroup throws IllegalArgumentError", () => {
+			interface Argument {
+				firstCiphertext: ElGamalMultiRecipientCiphertext;
+				secondCiphertext: ElGamalMultiRecipientCiphertext;
+				firstPublicKey: GqElement;
+				secondPublicKey: GqElement;
+				plaintextEqualityProof: PlaintextEqualityProof;
+			}
+
+			function differentGroupInputsProvider(): Argument[] {
+				firstCiphertext = elGamalGenerator.genRandomCiphertext(1);
+				secondCiphertext = elGamalGenerator.genRandomCiphertext(1);
+				firstPublicKey = gqGroupGenerator.genMember();
+				secondPublicKey = gqGroupGenerator.genMember();
+				randomness = zqGroupGenerator.genRandomZqElementVector(2); //Call not the beforeEach function because provider is in a describe function and not in a test function
+				auxiliaryInformation = ["asdfsdfglkm", "sdfsd0sdfksédf"]; //Call not the beforeEach function because provider is in a describe function and not in a test function
+				plaintextEqualityProof = plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey,
+					secondPublicKey, randomness, auxiliaryInformation);
+
+				const otherElGamalGenerator = new ElGamalGenerator(otherGroup);
+
+				const otherFirstCiphertext = otherElGamalGenerator.genRandomCiphertext(1);
+				const otherSecondCiphertext = otherElGamalGenerator.genRandomCiphertext(1);
+				const otherFirstPublicKey = otherGqGroupGenerator.genMember();
+				const otherSecondPublicKey = otherGqGroupGenerator.genMember();
+
+				return [
+					{
+						firstCiphertext: otherFirstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: secondPublicKey,
+						plaintextEqualityProof: plaintextEqualityProof
+					},
+					{
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: otherSecondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: secondPublicKey,
+						plaintextEqualityProof: plaintextEqualityProof
+					},
+					{
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: otherFirstPublicKey,
+						secondPublicKey: secondPublicKey,
+						plaintextEqualityProof: plaintextEqualityProof
+					},
+					{
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: otherSecondPublicKey,
+						plaintextEqualityProof: plaintextEqualityProof
+					}
+				];
+			}
+
+			test.each(differentGroupInputsProvider())("throws $exception", ({
+																				firstCiphertext,
+																				secondCiphertext,
+																				firstPublicKey,
+																				secondPublicKey,
+																				plaintextEqualityProof
+																			}) => {
+				expect(
+					() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey, plaintextEqualityProof, auxiliaryInformation))
+					.toThrow(new IllegalArgumentError("The ciphertexts and public keys must all belong to the same group."));
+			});
+		});
+
+		test("not the same group order throws IllegalArgumentError", () => {
+
+			let otherPlaintextEqualityProof: PlaintextEqualityProof = new PlaintextEqualityProof(otherZqGroupGenerator.genRandomZqElementMember(),
+				otherZqGroupGenerator.genRandomZqElementVector(2));
+
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey,
+				secondPublicKey, otherPlaintextEqualityProof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The plaintext equality proof must have the same group order as the ciphertexts and the public keys."));
+		});
+
+
+		describe('with real values gives expected result', () => {
+
+			interface JsonFileArgument {
+				firstCiphertext: ElGamalMultiRecipientCiphertext;
+				secondCiphertext: ElGamalMultiRecipientCiphertext;
+				firstPublicKey: GqElement;
+				secondPublicKey: GqElement;
+				plaintextEqualityProof: PlaintextEqualityProof;
+				auxiliaryInformation: string[];
+				result: boolean;
+				description: string;
+			}
+
+			function jsonFileArgumentProvider(): JsonFileArgument[] {
+
+				const parametersList: any[] = JSON.parse(JSON.stringify(realValuesJson));
+
+				const args: JsonFileArgument[] = [];
+				parametersList.forEach(testParameters => {
+					// Context.
+					const p: ImmutableBigInteger = readValue(testParameters.context.p);
+					const q: ImmutableBigInteger = readValue(testParameters.context.q);
+					const g: ImmutableBigInteger = readValue(testParameters.context.g);
+
+					const gqGroup: GqGroup = new GqGroup(p, q, g);
+					const zqGroup: ZqGroup = new ZqGroup(q);
+
+					// Parse firstCiphertext (upper_c) parameters
+					const upperCElements: GqElement[] = readValues(testParameters.input.upper_c).map(pk => GqElement.create(pk, gqGroup)).elements();
+					const firstGamma: GqElement = upperCElements[0];
+					const firstPhi: GqElement[] = [upperCElements[1]];
+					const firstCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(firstGamma, firstPhi);
+
+					// Parse secondCiphertext (upper_c_prime) parameters
+					const upperCPrimeElements: GqElement[] = readValues(testParameters.input.upper_c_prime).map(pk => GqElement.create(pk, gqGroup)).elements();
+					const secondGamma: GqElement = upperCPrimeElements[0];
+					const secondPhi: GqElement[] = [upperCPrimeElements[1]];
+					const secondCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(secondGamma, secondPhi);
+
+					// Parse firstPublicKey (h) parameter
+					const h: ImmutableBigInteger = readValue(testParameters.input.h);
+					const firstPublicKey: GqElement = GqElement.create(h, gqGroup)
+
+					// Parse secondPublicKey (h_prime) parameter
+					const hPrime: ImmutableBigInteger = readValue(testParameters.input.h_prime);
+					const secondPublicKey: GqElement = GqElement.create(hPrime, gqGroup)
+
+					// Parse plaintextEqualityProof (proof) parameters
+					const proof: any = testParameters.input.proof;
+					const e: ZqElement = ZqElement.create(readValue(proof.e), zqGroup);
+
+					const zArray: ZqElement[] = readValues(proof.z).map(element => ZqElement.create(element, zqGroup)).elements();
+					const z: GroupVector<ZqElement, ZqGroup> = GroupVector.from(zArray);
+					const plaintextEqualityProof: PlaintextEqualityProof = new PlaintextEqualityProof(e, z);
+
+					// Parse auxiliaryInformation parameters (i_aux)
+					const auxiliaryInformation: string[] = testParameters.input.i_aux;
+
+					// Parse output parameters
+					const result: boolean = testParameters.output;
+
+					args.push({
+						firstCiphertext: firstCiphertext,
+						secondCiphertext: secondCiphertext,
+						firstPublicKey: firstPublicKey,
+						secondPublicKey: secondPublicKey,
+						plaintextEqualityProof: plaintextEqualityProof,
+						auxiliaryInformation: auxiliaryInformation,
+						result: result,
+						description: testParameters.description
+					});
+				});
+
+				return args;
+			}
+
+			test.each(jsonFileArgumentProvider())("$description", ({
+																	   firstCiphertext,
+																	   secondCiphertext,
+																	   firstPublicKey,
+																	   secondPublicKey,
+																	   plaintextEqualityProof,
+																	   auxiliaryInformation,
+																	   result,
+																	   // @ts-ignore description is used by test definition
+																	   description
+																   }) => {
+
+				const plaintextEqualityProofService: PlaintextEqualityProofService = new PlaintextEqualityProofService(randomService, new HashService()); // HashService.getIns
+
+				const actual: boolean = plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey,
+					secondPublicKey, plaintextEqualityProof, auxiliaryInformation);
+
+				expect(result === actual);
+			});
+		});
+	});
+
 });
+
+function readValues(input: string[]): ImmutableArray<ImmutableBigInteger> {
+	const values: ImmutableBigInteger[] = [];
+	input.forEach(value => values.push(readValue(value)));
+	return ImmutableArray.from(values);
+}
+
+function readValue(value: string): ImmutableBigInteger {
+	return ImmutableBigInteger.fromString(value.substring(2), 16);
+}

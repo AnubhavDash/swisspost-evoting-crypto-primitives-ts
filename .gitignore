@@ -9,3 +9,6 @@ package-lock.json
 # Crypto Primitive Library
 coverage/
 lib/
+
+# Maven
+target/

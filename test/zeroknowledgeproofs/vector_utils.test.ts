@@ -143,12 +143,12 @@ describe("vector multiply with", () => {
 			const g = ImmutableBigInteger.fromString("3");
 			const gqGroup = new GqGroup(p, q, g);
 
-			const firstVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup));
-			const secondVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(3), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup));
-			const oneVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup));
+			const firstVector = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(4), gqGroup));
+			const secondVector = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(3), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(4), gqGroup));
+			const oneVector = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup));
 			const firstVectorInverted = GroupVector.from<GqElement, GqGroup>(firstVector.elements.map(element => (element.invert())));
 
-			const expected = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(3), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(5), gqGroup));
+			const expected = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(3), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(5), gqGroup));
 
 			return [
 				{first: firstVector, second: secondVector, expected: expected},
@@ -207,15 +207,15 @@ describe("vector exponentiate with", () => {
 			const oneExponent: ZqElement = ZqElement.create(1, ZqGroup.sameOrderAs(gqGroup));
 			const zeroExponent: ZqElement = ZqElement.create(0, ZqGroup.sameOrderAs(gqGroup));
 
-			const firstVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup));
-			const firstVectorNegated = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup).invert(), GqElement.create(ImmutableBigInteger.fromNumber(4), gqGroup).invert());
+			const firstVector = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(4), gqGroup));
+			const firstVectorNegated = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup).invert(), GqElement.fromValue(ImmutableBigInteger.fromNumber(4), gqGroup).invert());
 			const fourExponent: ZqElement = ZqElement.create(4, ZqGroup.sameOrderAs(gqGroup));
 			const threeExponent: ZqElement = ZqElement.create(4, ZqGroup.sameOrderAs(gqGroup));
 			const firstVectorInverted = GroupVector.from<GqElement, GqGroup>(firstVector.elements
 				.map(element => element.exponentiate(threeExponent))
 				.map(exponentiatedElement => (exponentiatedElement.invert())));
-			const oneVector = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup));
-			const expected = GroupVector.of<GqElement, GqGroup>(GqElement.create(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.create(ImmutableBigInteger.fromNumber(3), gqGroup));
+			const oneVector = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup));
+			const expected = GroupVector.of<GqElement, GqGroup>(GqElement.fromValue(ImmutableBigInteger.fromNumber(1), gqGroup), GqElement.fromValue(ImmutableBigInteger.fromNumber(3), gqGroup));
 
 			return [
 				{vector: firstVector, exponent: fourExponent, expected: expected},

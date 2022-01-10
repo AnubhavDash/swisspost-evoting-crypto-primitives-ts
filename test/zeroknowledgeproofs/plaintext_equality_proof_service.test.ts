@@ -463,24 +463,24 @@ describe("PlaintextEqualityProofService calling", () => {
 					const zqGroup: ZqGroup = new ZqGroup(q);
 
 					// Parse firstCiphertext (upper_c) parameters
-					const upperCElements: GqElement[] = readValues(testParameters.input.upper_c).map(pk => GqElement.create(pk, gqGroup)).elements();
+					const upperCElements: GqElement[] = readValues(testParameters.input.upper_c).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
 					const firstGamma: GqElement = upperCElements[0];
 					const firstPhi: GqElement[] = [upperCElements[1]];
 					const firstCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(firstGamma, firstPhi);
 
 					// Parse secondCiphertext (upper_c_prime) parameters
-					const upperCPrimeElements: GqElement[] = readValues(testParameters.input.upper_c_prime).map(pk => GqElement.create(pk, gqGroup)).elements();
+					const upperCPrimeElements: GqElement[] = readValues(testParameters.input.upper_c_prime).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
 					const secondGamma: GqElement = upperCPrimeElements[0];
 					const secondPhi: GqElement[] = [upperCPrimeElements[1]];
 					const secondCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(secondGamma, secondPhi);
 
 					// Parse firstPublicKey (h) parameter
 					const h: ImmutableBigInteger = readValue(testParameters.input.h);
-					const firstPublicKey: GqElement = GqElement.create(h, gqGroup)
+					const firstPublicKey: GqElement = GqElement.fromValue(h, gqGroup)
 
 					// Parse secondPublicKey (h_prime) parameter
 					const hPrime: ImmutableBigInteger = readValue(testParameters.input.h_prime);
-					const secondPublicKey: GqElement = GqElement.create(hPrime, gqGroup)
+					const secondPublicKey: GqElement = GqElement.fromValue(hPrime, gqGroup)
 
 					// Parse plaintextEqualityProof (proof) parameters
 					const proof: any = testParameters.input.proof;

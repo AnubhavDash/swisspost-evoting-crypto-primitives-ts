@@ -14,6 +14,8 @@ import {TestHashService} from "../hashing/test_hash_service";
 import {HashService} from "../../src/hashing/hash_service";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {ExponentiationProof} from "../../src/zeroknowledgeproofs/exponentiation_proof";
+import realValuesJson from './verify-exponentiation.json';
+import {ImmutableArray} from "../../src/immutable_array";
 
 const {computePhiExponentiation} = ExponentiationProofService;
 
@@ -23,10 +25,10 @@ const gqGroupGenerator = new GqGroupGenerator(group);
 const otherGqGroupGenerator = new GqGroupGenerator(otherGroup);
 const zqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(group));
 const otherZqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(otherGroup));
-
 const randomService = new RandomService();
 const hashService = TestHashService.create(group.q);
 const exponentiationProofService = new ExponentiationProofService(randomService, hashService);
+
 const MAX_NUMBER_EXPONENTIATIONS = 10;
 
 describe("ExponentiationProofService calling", () => {
@@ -159,7 +161,220 @@ describe("ExponentiationProofService calling", () => {
 		});
 
 	});
+
+	describe("verifyExponentiation with", () => {
+
+		const auxiliaryInformation = ["aux", "2"];
+		let n: number;
+		let bases: GroupVector<GqElement, GqGroup>;
+		let exponentiations: GroupVector<GqElement, GqGroup>;
+		let proof: ExponentiationProof;
+
+		beforeEach(() => {
+			n = randomService.nextInt(MAX_NUMBER_EXPONENTIATIONS) + 1;
+			bases = gqGroupGenerator.genRandomGqElementVector(n);
+			exponentiations = gqGroupGenerator.genRandomGqElementVector(n);
+			const e: ZqElement = zqGroupGenerator.genRandomZqElementMember();
+			const z: ZqElement = zqGroupGenerator.genRandomZqElementMember();
+			proof = new ExponentiationProof(e, z);
+		});
+
+		test("with any null parameters throws NullPointerError", () => {
+			expect(() => exponentiationProofService.verifyExponentiation(null, exponentiations, proof, auxiliaryInformation))
+				.toThrow(NullPointerError);
+			expect(() => exponentiationProofService.verifyExponentiation(bases, null, proof, auxiliaryInformation))
+				.toThrow(NullPointerError);
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, null, auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, null)).toThrow(NullPointerError);
+		});
+
+		test("valid parameters does not throw", () => {
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation)).not.toThrow();
+		});
+
+		test("incorrect hash length throws IllegalArgumentError", () => {
+			const badService = new ExponentiationProofService(randomService, new HashService());
+			expect(() => badService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The hash service's bit length must be smaller than the bit length of q."));
+		});
+
+		test("aux information containing null throws IllegalArgumentError", () => {
+			const auxiliaryInformationWithNull = ["test", null];
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformationWithNull))
+				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null elements."));
+		});
+
+		test("empty bases throws IllegalArgumentError", () => {
+			const emptyBases = GroupVector.of<GqElement, GqGroup>();
+			expect(() => exponentiationProofService.verifyExponentiation(emptyBases, exponentiations, proof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The bases must contain at least 1 element."));
+		});
+
+		test("bases and exponent different size throws IllegalArgumentError", () => {
+			bases = GroupVector.from([...bases.elements, gqGroupGenerator.genMember()]);
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("Bases and exponentiations must have the same size."));
+		});
+
+		test("bases and exponentiations not same group throws IllegalArgumentError", () => {
+			exponentiations = otherGqGroupGenerator.genRandomGqElementVector(n);
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("Bases and exponentiations must belong to the same group."));
+		});
+
+		test("exponent and exponentiations not same group order throws IllegalArgumentError", () => {
+			const otherE: ZqElement = otherZqGroupGenerator.genRandomZqElementMember();
+			const otherZ: ZqElement = otherZqGroupGenerator.genRandomZqElementMember();
+			const otherProof: ExponentiationProof = new ExponentiationProof(otherE, otherZ);
+			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, otherProof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The proof must have the same group order as the bases."));
+		});
+
+		test("Valid proof return true", () => {
+			const exponent: ZqElement = zqGroupGenerator.genRandomZqElementMember();
+			const exponentiations: GroupVector<GqElement, GqGroup> = ExponentiationProofService.computePhiExponentiation(exponent, bases);
+			let proof: ExponentiationProof = exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, auxiliaryInformation);
+			expect(exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation)).toBe(true);
+			proof = exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, []);
+			expect(exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, [])).toBe(true);
+		});
+
+		test("Different AuxiliaryInformation return false", () => {
+			const testValues: TestValues = new TestValues();
+			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
+			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
+			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			auxiliaryInformation[0] = "random";
+			const proof: ExponentiationProof = testValues.createExponentiationProof();
+			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
+			expect(proofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation)).toBe(false);
+		});
+
+		test("Invalid proof returns false", () => {
+			const testValues: TestValues = new TestValues();
+			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
+			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
+			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const proof: ExponentiationProof = testValues.createExponentiationProof();
+			const e_prime: ZqElement = proof.e.add(testValues.zThree);
+			const invalidProof: ExponentiationProof = new ExponentiationProof(e_prime, proof.z);
+			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
+			expect(proofService.verifyExponentiation(bases, exponentiations, invalidProof, auxiliaryInformation)).toBe(false);
+		});
+
+		test("Different exponentations return false", () => {
+			const testValues: TestValues = new TestValues();
+			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
+			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
+			const differentExponentiations: GroupVector<GqElement, GqGroup> = GroupVector.from(exponentiations.elements.map(y => y.multiply(testValues.gNine)));
+			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const proof: ExponentiationProof = testValues.createExponentiationProof();
+			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
+			expect(proofService.verifyExponentiation(bases, differentExponentiations, proof, auxiliaryInformation)).toBe(false);
+		});
+
+		test("Different bases return false", () => {
+			const testValues: TestValues = new TestValues();
+			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
+			const differentBases: GroupVector<GqElement, GqGroup> = GroupVector.from(bases.elements.map(g => g.multiply(testValues.gFour)));
+			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
+			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const proof: ExponentiationProof = testValues.createExponentiationProof();
+			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
+			expect(proofService.verifyExponentiation(differentBases, exponentiations, proof, auxiliaryInformation)).toBe(false);
+		});
+
+
+		describe('with real values gives expected result', () => {
+
+			interface JsonFileArgument {
+				bases: GroupVector<GqElement, GqGroup>;
+				exponentiations: GroupVector<GqElement, GqGroup>;
+				exponentiationProof: ExponentiationProof;
+				auxiliaryInformation: string[];
+				result: boolean;
+				description: string;
+			}
+
+			function jsonFileArgumentProvider(): JsonFileArgument[] {
+
+				const parametersList: any[] = JSON.parse(JSON.stringify(realValuesJson));
+
+				const args: JsonFileArgument[] = [];
+				parametersList.forEach(testParameters => {
+
+					// Context.
+					const p: ImmutableBigInteger = readValue(testParameters.context.p);
+					const q: ImmutableBigInteger = readValue(testParameters.context.q);
+					const g: ImmutableBigInteger = readValue(testParameters.context.g);
+
+					const gqGroup: GqGroup = new GqGroup(p, q, g);
+					const zqGroup: ZqGroup = new ZqGroup(q);
+
+					// Parse bases parameters.
+					const basesArray: GqElement[] = readValues(testParameters.input.bases).map(element => GqElement.fromValue(element, gqGroup)).elements();
+					const bases: GroupVector<GqElement, GqGroup> = GroupVector.from(basesArray);
+
+					// Parse exponentiations parameters.
+					const exponentiationsArray: GqElement[] = readValues(testParameters.input.statement).map(element => GqElement.fromValue(element, gqGroup)).elements();
+					const exponentiations: GroupVector<GqElement, GqGroup> = GroupVector.from(exponentiationsArray);
+
+					// Parse decryption proof parameters.
+					const proof: any = testParameters.input.proof;
+					const e: ZqElement = ZqElement.create(readValue(proof.e), zqGroup);
+					const z: ZqElement = ZqElement.create(readValue(proof.z), zqGroup);
+					const exponentiationProof: ExponentiationProof = new ExponentiationProof(e, z);
+
+					// Parse auxiliary information parameters.
+					const auxiliaryInformation: string[] = testParameters.input.additional_information;
+
+					// Parse output parameters.
+					const result: boolean = testParameters.output.verif_result[0];
+
+					args.push({
+						bases: bases,
+						exponentiations: exponentiations,
+						exponentiationProof: exponentiationProof,
+						auxiliaryInformation: auxiliaryInformation,
+						result: result,
+						description: testParameters.description
+					});
+				});
+
+				return args;
+			}
+
+			test.each(jsonFileArgumentProvider())("$description", ({
+																	   bases,
+																	   exponentiations,
+																	   exponentiationProof,
+																	   auxiliaryInformation,
+																	   result,
+																	   // @ts-ignore description is used by test definition
+																	   description
+																   }) => {
+				const exponentationProofService: ExponentiationProofService = new ExponentiationProofService(randomService, new HashService());
+
+				const actual: boolean = exponentationProofService.verifyExponentiation(bases, exponentiations, exponentiationProof,
+					auxiliaryInformation);
+
+				expect(result === actual);
+			});
+		});
+
+	});
+
 });
+
+function readValues(input: string[]): ImmutableArray<ImmutableBigInteger> {
+	const values: ImmutableBigInteger[] = [];
+	input.forEach(value => values.push(readValue(value)));
+	return ImmutableArray.from(values);
+}
+
+function readValue(value: string): ImmutableBigInteger {
+	return ImmutableBigInteger.fromString(value.substring(2), 16);
+}
 
 class TestValues {
 
@@ -167,29 +382,21 @@ class TestValues {
 	private readonly q = ImmutableBigInteger.fromNumber(5);
 	private readonly g = ImmutableBigInteger.fromNumber(3);
 	private readonly gqGroup = new GqGroup(this.p, this.q, this.g);
+	public readonly gThree = GqElement.fromValue(ImmutableBigInteger.fromNumber(3), this.gqGroup);
+	public readonly gFour = GqElement.fromValue(ImmutableBigInteger.fromNumber(4), this.gqGroup);
+	public readonly gFive = GqElement.fromValue(ImmutableBigInteger.fromNumber(5), this.gqGroup);
+	public readonly gNine = GqElement.fromValue(ImmutableBigInteger.fromNumber(9), this.gqGroup);
 	private readonly zqGroup = new ZqGroup(this.q);
-
-	private readonly gThree = GqElement.fromValue(ImmutableBigInteger.fromNumber(3), this.gqGroup);
-	private readonly gFour = GqElement.fromValue(ImmutableBigInteger.fromNumber(4), this.gqGroup);
-	private readonly gFive = GqElement.fromValue(ImmutableBigInteger.fromNumber(5), this.gqGroup);
-	private readonly gNine = GqElement.fromValue(ImmutableBigInteger.fromNumber(9), this.gqGroup);
-
-	private readonly zTwo = ZqElement.create(ImmutableBigInteger.fromNumber(2), this.zqGroup);
-	private readonly zThree = ZqElement.create(ImmutableBigInteger.fromNumber(3), this.zqGroup);
+	public readonly zTwo = ZqElement.create(ImmutableBigInteger.fromNumber(2), this.zqGroup);
+	public readonly zThree = ZqElement.create(ImmutableBigInteger.fromNumber(3), this.zqGroup);
 
 	// Input arguments:
-	// bases = (4, 3)
-	// exponent = 3
-	// exponentiations = (9, 5)
-	// auxiliaryInformation = ("specific", "test", "values")
 	private readonly basesInternal = GroupVector.of<GqElement, GqGroup>(this.gFour, this.gThree);
 	private readonly exponentInternal = this.zThree;
 	private readonly exponentiationsInternal = GroupVector.of<GqElement, GqGroup>(this.gNine, this.gFive);
 	private readonly auxiliaryInformationInternal = ["specific", "test", "values"];
 
 	// Output:
-	// e = 2
-	// z = 3
 	private readonly e = this.zTwo;
 	private readonly z = this.zThree;
 

@@ -12,6 +12,7 @@ import {HashService} from "../hashing/hash_service";
 import {Hashable} from "../hashing/hashable";
 import {byteArrayToInteger} from "../conversions";
 import {BYTE_SIZE} from "../constants";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
 
 export class ExponentiationProofService {
 
@@ -121,5 +122,80 @@ export class ExponentiationProofService {
 		return new ExponentiationProof(e, z);
 	}
 
+	/**
+	 * Verifies the validity of a given {@link ExponentiationProof}.
+	 *
+	 * @param bases                g, the bases that were used to generate the proof. Must be non null.
+	 * @param exponentiations      y, the exponentiations the were used to generate the proof. Must be non null.
+	 * @param proof                (e, z), the proof to be verified
+	 * @param auxiliaryInformation i<sub>aux</sub>, auxiliary information that was used during proof generation. Must be non null and not contain
+	 *                             nulls.
+	 * @return {@code true} if the exponentiation proof is valid, {@code false} otherwise.
+	 * @throws NullPointerException     if any of the bases, exponentiations, or proof is null
+	 * @throws IllegalArgumentError if
+	 *                                  <ul>
+	 *                                      <li>the auxiliary information contains null elements</li>
+	 *                                      <li>the bases are empty</li>
+	 *                                      <li>the exponentations do not have the same size as the bases</li>
+	 *                                      <li>the bases and the exponentiations do not have the same group</li>
+	 *                                      <li>the exponentiation proof does not have the same group order as the bases and the exponentiations</li>
+	 *                                      <li>the group order q's bit length is smaller than the hash service's hash length</li>
+	 *                                  </ul>
+	 */
+	verifyExponentiation(bases: GroupVector<GqElement, GqGroup>, exponentiations: GroupVector<GqElement, GqGroup>,
+						 proof: ExponentiationProof, auxiliaryInformation: string[]): boolean {
+		checkNotNull(bases);
+		checkNotNull(exponentiations);
+		checkNotNull(proof);
+		checkNotNull(auxiliaryInformation);
+
+		checkArgument(auxiliaryInformation.every(aux_info => aux_info != null), "The auxiliary information must not contain null elements.");
+
+		const i_aux: ImmutableArray<string> = ImmutableArray.from(auxiliaryInformation);
+		const g: GroupVector<GqElement, GqGroup> = bases;
+		const y: GroupVector<GqElement, GqGroup> = exponentiations;
+		const e: ZqElement = proof.e;
+		const z: ZqElement = proof.z;
+		const n: number = g.size;
+
+		// Cross-dimension checking.
+		checkArgument(g.elementSize > 0, "The bases must contain at least 1 element.");
+		checkArgument(g.size === y.size, "Bases and exponentiations must have the same size.");
+
+		// Cross-group checking.
+		checkArgument(g.group.equals(y.group), "Bases and exponentiations must belong to the same group.");
+		checkArgument(proof.group.hasSameOrderAs(bases.group), "The proof must have the same group order as the bases.");
+
+		// Context.
+		const zqGroup: ZqGroup = e.group;
+		const p: ImmutableBigInteger = g.group.p;
+		const q: ImmutableBigInteger = g.group.q;
+		checkArgument(this.hashServiceInternal.getHashLength() * BYTE_SIZE < q.bitLength(),
+			"The hash service's bit length must be smaller than the bit length of q.");
+
+		// Operations.
+		const x: GroupVector<GqElement, GqGroup> = ExponentiationProofService.computePhiExponentiation(z, g);
+		const f: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(p, q, g.toHashableForm());
+
+		const result: GqElement[] = [];
+		for (let i = 0; i < n; i++) {
+			result[i] = x.get(i).multiply(y.get(i).exponentiate(e.negate()));
+		}
+
+		const c_prime: GroupVector<GqElement, GqGroup> = GroupVector.from(result);
+
+		let h_aux: ImmutableArray<Hashable>;
+		if (i_aux.length !== 0) {
+			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF, i_aux);
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF);
+		}
+
+		const h: ImmutableUint8Array = this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c_prime.toHashableForm(), h_aux);
+		const e_prime_value: ImmutableBigInteger = byteArrayToInteger(h);
+		const e_prime: ZqElement = ZqElement.create(e_prime_value, zqGroup);
+
+		return e.equals(e_prime);
+	}
 
 }

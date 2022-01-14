@@ -462,27 +462,27 @@ describe("PlaintextEqualityProofService calling", () => {
 					const gqGroup: GqGroup = new GqGroup(p, q, g);
 					const zqGroup: ZqGroup = new ZqGroup(q);
 
-					// Parse firstCiphertext (upper_c) parameters
+					// Parse firstCiphertext (upper_c) parameters.
 					const upperCElements: GqElement[] = readValues(testParameters.input.upper_c).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
 					const firstGamma: GqElement = upperCElements[0];
 					const firstPhi: GqElement[] = [upperCElements[1]];
 					const firstCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(firstGamma, firstPhi);
 
-					// Parse secondCiphertext (upper_c_prime) parameters
+					// Parse secondCiphertext (upper_c_prime) parameters.
 					const upperCPrimeElements: GqElement[] = readValues(testParameters.input.upper_c_prime).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
 					const secondGamma: GqElement = upperCPrimeElements[0];
 					const secondPhi: GqElement[] = [upperCPrimeElements[1]];
 					const secondCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(secondGamma, secondPhi);
 
-					// Parse firstPublicKey (h) parameter
+					// Parse firstPublicKey (h) parameter.
 					const h: ImmutableBigInteger = readValue(testParameters.input.h);
 					const firstPublicKey: GqElement = GqElement.fromValue(h, gqGroup)
 
-					// Parse secondPublicKey (h_prime) parameter
+					// Parse secondPublicKey (h_prime) parameter.
 					const hPrime: ImmutableBigInteger = readValue(testParameters.input.h_prime);
 					const secondPublicKey: GqElement = GqElement.fromValue(hPrime, gqGroup)
 
-					// Parse plaintextEqualityProof (proof) parameters
+					// Parse plaintextEqualityProof (proof) parameters.
 					const proof: any = testParameters.input.proof;
 					const e: ZqElement = ZqElement.create(readValue(proof.e), zqGroup);
 
@@ -490,10 +490,10 @@ describe("PlaintextEqualityProofService calling", () => {
 					const z: GroupVector<ZqElement, ZqGroup> = GroupVector.from(zArray);
 					const plaintextEqualityProof: PlaintextEqualityProof = new PlaintextEqualityProof(e, z);
 
-					// Parse auxiliaryInformation parameters (i_aux)
+					// Parse auxiliaryInformation parameters (i_aux).
 					const auxiliaryInformation: string[] = testParameters.input.i_aux;
 
-					// Parse output parameters
+					// Parse output parameters.
 					const result: boolean = testParameters.output;
 
 					args.push({

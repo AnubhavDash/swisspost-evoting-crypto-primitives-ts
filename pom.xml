@@ -4,7 +4,7 @@
 
 	<groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
 	<artifactId>crypto-primitives-ts</artifactId>
-	<version>0.0.1.0-SNAPSHOT</version>
+	<version>0.0.1.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>Crypto Primitives (Typescript library)</name>
 
@@ -13,38 +13,32 @@
 		<jacoco.skip>true</jacoco.skip>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<exec-maven-plugin.version>3.0.0</exec-maven-plugin.version>
+		<maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
 		<reproducible-build-maven-plugin.version>0.14</reproducible-build-maven-plugin.version>
 	</properties>
 
 	<build>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-					<groupId>org.codehaus.mojo</groupId>
-					<artifactId>exec-maven-plugin</artifactId>
-					<version>${exec-maven-plugin.version}</version>
-				</plugin>
-			</plugins>
-		</pluginManagement>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<version>${maven-clean-plugin.version}</version>
+				<configuration>
+					<filesets>
+						<fileset>
+							<directory>coverage</directory>
+						</fileset>
+						<fileset>
+							<directory>lib</directory>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>exec-maven-plugin</artifactId>
+				<version>${exec-maven-plugin.version}</version>
 				<executions>
-					<execution>
-						<id>npm run clean (clean)</id>
-						<goals>
-							<goal>exec</goal>
-						</goals>
-						<phase>clean</phase>
-						<configuration>
-							<executable>npm</executable>
-							<arguments>
-								<argument>run</argument>
-								<argument>clean</argument>
-							</arguments>
-						</configuration>
-					</execution>
 					<execution>
 						<id>npm install (generate-sources)</id>
 						<goals>
@@ -54,7 +48,7 @@
 						<configuration>
 							<executable>npm</executable>
 							<arguments>
-								<argument>install</argument>
+								<argument>ci</argument>
 							</arguments>
 						</configuration>
 					</execution>

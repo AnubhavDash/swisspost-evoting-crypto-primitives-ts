@@ -1,7 +1,7 @@
 {
 	"compilerOptions": {
 		"outDir": "./lib/esm",
-		"target": "ES5",
+		"target": "ES6",
 		"module": "ES2020",
 		"moduleResolution": "node",
 		"sourceMap": true,

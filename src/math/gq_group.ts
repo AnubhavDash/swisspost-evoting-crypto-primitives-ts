@@ -1,7 +1,6 @@
 import {MathematicalGroup} from "./mathematical_group";
 import {GqElement} from "./gq_element";
 import {CertaintyLevel} from "./certainty_level";
-import {BigIntegerOperations} from "./big_integer_operations";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
 
@@ -80,7 +79,7 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
 		return value != null && value.compareTo(ImmutableBigInteger.ZERO) > 0 && value.compareTo(this.pInternal) < 0 &&
-			BigIntegerOperations.modExponentiate(value, this.qInternal, this.pInternal).compareTo(ImmutableBigInteger.ONE) === 0;
+			value.legendre(this.pInternal) == 1;
 	}
 
 	public equals(o: GqGroup): boolean {

@@ -240,7 +240,7 @@ describe("recursiveHashToZq", () => {
 
 			const actualHash: ZqElement = hashService.recursiveHashToZq(q, values);
 
-			expect(actualHash).toEqual(expectedHash);
+			expect(actualHash.equals(expectedHash)).toBeTruthy();
 		});
 	});
 });

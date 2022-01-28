@@ -1,13 +1,14 @@
-import {RandomGenerator} from "jsbn";
 import {GqGroup} from "../../src/math/gq_group";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 import {GqElement} from "../../src/math/gq_element";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {GroupVector} from "../../src/group_vector";
+import {verificatum} from "vjsc";
+import RandomSource = verificatum.crypto.RandomSource;
 
 export class GqGroupGenerator {
 	private readonly groupInternal: GqGroup;
-	private readonly randomInternal: RandomGenerator;
+	private readonly randomInternal: RandomSource;
 
 	constructor(group: GqGroup) {
 		this.groupInternal = group;

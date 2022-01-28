@@ -24,8 +24,8 @@ describe("A ElGamalMultiRecipientCiphertext", () => {
 		}
 
 		function jsonFileArgumentProvider(): JsonFileArgument[] {
-
 			const parametersList: any[] = JSON.parse(JSON.stringify(realValuesJson));
+
 
 			const args: JsonFileArgument[] = [];
 			parametersList.forEach(testParameters => {

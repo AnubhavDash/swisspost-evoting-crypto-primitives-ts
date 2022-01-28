@@ -59,6 +59,10 @@ export class BigIntegerOperations {
 
 		checkNotNull(exponents);
 		checkArgument(exponents.every((e) => e != null), "Elements must not contain nulls");
+		checkArgument(exponents.every(
+			(e, index) => e.compareTo(ImmutableBigInteger.ZERO) >= 0 || bases[index].gcd(modulus).equals(ImmutableBigInteger.ONE)),
+			"When the exponent is negative, base and modulus must be relatively prime"
+		);
 		const exponentsCopy: ImmutableBigInteger[] = [...exponents];
 
 		// The next check assures also that exponentsCopy is not empty
@@ -66,12 +70,7 @@ export class BigIntegerOperations {
 		checkNotNull(modulus);
 		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
 
-		const modExps: ImmutableBigInteger[] = [];
-		for (let i = 0; i < basesCopy.length; i++) {
-			modExps[i] = BigIntegerOperations.modExponentiate(basesCopy[i], exponents[i], modulus)
-		}
-		const reducer = (accumulator: ImmutableBigInteger, currentValue: ImmutableBigInteger) => BigIntegerOperations.modMultiply(accumulator, currentValue, modulus);
-		return modExps.reduce(reducer, ImmutableBigInteger.ONE);
+		return ImmutableBigInteger.modPowProd(basesCopy, exponentsCopy, modulus);
 	}
 
 	/**

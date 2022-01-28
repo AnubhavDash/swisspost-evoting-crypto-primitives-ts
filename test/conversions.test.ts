@@ -32,7 +32,7 @@ describe("byteArrayToInteger of", () => {
 	test("random biginteger to byte and back is original value", () => {
 		const randomService = new RandomService();
 		for (let i = 0; i < 100; i++) {
-			const size = randomService.nextInt(32);
+			const size = randomService.nextInt(32)+1; // size needs to be > 0
 			const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
 			const cycledValue: ImmutableBigInteger = byteArrayToInteger(integerToByteArray(value));
 
@@ -63,8 +63,11 @@ describe("integerToByteArray of", () => {
 	});
 
 	test("integer max value plus one is correct", () => {
-		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(Number.MAX_SAFE_INTEGER).add(ImmutableBigInteger.ONE);
-		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0b100000, 0, 0, 0, 0, 0, 0]);
+		let maxSafeInt = ImmutableBigInteger.fromNumber(Number.MAX_SAFE_INTEGER);
+		expect(maxSafeInt.intValue()).toBe(Number.MAX_SAFE_INTEGER)
+		expect(maxSafeInt.toByteArray()).toEqual(ImmutableUint8Array.from([0x1f,0xff,0xff,0xff,0xff,0xff,0xff]).toArray())
+		const value: ImmutableBigInteger = maxSafeInt.add(ImmutableBigInteger.ONE);
+		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0x20, 0, 0, 0, 0, 0, 0]);
 		const converted: ImmutableUint8Array = integerToByteArray(value);
 
 		expect(expected).toEqual<ImmutableUint8Array>(converted);
@@ -139,13 +142,23 @@ describe("integerToString of", () => {
     });
 
     test("random biginteger to string and back is original value", () => {
+		expect.extend({
+			toBeTruthyWithMessage(received: any, errMsg: string) {
+				const result = {
+					pass: received,
+					message: () => errMsg
+				};
+				return result;
+			}
+		});
+
         const randomService = new RandomService();
         for (let i = 0; i < 100; i++) {
-            const size = randomService.nextInt(32);
+            const size = randomService.nextInt(32)+1; // Size needs to be > 0
             const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
             const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
 
-            expect(cycledValue.equals(value)).toBe(true);
+            expect(cycledValue.equals(value)).toBeTruthy();
         }
     });
 });

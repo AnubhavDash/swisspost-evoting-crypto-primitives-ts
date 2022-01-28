@@ -292,7 +292,7 @@ describe("vector scalar multiplication with", () => {
 		}
 
 		test.each(multiplicationArgumentsProvider())("vector scalar multiplication", ({scalar, vector, expected}) => {
-			expect(expected.equals(vectorScalarMultiplication(scalar, vector))).toBe(true);
+			expect(expected.equals(vectorScalarMultiplication(scalar, vector))).toBeTruthy();
 		});
 	});
 

@@ -1,9 +1,10 @@
-import * as nodeJsCrypto from "crypto";
-import {RandomGenerator} from "jsbn";
+import * as crypto from "crypto";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
+import {verificatum} from "vjsc";
+import RandomSource = verificatum.crypto.RandomSource;
 
-export class SecureRandomGenerator implements RandomGenerator {
+export class SecureRandomGenerator implements RandomSource {
 
 	/**
 	 * Provides cryptographically strong random values.
@@ -27,25 +28,14 @@ export class SecureRandomGenerator implements RandomGenerator {
 		}
 
 		// NodeJS Crypto module fallback
-		if (nodeJsCrypto && nodeJsCrypto.randomBytes) {
-			return ImmutableUint8Array.from(nodeJsCrypto.randomBytes(size));
+		if (crypto && crypto.randomBytes) {
+			return ImmutableUint8Array.from(crypto.randomBytes(size));
 		}
 
 		throw new Error(`Neither "Web API Crypto" nor "NodeJS Crypto" is available`);
 	}
 
-	/**
-	 * Implements the jsbn {@link RandomGenerator} contract to generate random values.
-	 * jsbn library relies on the implementation of this method when <code>new BigInteger(number, RNG)</code> is called.
-	 *
-	 * @param bytes The array of bytes to be filled with random values. Must be non null.
-	 */
-	public nextBytes(bytes: number[]): void {
-		checkNotNull(bytes, "The bytes array can not be null");
-
-		const generatedBytes = SecureRandomGenerator.genRandomBytes(bytes.length);
-		for (let i = 0; i < bytes.length; i++) {
-			bytes[i] = generatedBytes.get(i);
-		}
+	public getBytes(len: number): number[] {
+		return SecureRandomGenerator.genRandomBytes(len).toArray();
 	}
 }

@@ -1,13 +1,12 @@
-import {RandomGenerator} from "jsbn";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {SecureRandomGenerator} from "../generator/secure_random_generator";
 import {ZqGroup} from "./zq_group";
 import {ZqElement} from "./zq_element";
 import {GroupVector} from "../group_vector";
 import {ImmutableBigInteger} from "../immutable_big_integer";
+import {SecureRandomGenerator} from "../generator/secure_random_generator";
 
 export class RandomService {
-	private readonly randomInternal: RandomGenerator;
+	private readonly randomInternal: SecureRandomGenerator;
 
 	constructor() {
 		this.randomInternal = new SecureRandomGenerator()

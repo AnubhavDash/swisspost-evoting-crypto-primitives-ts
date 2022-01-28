@@ -70,7 +70,7 @@ export function stringToByteArray(s: string): ImmutableUint8Array {
 export function stringToInteger(s: string): ImmutableBigInteger {
 	checkNotNull(s);
 	checkArgument(s.length > 0, "The string to convert cannot be empty.");
-	checkArgument(s.match("^[0-9]+$") != null, "The string to convert is not a valid decimal representation of an ImmutableBigInteger.");
+	checkArgument(s.match("^\\d+$") != null, "The string to convert is not a valid decimal representation of an ImmutableBigInteger.");
 
 	return ImmutableBigInteger.fromString(s, 10);
 }

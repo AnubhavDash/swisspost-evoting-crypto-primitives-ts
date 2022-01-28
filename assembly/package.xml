@@ -18,7 +18,9 @@
 			<includes>
 				<include>lib/**</include>
 				<include>src/**</include>
+				<include>vendor/**</include>
 				<include>package.json</include>
+				<include>package-lock.json</include>
 			</includes>
 		</fileSet>
 	</fileSets>

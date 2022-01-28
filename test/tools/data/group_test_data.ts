@@ -5,10 +5,10 @@ import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 const random: RandomService = new RandomService();
 
-const group1: GqGroup = new GqGroup(ImmutableBigInteger.fromString("11"), ImmutableBigInteger.fromString("5"), ImmutableBigInteger.fromString("3"));
-const group2: GqGroup = new GqGroup(ImmutableBigInteger.fromString("23"), ImmutableBigInteger.fromString("11"), ImmutableBigInteger.fromString("2"));
-const group3: GqGroup = new GqGroup(ImmutableBigInteger.fromString("47"), ImmutableBigInteger.fromString("23"), ImmutableBigInteger.fromString("2"));
-const group4: GqGroup = new GqGroup(ImmutableBigInteger.fromString("59"), ImmutableBigInteger.fromString("29"), ImmutableBigInteger.fromString("3"));
+const group1: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(11), ImmutableBigInteger.fromNumber(5), ImmutableBigInteger.fromNumber(3));
+const group2: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(23), ImmutableBigInteger.fromNumber(11), ImmutableBigInteger.fromNumber(2));
+const group3: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(47), ImmutableBigInteger.fromNumber(23), ImmutableBigInteger.fromNumber(2));
+const group4: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(59), ImmutableBigInteger.fromNumber(29), ImmutableBigInteger.fromNumber(3));
 
 const smallTestGroups: ImmutableArray<GqGroup> = ImmutableArray.of(group1, group2, group3, group4);
 

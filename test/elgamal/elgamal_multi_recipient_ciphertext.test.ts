@@ -97,7 +97,7 @@ describe("Get a ciphertext", () => {
 		validPK = generateRandomPublicKey(PUBLIC_KEY_SIZE);
 	});
 
-	test("when identity randomness with no compression and identity message elements then gamma is generator and ciphertext is publicKey", () => {
+	test("when identity randomness and identity message elements then gamma is generator and ciphertext is publicKey", () => {
 		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
 		const one: ZqElement = ZqElement.create(ImmutableBigInteger.ONE, zqGroup);
 		const onesMessage: ElGamalMultiRecipientMessage = generateMessage(gqGroup.identity);
@@ -108,7 +108,7 @@ describe("Get a ciphertext", () => {
 		expect(validPK.stream().every((keyElement, index) => keyElement.equals(ciphertext.get(index)))).toBe(true);
 	});
 
-	test("fewer messages than keys with identity randomness and identity message elements then compression", () => {
+	test("fewer messages than keys with identity randomness and identity message elements", () => {
 		const nMessages: number = NUM_RECIPIENTS / 2;
 		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(gqGroup);
 		const oneExponent: ZqElement = ZqElement.create(ImmutableBigInteger.ONE, zqGroup);
@@ -119,11 +119,6 @@ describe("Get a ciphertext", () => {
 		const keyElements = validPK.stream().slice(0, nMessages - 1); // limit to nMessages -1
 		const phisElements = ciphertext.stream().slice(1); // skip gamma
 		expect(keyElements.every((keyElement, index) => keyElement.equals(phisElements[index]))).toBe(true);
-
-		// Ciphertext last element equals the compressed last elements of the key
-		const compressedKey: GqElement = validPK.stream().slice(nMessages - 1)
-			.reduce((compressed: GqElement, currentValue: GqElement) => compressed.multiply(currentValue));
-		expect(compressedKey.equals(ciphertext.get(nMessages - 1))).toBe(true);
 	});
 
 	test("when zero exponent gives message", () => {

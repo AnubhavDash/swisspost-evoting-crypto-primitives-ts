@@ -84,11 +84,10 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 
 		// Algorithm.
 		const gamma: GqElement = g.exponentiate(r);
-		const pk_prime: ElGamalMultiRecipientPublicKey = pk.compress(l);
 
 		const phis: GqElement[] = [];
 		for (let i = 0; i < l; i++) {
-			phis[i] = pk_prime.get(i).exponentiate(r).multiply(m.get(i));
+			phis[i] = pk.get(i).exponentiate(r).multiply(m.get(i));
 		}
 
 		return new ElGamalMultiRecipientCiphertext(gamma, GroupVector.from(phis));

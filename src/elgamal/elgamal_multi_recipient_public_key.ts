@@ -35,31 +35,6 @@ export class ElGamalMultiRecipientPublicKey implements ElGamalMultiRecipientObje
 		checkArgument(this.publicKeyElementsInternal.elementSize > 0, "An ElGamal public key must not be empty.")
 	}
 
-	/**
-	 * Implements the specification CompressPublicKey algorithm. It compresses the public key to the requested length.
-	 *
-	 * @param length l, the requested length for key compression. Must be strictly positive and at most the public key size.
-	 * @return a compressed public key with the first <code>length</code>-1 elements of the public key followed by the compressed computed element.
-	 */
-	public compress(length: number): ElGamalMultiRecipientPublicKey {
-		checkArgument(0 < length, "The requested length for key compression must be strictly positive.");
-		checkArgument(length <= this.size, "The requested length for key compression must be at most the public key size.");
-		const l: number = length;
-		const identity: GqElement = this.group.identity;
-
-		const reducer = (compressed: GqElement, currentValue: GqElement) => compressed.multiply(currentValue);
-
-		const pk_prime: GqElement = this.stream()
-			.slice(l - 1) // skip l - 1 elements
-			.reduce(reducer, identity);
-
-		const keyElements: GqElement[] = this.publicKeyElementsInternal.elements.slice(0, l - 1);
-
-		keyElements.push(pk_prime);
-
-		return new ElGamalMultiRecipientPublicKey(keyElements);
-	}
-
 	get group(): GqGroup {
 		return this.publicKeyElementsInternal.group;
 	}

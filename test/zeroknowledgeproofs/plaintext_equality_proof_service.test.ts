@@ -18,6 +18,8 @@ import {PlaintextEqualityProof} from "../../src/zeroknowledgeproofs/plaintext_eq
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import realValuesJson from './verify-plaintext-equality.json';
 import {ImmutableArray} from "../../src/immutable_array";
+import {ElGamalMultiRecipientMessage} from "../../src/elgamal/elgamal_multi_recipient_message";
+import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
 
 const {computePhiPlaintextEquality} = PlaintextEqualityProofService;
 
@@ -115,11 +117,16 @@ describe("PlaintextEqualityProofService calling", () => {
 		let auxiliaryInformation: string[];
 
 		beforeEach(() => {
-			firstCiphertext = elGamalGenerator.genRandomCiphertext(1);
-			secondCiphertext = elGamalGenerator.genRandomCiphertext(1);
+			const plaintext: ElGamalMultiRecipientMessage = elGamalGenerator.genRandomMessage(1);
 			firstPublicKey = gqGroupGenerator.genMember();
 			secondPublicKey = gqGroupGenerator.genMember();
 			randomness = zqGroupGenerator.genRandomZqElementVector(2);
+
+			firstCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(plaintext, randomness.get(0),
+				new ElGamalMultiRecipientPublicKey([firstPublicKey]));
+			secondCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(plaintext, randomness.get(1),
+				new ElGamalMultiRecipientPublicKey([secondPublicKey]));
+
 			auxiliaryInformation = ["asdfsdfglkm", "sdfsd0sdfksédf"];
 		});
 
@@ -228,8 +235,8 @@ describe("PlaintextEqualityProofService calling", () => {
 			}
 
 			test.each(differentGroupInputsProvider())("throws $exception", ({firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey}) => {
-				expect(
-					() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey, randomness, auxiliaryInformation))
+				expect(() => plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey,
+					secondPublicKey, randomness, auxiliaryInformation))
 					.toThrow(new IllegalArgumentError("The ciphertexts and public keys must all belong to the same group."));
 			});
 
@@ -297,33 +304,43 @@ describe("PlaintextEqualityProofService calling", () => {
 		let auxiliaryInformation: string[];
 
 		beforeEach(() => {
-			firstCiphertext = elGamalGenerator.genRandomCiphertext(1);
-			secondCiphertext = elGamalGenerator.genRandomCiphertext(1);
+			const plaintext: ElGamalMultiRecipientMessage = elGamalGenerator.genRandomMessage(1);
 			firstPublicKey = gqGroupGenerator.genMember();
 			secondPublicKey = gqGroupGenerator.genMember();
 			randomness = zqGroupGenerator.genRandomZqElementVector(2);
+
+			firstCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(plaintext, randomness.get(0),
+				new ElGamalMultiRecipientPublicKey([firstPublicKey]));
+			secondCiphertext = ElGamalMultiRecipientCiphertext.getCiphertext(plaintext, randomness.get(1),
+				new ElGamalMultiRecipientPublicKey([secondPublicKey]));
+
 			auxiliaryInformation = ["asdfsdfglkm", "sdfsd0sdfksédf"];
 			plaintextEqualityProof = plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey,
 				secondPublicKey, randomness, auxiliaryInformation);
 		});
 
-		test("valid parameters does not throw", () => {
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
-				plaintextEqualityProof, auxiliaryInformation)).not.toThrow();
+		test("valid parameters returns true", () => {
+			expect(plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, auxiliaryInformation)).toBe(true);
+		});
 
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
-				plaintextEqualityProof, [])).not.toThrow();
+		test("empty auxiliary information returns true", () => {
+			const plaintextEqualityProof: PlaintextEqualityProof = plaintextEqualityProofService.genPlaintextEqualityProof(
+				firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey, randomness, []);
+
+			expect(plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, [])).toBe(true);
 		});
 
 		test("null parameters throws NullPointerError", () => {
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(null, secondCiphertext, firstPublicKey, secondPublicKey, plaintextEqualityProof,
-				auxiliaryInformation)).toThrow(NullPointerError);
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, null, firstPublicKey, secondPublicKey, plaintextEqualityProof,
-				auxiliaryInformation)).toThrow(NullPointerError);
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, null, secondPublicKey, plaintextEqualityProof,
-				auxiliaryInformation)).toThrow(NullPointerError);
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, null, plaintextEqualityProof,
-				auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(null, secondCiphertext, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, null, firstPublicKey, secondPublicKey,
+				plaintextEqualityProof, auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, null, secondPublicKey,
+				plaintextEqualityProof, auxiliaryInformation)).toThrow(NullPointerError);
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, null,
+				plaintextEqualityProof, auxiliaryInformation)).toThrow(NullPointerError);
 			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
 				null, auxiliaryInformation)).toThrow(NullPointerError);
 			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
@@ -334,7 +351,8 @@ describe("PlaintextEqualityProofService calling", () => {
 			auxiliaryInformation[0] = null;
 
 			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
-				plaintextEqualityProof, auxiliaryInformation)).toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
+				plaintextEqualityProof, auxiliaryInformation))
+				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
 
 		test("wrong size ciphertexts throws IllegalArgumentError", () => {
@@ -418,8 +436,8 @@ describe("PlaintextEqualityProofService calling", () => {
 																				secondPublicKey,
 																				plaintextEqualityProof
 																			}) => {
-				expect(
-					() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey, plaintextEqualityProof, auxiliaryInformation))
+				expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+					plaintextEqualityProof, auxiliaryInformation))
 					.toThrow(new IllegalArgumentError("The ciphertexts and public keys must all belong to the same group."));
 			});
 		});
@@ -429,9 +447,10 @@ describe("PlaintextEqualityProofService calling", () => {
 			let otherPlaintextEqualityProof: PlaintextEqualityProof = new PlaintextEqualityProof(otherZqGroupGenerator.genRandomZqElementMember(),
 				otherZqGroupGenerator.genRandomZqElementVector(2));
 
-			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey,
-				secondPublicKey, otherPlaintextEqualityProof, auxiliaryInformation))
-				.toThrow(new IllegalArgumentError("The plaintext equality proof must have the same group order as the ciphertexts and the public keys."));
+			expect(() => plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
+				otherPlaintextEqualityProof, auxiliaryInformation))
+				.toThrow(
+					new IllegalArgumentError("The plaintext equality proof must have the same group order as the ciphertexts and the public keys."));
 		});
 
 
@@ -463,13 +482,15 @@ describe("PlaintextEqualityProofService calling", () => {
 					const zqGroup: ZqGroup = new ZqGroup(q);
 
 					// Parse firstCiphertext (upper_c) parameters.
-					const upperCElements: GqElement[] = readValues(testParameters.input.upper_c).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
+					const upperCElements: GqElement[] = readValues(testParameters.input.upper_c).map(pk => GqElement.fromValue(pk, gqGroup))
+						.elements();
 					const firstGamma: GqElement = upperCElements[0];
 					const firstPhi: GqElement[] = [upperCElements[1]];
 					const firstCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(firstGamma, firstPhi);
 
 					// Parse secondCiphertext (upper_c_prime) parameters.
-					const upperCPrimeElements: GqElement[] = readValues(testParameters.input.upper_c_prime).map(pk => GqElement.fromValue(pk, gqGroup)).elements();
+					const upperCPrimeElements: GqElement[] = readValues(testParameters.input.upper_c_prime)
+						.map(pk => GqElement.fromValue(pk, gqGroup)).elements();
 					const secondGamma: GqElement = upperCPrimeElements[0];
 					const secondPhi: GqElement[] = [upperCPrimeElements[1]];
 					const secondCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(secondGamma, secondPhi);
@@ -523,7 +544,8 @@ describe("PlaintextEqualityProofService calling", () => {
 																	   description
 																   }) => {
 
-				const plaintextEqualityProofService: PlaintextEqualityProofService = new PlaintextEqualityProofService(randomService, new HashService()); // HashService.getIns
+				const plaintextEqualityProofService: PlaintextEqualityProofService =
+					new PlaintextEqualityProofService(randomService, new HashService()); // HashService.getIns
 
 				const actual: boolean = plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey,
 					secondPublicKey, plaintextEqualityProof, auxiliaryInformation);

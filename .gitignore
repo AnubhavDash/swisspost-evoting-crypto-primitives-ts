@@ -1,6 +1,5 @@
 # NodeJS
 node_modules/
-package-lock.json
 
 #IntelliJ
 .idea/
@@ -9,3 +8,10 @@ package-lock.json
 # Crypto Primitive Library
 coverage/
 lib/
+
+# Maven
+target/
+
+# Maven local repository
+.m2/
+

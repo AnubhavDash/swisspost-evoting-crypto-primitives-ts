@@ -1,0 +1,58 @@
+import {ZqElement} from "../math/zq_element";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableArray} from "../immutable_array";
+import {Hashable} from "../hashing/hashable";
+import {GroupVectorElement} from "../group_vector_element";
+import {ZqGroup} from "../math/zq_group";
+
+/**
+ * An exponentiation proof (e, z) composed of a hash value e and a proof element z.
+ *
+ * <p>Instances of this class are immutable.</p>
+ */
+export class ExponentiationProof implements GroupVectorElement<ZqGroup> {
+
+	private readonly eInternal: ZqElement;
+	private readonly zInternal: ZqElement;
+
+	constructor(e: ZqElement, z: ZqElement) {
+		checkNotNull(e);
+		checkNotNull(z);
+
+		checkArgument(e.group.equals(z.group), "e and z must be from the same group.");
+
+		this.eInternal = e;
+		this.zInternal = z;
+	}
+
+	get e(): ZqElement {
+		return this.eInternal;
+	}
+
+	get z(): ZqElement {
+		return this.zInternal;
+	}
+
+	get group(): ZqGroup {
+		return this.eInternal.group;
+	}
+
+	get size(): number {
+		return 1;
+	}
+
+	public toHashableForm(): ImmutableArray<Hashable> {
+		return ImmutableArray.of(this.eInternal.toHashableForm(), this.zInternal.toHashableForm());
+	}
+
+	public equals(o: ExponentiationProof): boolean {
+		if (this === o) {
+			return true;
+		}
+		if (o == null || typeof this !== typeof o) {
+			return false;
+		}
+		return this.eInternal.equals(o.eInternal) && this.zInternal.equals(o.zInternal);
+	}
+
+}

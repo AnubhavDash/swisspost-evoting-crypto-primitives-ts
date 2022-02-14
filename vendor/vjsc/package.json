@@ -1,0 +1,16 @@
+{
+  "name": "vjsc",
+  "version": "1.1.1",
+  "author": "Douglas Wikström",
+  "description": "Javascript library providing the cryptographic routines needed by an electronic voting client.",
+  "license": "MIT",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "dependencies": {
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    }
+  }
+}

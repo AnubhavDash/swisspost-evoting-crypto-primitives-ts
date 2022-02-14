@@ -11,3 +11,7 @@ lib/
 
 # Maven
 target/
+
+# Maven local repository
+.m2/
+

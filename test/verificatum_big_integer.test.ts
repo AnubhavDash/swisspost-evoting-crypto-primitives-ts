@@ -184,6 +184,11 @@ describe("VerificatumBigInteger operations", () => {
                 let bigInt = new VerificatumBigInteger(value)
                 expect(bigInt.toString(10)).toEqual(value.toString(10))
             })
+            test("no leading 0 for small values", () => {
+                expect(new VerificatumBigInteger(1).toString()).toBe("1")
+                expect(new VerificatumBigInteger(4).toString()).toBe("4")
+                expect(new VerificatumBigInteger(9).toString()).toBe("9")
+            })
         })
     })
 

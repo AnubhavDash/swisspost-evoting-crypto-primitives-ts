@@ -301,7 +301,9 @@ export class VerificatumBigInteger {
                 r = qr[1];
                 s = r.value[0] + s;
             }
-            s = q.value[0] + s;
+            if (q.value[0] > 0) {
+                s = q.value[0] + s;
+            }
 
             return s;
         } else if (radix === 16) {

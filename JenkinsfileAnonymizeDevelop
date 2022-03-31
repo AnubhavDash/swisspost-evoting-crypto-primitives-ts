@@ -41,7 +41,7 @@ pipeline {
 				anonymization(
 						gitAnonymousUserName: "SwissPost-Bot",
 						gitAnonymousUserEmail: "evotingspoc@poste.ch",
-						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileAnonymizeDevelop,jenkins-release-crypto-primitives-ts.groovy,.mvn/");
+						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileAnonymizeDevelop,jenkins-release-crypto-primitives-ts.groovy,sonar-project.properties,.mvn/");
 			}
 		}
 

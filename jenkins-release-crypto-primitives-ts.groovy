@@ -71,6 +71,7 @@ public performRelease(projectName, gitUrl, branchName, autoMerge, mavenGoals, ma
 		sh "mvn -s ${EVOTING_HOME}/.mvn/settings.xml ${commonBuildPipeline.MAVEN_POM_NAME} versions:set -DnewVersion=${releaseVersion}"
 
 		sh 'sed -i "s/<project.build.outputTimestamp>\\(.*\\)<\\/project.build.outputTimestamp>/<project.build.outputTimestamp>$(date +\'%Y-%m-%dT%H:%M:%S+02:00\')<\\/project.build.outputTimestamp>/g" pom.xml'
+		sh 'sed -i "/\\"resolved\\":/d" package-lock.json'
 		sh "mvn -s ${EVOTING_HOME}/.mvn/settings.xml ${commonBuildPipeline.MAVEN_POM_NAME} versions:commit"
 
 		//Update package.json version
@@ -203,7 +204,7 @@ def resetPomVersion(projectName, workspace, gitUrl, branchName, releaseVersion, 
 	commonBuildPipeline.LOGGER('service version', "set snapshot service version ${newSnapshotVersion} in pom.xml!")
 	sh "mvn -s ${EVOTING_HOME}/.mvn/settings.xml ${commonBuildPipeline.MAVEN_POM_NAME} versions:set -DnewVersion=${newSnapshotVersion}"
 	sh 'sed -i "s/<project.build.outputTimestamp>\\(.*\\)<\\/project.build.outputTimestamp>/<project.build.outputTimestamp>$(date +\'%Y-%m-%dT%H:%M:%S+02:00\')<\\/project.build.outputTimestamp>/g" pom.xml'
-
+	sh 'sed -i "/\\"resolved\\":/d" package-lock.json'
 	sh "mvn -s ${EVOTING_HOME}/.mvn/settings.xml ${commonBuildPipeline.MAVEN_POM_NAME} versions:commit"
 
 	//Add

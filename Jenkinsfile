@@ -13,7 +13,9 @@ def MAVEN_SNAPSHOT_REPO = 'libs-snapshot-evoting-local'
 def MAVEN_RESOLVE_REPO = 'maven-evoting-virtual'
 def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress'
 
-def MAVEN = 'maven-3.6.3'
+def MAVEN = 'maven-3'
+
+def PR_ID = env.BRANCH_NAME.replace('PR-', '')
 
 pipeline {
 
@@ -27,6 +29,10 @@ pipeline {
 		ansiColor('xterm')
 		timestamps()
 	}
+
+	tools {
+    	maven "${MAVEN}"
+    }
 
 	stages {
 
@@ -59,10 +65,15 @@ pipeline {
 
 		stage('Sonar') {
 			steps {
-				sonarScan(settings: [
-						'projectName'   : PROJECT_NAME,
-						'projectVersion': "${readMavenPom().getVersion()}"
-				])
+				script {
+					withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
+						if (env.BRANCH_NAME.startsWith('PR-')) {
+							sh "mvn --settings ${EVOTING_HOME}/.mvn/settings.xml sonar:sonar -Dsonar.projectName=${PROJECT_NAME} -Dsonar.pullrequest.key=${PR_ID} -Dsonar.pullrequest.branch=${env.CHANGE_BRANCH} -Dsonar.pullrequest.base=${env.CHANGE_TARGET}"
+						} else {
+							sh "mvn --settings ${EVOTING_HOME}/.mvn/settings.xml sonar:sonar -Dsonar.branch.name=$BRANCH_NAME"
+						}
+					}
+				}
 			}
 		}
 

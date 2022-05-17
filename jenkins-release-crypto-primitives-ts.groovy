@@ -77,7 +77,7 @@ public performRelease(projectName, gitUrl, branchName, autoMerge, mavenGoals, ma
 		//Update package.json version
 		commonBuildPipeline.LOGGER('service version', "set new service version ${releaseVersion} in package.json!")
 
-		def npmReleaseVersion = substring("\\d+\\.\\d+\\.\\d+", releaseVersion)
+		def npmReleaseVersion = substring("\\d+\\.\\d+\\.\\d+", releaseVersion) + "-" + releaseVersion.substring(releaseVersion.lastIndexOf(".") + 1, releaseVersion.length())
 
 		sh "npm version ${npmReleaseVersion} --no-git-tag-version --allow-same-version"
 	}
@@ -203,6 +203,11 @@ def resetPomVersion(projectName, workspace, gitUrl, branchName, releaseVersion, 
 	//Update pom.xml version
 	commonBuildPipeline.LOGGER('service version', "set snapshot service version ${newSnapshotVersion} in pom.xml!")
 	sh "mvn -s ${EVOTING_HOME}/.mvn/settings.xml ${commonBuildPipeline.MAVEN_POM_NAME} versions:set -DnewVersion=${newSnapshotVersion}"
+
+	//Update package.json version
+	commonBuildPipeline.LOGGER('service version', "set new service version ${newSnapshotVersion} in package.json!")
+	def npmNewSnapshotVersion = substring("\\d+\\.\\d+\\.\\d+", newSnapshotVersion) + "-" + newSnapshotVersion.substring(newSnapshotVersion.lastIndexOf(".") + 1, newSnapshotVersion.length())
+
 	sh 'sed -i "s/<project.build.outputTimestamp>\\(.*\\)<\\/project.build.outputTimestamp>/<project.build.outputTimestamp>$(date +\'%Y-%m-%dT%H:%M:%S+02:00\')<\\/project.build.outputTimestamp>/g" pom.xml'
 	sh 'sed -i "/\\"resolved\\":/d" package-lock.json'
 	sh "mvn -s ${EVOTING_HOME}/.mvn/settings.xml ${commonBuildPipeline.MAVEN_POM_NAME} versions:commit"

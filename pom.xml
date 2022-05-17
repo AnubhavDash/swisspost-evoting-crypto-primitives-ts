@@ -15,14 +15,13 @@
 		<exec-maven-plugin.version>3.0.0</exec-maven-plugin.version>
 		<maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
 		<reproducible-build-maven-plugin.version>0.14</reproducible-build-maven-plugin.version>
-		<maven.compiler.source>8</maven.compiler.source>
-		<maven.compiler.target>8</maven.compiler.target>
-		<maven-enforcer-plugin.requiredJavaVersion>[1.8.0-312, 1.9)</maven-enforcer-plugin.requiredJavaVersion>
+		<maven.compiler.release>17</maven.compiler.release>
+		<maven-enforcer-plugin.requiredJavaVersion>[17.0.3]</maven-enforcer-plugin.requiredJavaVersion>
 		<maven-enforcer-plugin.requiredMavenVersion>3.8.5</maven-enforcer-plugin.requiredMavenVersion>
 
 		<!-- Plugins versions -->
 		<maven-deploy-plugin.version>3.0.0-M1</maven-deploy-plugin.version>
-		<maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
+		<maven-compiler-plugin.version>3.10.1</maven-compiler-plugin.version>
 		<maven-enforcer-plugin.version>3.0.0</maven-enforcer-plugin.version>
 		<maven-failsafe-plugin.version>3.0.0-M5</maven-failsafe-plugin.version>
 		<maven-jar-plugin.version>3.2.0</maven-jar-plugin.version>
@@ -37,13 +36,21 @@
 		<sonar.junit.reportPaths>${project.basedir}/target/surefire-reports/</sonar.junit.reportPaths>
 		<sonar.javascript.lcov.reportPaths>${project.basedir}/coverage/lcov.info</sonar.javascript.lcov.reportPaths>
 		<sonar.coverage.exclusions>**/test/**/*,**/tests/**/*</sonar.coverage.exclusions>
-		<sonar.java.source>${maven.compiler.source}</sonar.java.source>
-		<sonar.java.target>${maven.compiler.target}</sonar.java.target>
+		<sonar.java.source>${maven.compiler.release}</sonar.java.source>
+		<sonar.java.target>${maven.compiler.release}</sonar.java.target>
 		<sonar.typescript.tsconfigPath>tsconfig.json</sonar.typescript.tsconfigPath>
 	</properties>
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${maven.compiler.release}</source>
+					<target>${maven.compiler.release}</target>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-clean-plugin</artifactId>

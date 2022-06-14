@@ -178,14 +178,14 @@ describe("Exponentiate a ciphertext", () => {
 	test("with null argument throws", () => {
 		const ciphertext: ElGamalMultiRecipientCiphertext = new ElGamalGenerator(gqGroup).genRandomCiphertext(5);
 
-		expect(() => ciphertext.exponentiate(null)).toThrow(NullPointerError);
+		expect(() => ciphertext.getCiphertextExponentiation(null)).toThrow(NullPointerError);
 	});
 
 	test("with exponent of different group size throws", () => {
 		const ciphertext: ElGamalMultiRecipientCiphertext = new ElGamalGenerator(gqGroup).genRandomCiphertext(5);
 		const exponentDifferentGroup: ZqElement = ZqElement.create(1, new ZqGroup(gqGroup.q.add(ImmutableBigInteger.ONE)));
 
-		expect(() => ciphertext.exponentiate(exponentDifferentGroup)).toThrow(IllegalArgumentError);
+		expect(() => ciphertext.getCiphertextExponentiation(exponentDifferentGroup)).toThrow(IllegalArgumentError);
 	});
 
 	test("with specific values returns expected result", () => {
@@ -206,9 +206,9 @@ describe("Exponentiate a ciphertext", () => {
 		const oneCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(gOne, [gOne, gOne]);
 		const squaredCiphertext: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(gEight, [gSixteen, gEighteen]);
 
-		expect(ciphertext.exponentiate(zZero).equals(oneCiphertext)).toBe(true);
-		expect(ciphertext.exponentiate(zOne).equals(ciphertext)).toBe(true);
-		expect(ciphertext.exponentiate(zTwo).equals(squaredCiphertext)).toBe(true);
+		expect(ciphertext.getCiphertextExponentiation(zZero).equals(oneCiphertext)).toBe(true);
+		expect(ciphertext.getCiphertextExponentiation(zOne).equals(ciphertext)).toBe(true);
+		expect(ciphertext.getCiphertextExponentiation(zTwo).equals(squaredCiphertext)).toBe(true);
 	});
 });
 

@@ -144,7 +144,7 @@ export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObj
 	 * @throws NullPointerError if the exponent is null
 	 * @throws IllegalArgumentError if the exponent's group does not have the same order as this ciphertext's group
 	 */
-	public exponentiate(exponent: ZqElement): ElGamalMultiRecipientCiphertext {
+	public getCiphertextExponentiation(exponent: ZqElement): ElGamalMultiRecipientCiphertext {
 		checkNotNull(exponent);
 		checkArgument(this.group.hasSameOrderAs(exponent.group));
 		const a: ZqElement = exponent;

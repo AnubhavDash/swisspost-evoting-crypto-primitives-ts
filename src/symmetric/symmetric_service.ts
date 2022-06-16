@@ -54,7 +54,7 @@ export class SymmetricService {
 	 *                                  </ul>
 	 */
 	public async getPlaintextSymmetric(encryptionKey: ImmutableUint8Array, ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array,
-								 associatedData: string[]) : Promise<ImmutableUint8Array> {
+									   associatedData: string[]): Promise<ImmutableUint8Array> {
 		return this.saeService.getPlaintextSymmetric(encryptionKey, ciphertext, nonce, associatedData);
 	}
 }

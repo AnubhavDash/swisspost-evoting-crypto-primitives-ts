@@ -46,7 +46,7 @@ export class SymmetricAuthenticatedEncryptionService {
 	}
 
 	async getPlaintextSymmetric(encryptionKey: ImmutableUint8Array, ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array,
-						  associatedData: string[]): Promise<ImmutableUint8Array> {
+								associatedData: string[]): Promise<ImmutableUint8Array> {
 		checkNotNull(encryptionKey);
 		checkNotNull(ciphertext);
 		checkNotNull(nonce);
@@ -65,15 +65,17 @@ export class SymmetricAuthenticatedEncryptionService {
 	async authenticatedEncryption(encryptionKey: ImmutableUint8Array, nonce: ImmutableUint8Array, plaintext: ImmutableUint8Array,
 								  associatedData: ImmutableUint8Array): Promise<ImmutableUint8Array> {
 		if (typeof window !== "undefined" && window.crypto && window.crypto.subtle && window.crypto.subtle.encrypt) {
-			const key = await window.crypto.subtle.importKey("raw", encryptionKey.value(), "AES-GCM", false, ["encrypt", "sign"]);
-			return window.crypto.subtle.encrypt({
+			const key = await window.crypto.subtle.importKey("raw", encryptionKey.value(), {name: "AES-GCM", length: 256}, false, ["encrypt"]);
+			const ciphertext = await window.crypto.subtle.encrypt({
 					name: "AES-GCM",
 					additionalData: associatedData.value(),
 					iv: nonce.value(),
-					tagLength: 16
+					tagLength: 128
 				},
 				key,
 				plaintext.value());
+
+			return ImmutableUint8Array.from(new Uint8Array(ciphertext));
 		}
 
 		if (crypto && crypto.createCipheriv) {
@@ -90,17 +92,19 @@ export class SymmetricAuthenticatedEncryptionService {
 	}
 
 	async authenticatedDecryption(encryptionKey: ImmutableUint8Array, nonce: ImmutableUint8Array, ciphertextWithAuthTag: ImmutableUint8Array,
-							associatedData: ImmutableUint8Array): Promise<ImmutableUint8Array> {
-		if (typeof window !== "undefined" && window.crypto && window.crypto.subtle && window.crypto.subtle.decrypt) {
-			const key = await window.crypto.subtle.importKey("raw", encryptionKey.value(), "AES-GCM", false, ["decrypt", "verify"]);
-			return window.crypto.subtle.decrypt({
+								  associatedData: ImmutableUint8Array): Promise<ImmutableUint8Array> {
+		if (typeof self !== "undefined" && self.crypto && self.crypto.subtle && self.crypto.subtle.decrypt) {
+			const key = await self.crypto.subtle.importKey("raw", encryptionKey.value(), {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+			const plaintext = await self.crypto.subtle.decrypt({
 					name: "AES-GCM",
-					additionalData: associatedData.value(),
-					iv: nonce.value(),
-					tagLength: 16
+					additionalData: associatedData.value().buffer,
+					iv: nonce.value().buffer,
+					tagLength: 128
 				},
 				key,
-				ciphertextWithAuthTag.value());
+				ciphertextWithAuthTag.value().buffer);
+
+			return ImmutableUint8Array.from(new Uint8Array(plaintext));
 		}
 
 		if (crypto && crypto.createDecipheriv) {
@@ -111,7 +115,7 @@ export class SymmetricAuthenticatedEncryptionService {
 			const authTag: Uint8Array = rawCiphertext.subarray(rawCiphertext.length - 16);
 			const ciphertext: Uint8Array = rawCiphertext.subarray(0, rawCiphertext.length - 16);
 
-			decipher.setAAD(associatedData.value());
+			decipher.setAAD(Buffer.from(associatedData.value()));
 			decipher.setAuthTag(authTag);
 
 			let plaintext = decipher.update(ciphertext);
@@ -120,4 +124,6 @@ export class SymmetricAuthenticatedEncryptionService {
 
 		throw new Error(`"Crypto" is not available`);
 	}
+
+
 }

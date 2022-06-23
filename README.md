@@ -13,7 +13,8 @@ Currently, the TypeScript library contains the following algorithms.
 * ElGamal Encryption Scheme
 * Plaintext Equality and Exponentation Zero-Knowledge Proofs
 * Fixed-length and variable-length hash functions
-* Probabilistic Primality tests
+* Probabilistic primality tests
+* Authenticated symmetric encryption methods
 
 ## Under which license is this code available?
 
@@ -31,14 +32,14 @@ We strive for excellent code quality to minimize the risk of bugs and vulnerabil
 
 ### SonarQube Analysis
 
-We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the crypto-primitives-ts code reveals 0 bugs, 0 vulnerabilities, 0 security hotspots, and 8 code smells.
+We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the crypto-primitives-ts code reveals 0 bugs, 0 vulnerabilities, 0 security hotspots, and 3 code smells.
 
 ![SonarQube](SonarQube.jpg)
 
-Out of the 8 code smells:
+Out of the 3 code smells:
 
-* 6 code smells concern shadowed variables.
 * 2 code smells concern methods for probabilistic primality testing with too high complexity. We prefer to keep the methods aligned to the relevant standards at the cost of increased cognitive complexity.
+* 1 code smell concern a parameter that is not yet used in a probabilistic primality testing method.
 
 Moreover, a high test coverage illustrates that we extensively test the crypto-primitives library.
 
@@ -53,6 +54,13 @@ The X-Ray analysis indicates that none of the crypto-primitives TypeScript' 3rd 
 ## Mathematical Variables Naming Convention
 
 See the crypto-primitives readme for a thorough explanation of our [naming convention](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#mathematical-variables-naming-convention).
+
+## Change Log Release 0.15
+
+Release 0.15 includes the following improvement:
+
+* Implemented the methods GenCiphertextSymmetric and GetMessageSymmetric
+* Renamed the methods multiply and exponentiate to GetCiphertextProduct and GetCiphertextExponentiation
 
 ## Change Log Release 0.14
 

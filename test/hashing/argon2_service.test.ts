@@ -1,0 +1,74 @@
+/*
+ * Copyright 2022 Post CH Ltd
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+import {Argon2Service} from "../../src/hashing/argon2_service";
+import {Base64} from "js-base64";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
+import genArgon2idJson from './gen-argon2id.json';
+import getArgon2idJson from './get-argon2id.json';
+
+jest.mock("../../src/generator/secure_random_generator.ts")
+
+let argon2Service: Argon2Service
+const genRandomBytesMock = jest.fn();
+
+beforeAll(() => {
+	SecureRandomGenerator.genRandomBytes = genRandomBytesMock;
+	argon2Service = new Argon2Service({m: 14, p: 1, i: 2});
+})
+
+
+describe("genArgon2id with", () => {
+	test("known values yield the expected result", async () => {
+		const parameters = JSON.parse(JSON.stringify(genArgon2idJson));
+
+		for (const x of parameters) {
+			const context = x.context;
+			argon2Service = new Argon2Service({m: context.m, p: context.p, i: context.i});
+
+			const salt = ImmutableUint8Array.from(Base64.toUint8Array(x.mocked.s));
+			genRandomBytesMock.mockReturnValue(salt);
+
+			const inputKeyingMaterial = ImmutableUint8Array.from(Base64.toUint8Array(x.input.k));
+			const actualHash = await argon2Service.genArgon2id(inputKeyingMaterial);
+
+			const expectedHash = Base64.toUint8Array(x.output.t);
+			const expectedSalt = Base64.toUint8Array(x.output.s);
+
+			expect(actualHash.tag.value()).toEqual(expectedHash);
+			expect(actualHash.salt.value()).toEqual(expectedSalt);
+		}
+	})
+})
+
+describe("getArgon2id with", () => {
+	test("known values yield the expected result", async () => {
+		const parameters = JSON.parse(JSON.stringify(getArgon2idJson));
+
+		for (const x of parameters) {
+			const context = x.context;
+			argon2Service = new Argon2Service({m: context.m, p: context.p, i: context.i});
+
+			const inputKeyingMaterial = ImmutableUint8Array.from(Base64.toUint8Array(x.input.k));
+			const salt = ImmutableUint8Array.from(Base64.toUint8Array(x.input.s));
+			const actualHash = await argon2Service.getArgon2id(inputKeyingMaterial, salt);
+
+			const expectedHash = Base64.toUint8Array(x.output.t);
+
+			expect(actualHash.value()).toEqual(expectedHash);
+		}
+	})
+})

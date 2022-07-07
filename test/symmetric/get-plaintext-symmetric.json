@@ -3,7 +3,7 @@
 		"description": "symmetric-decryption-0",
 		"input": {
 			"encryption_key": "zGUf6uSgEmpRwpU8qJw8RJtPAj7r5c4KsbcFX9BJUj4=",
-			"ciphertext": "OgIHr9gmTyiDYzwU7MlGIzPfWZj/7/3g7PMSQ2AYyh0=",
+			"ciphertext": "OgIHr9gmTyiDYzwU7MlGIws5vU3O9LvmSpt/Ylv4asE=",
 			"nonce": "Uv38ByGCZU8WP18P",
 			"associated_data": [
 				""
@@ -17,7 +17,7 @@
 		"description": "symmetric-decryption-1",
 		"input": {
 			"encryption_key": "gmq/d8NJbiXqwljnSNhl1f94wMbBkKfaEfIXyerqkok=",
-			"ciphertext": "bIAAEhlh7WFPg/97gKmzlukLzSabwNUriToYgO9y9jd83pLz9Y/R9ECSx97+nYZXq9raaM5kri3jLRh0EA==",
+			"ciphertext": "bIAAEhlh7WFPg/97gKmzlukLzSabwNUriToYgO9y9jd83pLz9Y/R9ECSx97+JYZc51NDe16llXSCsTKIUw==",
 			"nonce": "mmIdcpVmx00QA3xN",
 			"associated_data": [
 				"single string"
@@ -31,7 +31,7 @@
 		"description": "symmetric-decryption-2",
 		"input": {
 			"encryption_key": "5+x/W2mI+bwzTLcZsMjF3tQAQgQJrUflJdEVmMc4J0o=",
-			"ciphertext": "cvIVPAeg9xnPqUtB1udURhWNfSsYXtWL84jAM/CvSmE4aHjCbha5wxWwN5A9PZZBfWNZ4M/cSnTAO8gNy9ytFxNCOhldxzYwkDkP5YUX1l1EF9of1QkrrEZ3P8srli0aePT2Er65pQJhP8cR3S8QTea0wLBuvjxerbgIMvsOsPjWt7TVWplN3QV6gtyVKA==",
+			"ciphertext": "cvIVPAeg9xnPqUtB1udURhWNfSsYXtWL84jAM/CvSmE4aHjCbha5wxWwN5A9PZZBfWNZ4M/cSnTAO8gNy9ytFxNCOhldxzYwkDkP5YUX1l1EF9of1QkrrEZ3P8srli0aePT2Er65pQJhP8cR3S8QTea0wLBuvjxerbgIMvsOIrg1/mgYFGHVYk7E4KLaFA==",
 			"nonce": "e7sEB9HixkmBhVrY",
 			"associated_data": [
 				"and",

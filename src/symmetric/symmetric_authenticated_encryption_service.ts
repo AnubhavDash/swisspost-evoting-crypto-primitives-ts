@@ -35,11 +35,15 @@ export class SymmetricAuthenticatedEncryptionService {
 		checkNotNull(associatedData);
 		checkArgument(associatedData.every(data => data !== null), "The associated data must not contain null objects.");
 
+		checkArgument(associatedData.every(data => stringToByteArray(data).length <= 255), "The length of each associated data must be smaller or equal to 255.");
+
 		const K: ImmutableUint8Array = encryptionKey;
 		const P: ImmutableUint8Array = plaintext;
 
 		const nonce: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(this.algorithmInternal.nonceLength);
-		const associated: ImmutableUint8Array = concat(...associatedData.map(info => stringToByteArray(info)));
+		const associated: ImmutableUint8Array = concat(...associatedData
+			.map(associated_i => stringToByteArray(associated_i))
+			.map(associated_i_bytes => concat(ImmutableUint8Array.from([associated_i_bytes.length]), associated_i_bytes)));
 		const C: ImmutableUint8Array = await this.authenticatedEncryption(K, nonce, P, associated);
 
 		return new SymmetricCiphertext(C, nonce);
@@ -53,10 +57,14 @@ export class SymmetricAuthenticatedEncryptionService {
 		checkNotNull(associatedData);
 		checkArgument(associatedData.every(data => data !== null), "The associated data must not contain null objects.");
 
+		checkArgument(associatedData.every(data => stringToByteArray(data).length <= 255), "The length of each associated data must be smaller or equal to 255.");
+
 		const K: ImmutableUint8Array = encryptionKey;
 		const C: ImmutableUint8Array = ciphertext;
 
-		const associated: ImmutableUint8Array = concat(...associatedData.map(info => stringToByteArray(info)));
+		const associated: ImmutableUint8Array = concat(...associatedData
+			.map(associated_i => stringToByteArray(associated_i))
+			.map(associated_i_bytes => concat(ImmutableUint8Array.from([associated_i_bytes.length]), associated_i_bytes)));
 
 		return this.authenticatedDecryption(K, nonce, C, associated);
 	}

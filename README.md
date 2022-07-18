@@ -87,5 +87,8 @@ You can find additional documents related to the crypto-primitives in the follow
 
 ## Acknowledgements
 
-The Crypto-Primitives Typescript relies on VJSC, a Javascript library developed by Douglas Wikström providing the cryptographic routines needed by an electronic voting client.
+This software uses the Verificatum TypeScript Big Integer library,
+https://github.com/verificatum/verificatum-vts-ba, implemented by Douglas
+Wikström and made publicly available by Verificatum AB with the financial
+support of Swiss Post under MIT License.
 We want to thank Douglas Wikström for his kind support.

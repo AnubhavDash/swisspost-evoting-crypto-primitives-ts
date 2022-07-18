@@ -29,6 +29,6 @@
 	"dependencies": {
 		"hash-wasm": "4.9.0",
 		"jssha": "^3.2.0",
-		"vjsc": "file:./vendor/vjsc"
+		"vts": "file:./vendor/vts"
 	}
 }

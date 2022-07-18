@@ -100,6 +100,10 @@ describe("ExponentiationProofService calling", () => {
 		beforeEach(() => {
 			n = randomService.nextInt(MAX_NUMBER_EXPONENTIATIONS) + 1;
 			bases = gqGroupGenerator.genRandomGqElementVector(n);
+			while (bases.elements.filter(e => e.equals(e.group.identity)).length == n) {
+				// if all bases are 1, we might run into corner cases that make some tests fail.
+				bases = gqGroupGenerator.genRandomGqElementVector(n)
+			}
 			exponent = zqGroupGenerator.genRandomZqElementMember();
 			exponentiations = ExponentiationProofService.computePhiExponentiation(exponent, bases);
 		});
@@ -291,7 +295,7 @@ describe("ExponentiationProofService calling", () => {
 		test("Different bases return false", () => {
 			const testValues: TestValues = new TestValues();
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
-			const differentBases: GroupVector<GqElement, GqGroup> = GroupVector.from(bases.elements.map(g => g.multiply(testValues.gFour)));
+			const differentBases: GroupVector<GqElement, GqGroup> = GroupVector.from(bases.elements.map(g => g.multiply(testValues.gFive)));
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
 			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
 			const proof: ExponentiationProof = testValues.createExponentiationProof();

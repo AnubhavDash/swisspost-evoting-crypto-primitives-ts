@@ -14,22 +14,20 @@
  * limitations under the License.
  */
 import {VerificatumBigInteger} from "../src/verificatum_big_integer";
-import {verificatum} from "vjsc";
 import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 
-jest.mock('vjsc', () => {
+jest.mock('vts', () => {
     // Require the original module to not be mocked...
-    const originalModule = jest.requireActual('vjsc');
+    const originalModule = jest.requireActual('vts');
 
     return {
         __esModule: true, // Use it when dealing with esModules
         ...originalModule
     };
 });
-const mockedVerificatum = verificatum as jest.Mocked<typeof verificatum>;
 
-const DEFAULT_SIZE = 28
+const DEFAULT_SIZE = 30
 
 beforeEach(() => {
     jest.resetAllMocks();
@@ -63,18 +61,6 @@ describe("VerificatumBigInteger operations", () => {
             })
             test("[2,2]", () => {
                 expect(new VerificatumBigInteger(1, Array.from([2, 2])).intValue()).toBe((2 ** DEFAULT_SIZE) * 2 + 2)
-            })
-        })
-
-        describe("case 2 -- length and random source", () => {
-            test("length 32, forced random", () => {
-                const randomDevice = new mockedVerificatum.crypto.RandomDevice();
-                const mockedFn = jest.spyOn(randomDevice, 'getBytes')
-                mockedFn.mockImplementation((length: number) => new Array(length).fill(1))
-
-                let bigInteger = new VerificatumBigInteger(32, randomDevice);
-
-                expect(bigInteger.intValue()).toBe(0x01010101)
             })
         })
 

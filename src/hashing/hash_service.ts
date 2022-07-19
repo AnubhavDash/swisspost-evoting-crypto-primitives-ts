@@ -35,6 +35,7 @@ export class HashService {
 	private static readonly BYTE_ARRAY_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x00]);
 	private static readonly BIG_INTEGER_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x01]);
 	private static readonly STRING_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x02]);
+	private static readonly ARRAY_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x03]);
 	private readonly messageDigest: MessageDigest;
 	private readonly shakeDigest: ShakeDigest;
 
@@ -54,8 +55,8 @@ export class HashService {
 	 *
 	 * <p> NOTE:
 	 * <ul>
-	 * 	<li>If the input object(s) are modified during the calculation of the hash, the output is undefined.</li>
-	 * 	<li>It is the caller's responsibility to make sure that the input is not infinite (for example if it contains self-references).</li>
+	 *    <li>If the input object(s) are modified during the calculation of the hash, the output is undefined.</li>
+	 *    <li>It is the caller's responsibility to make sure that the input is not infinite (for example if it contains self-references).</li>
 	 * </ul>
 	 */
 	public recursiveHash(...values: Hashable[]): ImmutableUint8Array {
@@ -79,19 +80,13 @@ export class HashService {
 			} else if (w instanceof ImmutableArray) {
 				checkArgument(w.length !== 0, "Cannot hash an empty array.");
 
-				if (w.length === 1) {
-					return this.recursiveHash(w.get(0));
-				}
-
 				const subHashes: ImmutableUint8Array[] = [];
 				subHashes.length = w.length;
 				for (let j = 0; j < w.length; j++) {
 					subHashes[j] = this.recursiveHash(w.get(j));
 				}
 
-				const concatenatedSubHashes: ImmutableUint8Array = concat(...subHashes);
-
-				return this.messageDigest.digest(concatenatedSubHashes);
+				return this.messageDigest.digest(concat(HashService.ARRAY_PREFIX, ...subHashes));
 			} else {
 				throw new IllegalArgumentError("Object of the given type cannot be hashed.");
 			}
@@ -126,11 +121,11 @@ export class HashService {
 	 * @return the result of the hashing as a {@link ZqElement} smaller than q
 	 * @throws NullPointerError     if any of the arguments is null
 	 * @throws IllegalArgumentError if
-	 * 	<ul>
-	 *		<li>values contain null elements</li>
-	 * 		<li>values are empty</li>
-	 * 		<li>the requested bit length is smaller than 512</li>
-	 * 	</ul>
+	 *    <ul>
+	 *        <li>values contain null elements</li>
+	 *        <li>values are empty</li>
+	 *        <li>the requested bit length is smaller than 512</li>
+	 *    </ul>
 	 */
 	public recursiveHashToZq(exclusiveUpperBound: ImmutableBigInteger, ...values: Hashable[]): ZqElement {
 		checkNotNull(exclusiveUpperBound);
@@ -193,16 +188,13 @@ export class HashService {
 				checkArgument(w.length !== 0, "Cannot hash an empty array.");
 
 				const j = w.length;
-				if (j === 1) {
-					return this.recursiveHashOfLength(l, w.get(0));
-				}
 				const subHashes: ImmutableUint8Array[] = [];
 				subHashes.length = j;
 				for (let i = 0; i < j; i++) {
 					subHashes[i] = this.recursiveHashOfLength(l, w.get(i));
 				}
 
-				return cutToBitLength(this.shakeDigest.digest(concat(...subHashes), L), l);
+				return cutToBitLength(this.shakeDigest.digest(concat(HashService.ARRAY_PREFIX, ...subHashes), L), l);
 			} else {
 				throw new IllegalArgumentError();
 			}

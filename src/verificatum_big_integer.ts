@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {verificatum} from "vjsc";
+import {sign_t, uli_t, verificatum} from 'vts';
 import {SecureRandomGenerator} from "./generator/secure_random_generator";
 import {checkArgument} from "./validation/preconditions";
 import {IllegalArgumentError} from "./error/illegal_argument_error";
-import LargeInteger = verificatum.arithm.LargeInteger;
+import LargeInteger = verificatum.arithm.LI;
 import FixModPow = verificatum.arithm.FixModPow;
 import ModPowProd = verificatum.arithm.ModPowProd;
-import RandomSource = verificatum.crypto.RandomSource;
+import RandomSource = verificatum.base.RandomSource;
 
 export class VerificatumBigInteger {
     static ZERO: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.ZERO);
@@ -53,7 +53,7 @@ export class VerificatumBigInteger {
         if (second != null) {
             if (typeof first === "number") {
                 if (Array.isArray(second)) {
-                    this.value = new LargeInteger(first, second);
+                    this.value = new LargeInteger(first as sign_t, second as uli_t);
                 } else {
                     this.value = new LargeInteger(first, <SecureRandomGenerator>second);
                 }
@@ -98,7 +98,7 @@ export class VerificatumBigInteger {
     }
 
     static modPowProd(bases: VerificatumBigInteger[], exponents: VerificatumBigInteger[], modulus: VerificatumBigInteger): VerificatumBigInteger {
-        let precomp = new ModPowProd(bases.map(b => b.value), modulus.value);
+        let precomp = new ModPowProd(bases.map(b => b.value), modulus.value, 8);
         let result = precomp.modPowProd(exponents.map(e => e.value))
         return new VerificatumBigInteger(result);
     }
@@ -316,7 +316,7 @@ export class VerificatumBigInteger {
         return this.toRadix(radix);
     }
 
-    private enhancedBailliePsw(): boolean {
+    enhancedBailliePsw(): boolean {
         let lowerBound = new LargeInteger(VerificatumBigInteger.sP.bitLength().toString(16));
         if (this.signum() == -1 || this.value.cmp(lowerBound) <= 0) {
             throw IllegalArgumentError;
@@ -351,7 +351,7 @@ export class VerificatumBigInteger {
 
         // Step 3 - is slprp?
         let nPlusOne = n.add(LargeInteger.ONE);
-        let s = verificatum.arithm.li.lsbit(nPlusOne.value);
+        let s = verificatum.arithm.uli.lsbit(nPlusOne.value);
         let d = nPlusOne.shiftRight(s);
         // => n+1 = d*2**s;
 
@@ -421,7 +421,7 @@ export class VerificatumBigInteger {
     private millerRabin(t: number, forceTwo: boolean): boolean {
         let n1 = this.value.sub(LargeInteger.ONE);
         let n2 = this.value.sub(LargeInteger.TWO);
-        let k = verificatum.arithm.li.lsbit(n1.value);
+        let k = verificatum.arithm.uli.lsbit(n1.value);
         if (k <= 0) return false;
         let r = n1.shiftRight(k);
         for (let i = 0; i < t; ++i) {

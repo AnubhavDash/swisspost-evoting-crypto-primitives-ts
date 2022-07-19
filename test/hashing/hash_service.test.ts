@@ -51,17 +51,19 @@ beforeAll(() => {
 
 
 describe("recursiveHash", () => {
-	test("of specific input returns expected output", () => {
+	describe("of specific input returns expected output", () => {
 		const parameters = JSON.parse(JSON.stringify(recursiveHashSHA256Json));
 
 		parameters.forEach((x: any) => {
-			const values: ImmutableArray<Hashable> = readInput(x.input.values);
+			test(x.description, () => {
+				const values: Hashable = readInput(x.input.values);
 
-			const expectedHash: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.output.hash));
+				const expectedHash: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.output.hash));
 
-			const actualHash: ImmutableUint8Array = hashService.recursiveHash(values);
+				const actualHash: ImmutableUint8Array = hashService.recursiveHash(values);
 
-			expect(expectedHash).toEqual<ImmutableUint8Array>(actualHash);
+				expect(expectedHash).toEqual<ImmutableUint8Array>(actualHash);
+			})
 		});
 	});
 
@@ -94,14 +96,14 @@ describe("recursiveHash", () => {
 		expect(() => hashService.recursiveHash(null)).toThrow(new IllegalArgumentError("Values contain a null value which cannot be hashed."));
 	});
 
-	test("of array of one element returns hash of element", () => {
+	test("of array of one element does not equal hash of element", () => {
 		const bytes: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(TEST_INPUT_LENGTH);
 		const array: ImmutableArray<ImmutableUint8Array> = ImmutableArray.of(bytes);
 
 		const expected: ImmutableUint8Array = hashService.recursiveHash(bytes);
 		const hash: ImmutableUint8Array = hashService.recursiveHash(array);
 
-		expect(expected).toEqual<ImmutableUint8Array>(hash);
+		expect(expected).not.toEqual<ImmutableUint8Array>(hash);
 	});
 
 	test("of two byte arrays returns hash of concatenated individual hashes", () => {
@@ -111,7 +113,10 @@ describe("recursiveHash", () => {
 
 		const hash: ImmutableUint8Array = hashService.recursiveHash(array);
 
-		const concatenation = concat(messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), bytes1)), messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), bytes2)));
+		const concatenation = concat(
+			ImmutableUint8Array.from([0x03]), // Array prefix
+			messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), bytes1)),
+			messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), bytes2)));
 
 		const expected: ImmutableUint8Array = messageDigest.digest(concatenation);
 
@@ -128,8 +133,11 @@ describe("recursiveHash", () => {
 		const hash: ImmutableUint8Array = hashService.recursiveHash(input);
 
 		const subConcatenation: ImmutableUint8Array = concat(...array.map(a => messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), a))).elements());
-		const subHash: ImmutableUint8Array = messageDigest.digest(subConcatenation);
-		const concatenation: ImmutableUint8Array = concat(messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), bytes1)), subHash);
+		const subHash: ImmutableUint8Array = messageDigest.digest(concat(ImmutableUint8Array.from([0x03]), subConcatenation));
+		const concatenation: ImmutableUint8Array = concat(
+			ImmutableUint8Array.from([0x03]), // Array prefix
+			messageDigest.digest(concat(ImmutableUint8Array.from([0x00]), bytes1)), // Byte array hash
+			subHash); // Hash of nested array
 		const expected: ImmutableUint8Array = messageDigest.digest(concatenation);
 
 		expect(expected).toEqual<ImmutableUint8Array>(hash);
@@ -196,7 +204,7 @@ describe('recursiveHashOfLength', () => {
 
 		parameters.forEach((x: any) => {
 			const requestedBitLength = x.input.requestedBitLength;
-			const values: ImmutableArray<Hashable> = readInput(x.input.values);
+			const values: Hashable = readInput(x.input.values);
 
 			const expectedHash: ImmutableUint8Array = integerToByteArray(ImmutableBigInteger.fromString(x.output.result.substring(2), 16));
 
@@ -244,18 +252,20 @@ describe('recursiveHashOfLength', () => {
 
 
 describe("recursiveHashToZq", () => {
-	test("of specific input returns expected output", () => {
+	describe("of specific input returns expected output", () => {
 		const parameters = JSON.parse(JSON.stringify(recursiveHashZqJson));
 
 		parameters.forEach((x: any) => {
-			const q: ImmutableBigInteger = ImmutableBigInteger.fromString(x.input.q.substring(2), 16);
-			const values: ImmutableArray<Hashable> = readInput(x.input.values);
+			test(x.description, () => {
+				const q: ImmutableBigInteger = ImmutableBigInteger.fromString(x.input.q.substring(2), 16);
+				const values: Hashable = readInput(x.input.values);
 
-			const expectedHash: ZqElement = ZqElement.create(ImmutableBigInteger.fromString(x.output.result.substring(2), 16), new ZqGroup(q));
+				const expectedHash: ZqElement = ZqElement.create(ImmutableBigInteger.fromString(x.output.result.substring(2), 16), new ZqGroup(q));
 
-			const actualHash: ZqElement = hashService.recursiveHashToZq(q, values);
+				const actualHash: ZqElement = hashService.recursiveHashToZq(q, values);
 
-			expect(actualHash.equals(expectedHash)).toBeTruthy();
+				expect(actualHash.equals(expectedHash)).toBeTruthy();
+			})
 		});
 	});
 });
@@ -266,7 +276,7 @@ describe('hashAndSquare', () => {
 	let group: GqGroup;
 	let q: ImmutableBigInteger;
 
-	beforeAll(()=> {
+	beforeAll(() => {
 		q = ImmutableBigInteger.fromNumber(11);
 		const p: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
 		const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
@@ -298,7 +308,7 @@ describe('hashAndSquare', () => {
 });
 
 
-function readInput(input: any): ImmutableArray<Hashable> {
+function readInput(input: any): Hashable {
 	const values: Hashable[] = [];
 
 	if (Array.isArray(input)) {
@@ -313,7 +323,11 @@ function readInput(input: any): ImmutableArray<Hashable> {
 		values.push(readValue(input));
 	}
 
-	return ImmutableArray.of(...values);
+	if (values.length == 1) { // Caution: RecursiveHash( (v) ) != RecursiveHash( v )
+		return values[0];
+	} else {
+		return ImmutableArray.of(...values);
+	}
 }
 
 function readValue(input: any): Hashable {

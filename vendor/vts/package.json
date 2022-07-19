@@ -1,0 +1,10 @@
+{
+  "name": "vts",
+  "version": "1.0.0",
+  "author": "Douglas Wikström",
+  "description": "Self-contained big integer arithmetic library in pure TypeScript with zero dependencies",
+  "license": "MIT",
+  "main": "vts-ba-1.0.0-a30.ts",
+  "dependencies": {
+  }
+}

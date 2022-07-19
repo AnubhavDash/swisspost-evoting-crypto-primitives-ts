@@ -1,7 +1,5 @@
-Copyright 2008-2020 Douglas Wikstrom
 
-This package contains the Verificatum JavaScript Cryptographic library
-(VJSC).
+Copyright 2008-2022 Douglas Wikstrom
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the

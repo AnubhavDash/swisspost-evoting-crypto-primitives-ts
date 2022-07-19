@@ -16,8 +16,8 @@
 import * as crypto from "crypto";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {verificatum} from "vjsc";
-import RandomSource = verificatum.crypto.RandomSource;
+import {verificatum} from "vts";
+import RandomSource = verificatum.base.RandomSource;
 
 export class SecureRandomGenerator implements RandomSource {
 

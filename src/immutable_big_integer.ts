@@ -17,8 +17,8 @@
  * Wraps a {@link BigInteger} to provide immutability.
  */
 import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
-import {verificatum} from 'vjsc';
-import RandomSource = verificatum.crypto.RandomSource;
+import {verificatum} from 'vts';
+import RandomSource = verificatum.base.RandomSource;
 
 export class ImmutableBigInteger {
 

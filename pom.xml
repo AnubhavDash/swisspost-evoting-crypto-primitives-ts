@@ -17,7 +17,7 @@
 		<reproducible-build-maven-plugin.version>0.15</reproducible-build-maven-plugin.version>
 		<maven.compiler.release>17</maven.compiler.release>
 		<maven-enforcer-plugin.requiredJavaVersion>[17.0.3]</maven-enforcer-plugin.requiredJavaVersion>
-		<maven-enforcer-plugin.requiredMavenVersion>3.8.5</maven-enforcer-plugin.requiredMavenVersion>
+		<maven-enforcer-plugin.requiredMavenVersion>3.8.6</maven-enforcer-plugin.requiredMavenVersion>
 
 		<!-- Plugins versions -->
 		<maven-deploy-plugin.version>3.0.0-M2</maven-deploy-plugin.version>

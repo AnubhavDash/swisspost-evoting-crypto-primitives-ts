@@ -55,11 +55,9 @@ The X-Ray analysis indicates that none of the crypto-primitives TypeScript' 3rd 
 
 See the crypto-primitives readme for a thorough explanation of our [naming convention](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#mathematical-variables-naming-convention).
 
-## Future work
+## Changelog
 
-The current release has the following open issues:
-
-* Implementing authenticated symmetric encryption and decryption.
+An overview of all major changes within the published releases is available [here.](CHANGELOG.md)
 
 ## Additional documentation
 

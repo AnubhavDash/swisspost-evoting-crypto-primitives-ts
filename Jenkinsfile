@@ -8,14 +8,15 @@
 
 def BUILD_INFO = Artifactory.newBuildInfo()
 def PROJECT_NAME = 'crypto-primitives-ts'
+
 def MAVEN_RELEASE_REPO = 'libs-release-evoting-local'
 def MAVEN_SNAPSHOT_REPO = 'libs-snapshot-evoting-local'
 def MAVEN_RESOLVE_REPO = 'maven-evoting-virtual'
 def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress'
 
 // Tools
-def JDK = 'jdk-17'
-def MAVEN = 'maven-3'
+def JDK = 'jdk-17.0.3'
+def MAVEN = 'maven-3.8.6'
 
 def PR_ID = env.BRANCH_NAME.replace('PR-', '')
 
@@ -33,9 +34,9 @@ pipeline {
 	}
 
 	tools {
-	    jdk "${JDK}"
-    	maven "${MAVEN}"
-    }
+		jdk "${JDK}"
+		maven "${MAVEN}"
+	}
 
 	environment {
 		MAVEN_OPTS = '-Xms512m -Xmx768m -Djava.awt.headless=true'
@@ -43,6 +44,14 @@ pipeline {
 	}
 
 	stages {
+
+		stage('Prepare') {
+			steps {
+				step([$class: 'StashNotifier'])
+				cleanWs()
+				checkout scm
+			}
+		}
 
 		stage('Informations') {
 			steps {
@@ -73,7 +82,7 @@ pipeline {
 
 		stage('Sonar') {
 			steps {
-                sonarScan(settings: [
+				sonarScan(settings: [
 						'projectName'   : PROJECT_NAME,
 						'projectVersion': "${readMavenPom().getVersion()}"
 				])

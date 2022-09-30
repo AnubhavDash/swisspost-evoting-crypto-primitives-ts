@@ -55,24 +55,9 @@ The X-Ray analysis indicates that none of the crypto-primitives TypeScript' 3rd 
 
 See the crypto-primitives readme for a thorough explanation of our [naming convention](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#mathematical-variables-naming-convention).
 
-## Change Log Release 0.15
+## Changelog
 
-Release 0.15 includes the following improvement:
-
-* Implemented the methods GenCiphertextSymmetric and GetMessageSymmetric
-* Renamed the methods multiply and exponentiate to GetCiphertextProduct and GetCiphertextExponentiation
-
-## Change Log Release 0.14
-
-Release 0.14 includes the following improvement:
-
-* Fixed a minor mistake in the IntegerToString implementation.
-
-## Future work
-
-The current release has the following open issues:
-
-* Implementing authenticated symmetric encryption and decryption.
+An overview of all major changes within the published releases is available [here.](CHANGELOG.md)
 
 ## Additional documentation
 

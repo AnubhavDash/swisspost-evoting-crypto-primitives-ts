@@ -103,7 +103,7 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	}
 
 	get elements(): E[] {
-		return this.elementsInternal;
+    return [...this.elementsInternal];
 	}
 
 	/**

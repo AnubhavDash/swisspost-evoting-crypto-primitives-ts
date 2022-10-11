@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupElement} from "./group_element";
 import {GqGroup} from "./gq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
+import {MultiplicativeGroupElement} from "./multiplicative_group_element";
 
 
 /**
@@ -26,7 +26,7 @@ import {ImmutableBigInteger} from "../immutable_big_integer";
  *
  * <p>Instances of this class are immutable.
  */
-export class GqElement extends GroupElement<GqGroup> {
+export class GqElement extends MultiplicativeGroupElement {
 
 	// Private constructor without input validation. Used only for operations that provide a mathematical guarantee that the element is within the
 	// group (such as multiplying two elements of the same group).
@@ -77,7 +77,7 @@ export class GqElement extends GroupElement<GqGroup> {
 	 * @param other The element to be multiplied by this. It must be from the same group and non null.
 	 * @return (this * element).
 	 */
-	public multiply(other: GqElement): GqElement {
+	public multiply(other: MultiplicativeGroupElement): GqElement {
 		checkNotNull(other);
 		checkArgument(this.group.equals(other.group));
 

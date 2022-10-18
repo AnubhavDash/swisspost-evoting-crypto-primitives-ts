@@ -47,7 +47,7 @@ describe("byteArrayToInteger of", () => {
 	test("random biginteger to byte and back is original value", () => {
 		const randomService = new RandomService();
 		for (let i = 0; i < 100; i++) {
-			const size = randomService.nextInt(32)+1; // size needs to be > 0
+			const size = randomService.nextInt(32) + 1; // size needs to be > 0
 			const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
 			const cycledValue: ImmutableBigInteger = byteArrayToInteger(integerToByteArray(value));
 
@@ -80,7 +80,7 @@ describe("integerToByteArray of", () => {
 	test("integer max value plus one is correct", () => {
 		let maxSafeInt = ImmutableBigInteger.fromNumber(Number.MAX_SAFE_INTEGER);
 		expect(maxSafeInt.intValue()).toBe(Number.MAX_SAFE_INTEGER)
-		expect(maxSafeInt.toByteArray()).toEqual(ImmutableUint8Array.from([0x1f,0xff,0xff,0xff,0xff,0xff,0xff]).toArray())
+		expect(maxSafeInt.toByteArray()).toEqual(ImmutableUint8Array.from([0x1f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]).toArray())
 		const value: ImmutableBigInteger = maxSafeInt.add(ImmutableBigInteger.ONE);
 		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0x20, 0, 0, 0, 0, 0, 0]);
 		const converted: ImmutableUint8Array = integerToByteArray(value);
@@ -101,8 +101,8 @@ describe("stringToByteArray of", () => {
 	});
 
 	test("string to byte array is correct", () => {
-		const expected: ImmutableUint8Array = ImmutableUint8Array.from([65,66,67]);
-		const converted: ImmutableUint8Array = stringToByteArray("ABC");
+		const expected: ImmutableUint8Array = ImmutableUint8Array.from([226, 130, 172]);
+		const converted: ImmutableUint8Array = stringToByteArray("€");
 
 		expect(expected).toEqual<ImmutableUint8Array>(converted);
 	});
@@ -141,22 +141,22 @@ describe("stringToInteger of", () => {
 });
 
 describe("integerToString of", () => {
-    test("null biginteger to string throws", () => {
-        expect(() => integerToString(null)).toThrow(NullPointerError)
-    });
+	test("null biginteger to string throws", () => {
+		expect(() => integerToString(null)).toThrow(NullPointerError)
+	});
 
-    test("negative bigInteger to string throws", () => {
-        expect(() => integerToString(ImmutableBigInteger.fromNumber(-1))).toThrow(new IllegalArgumentError());
-    });
+	test("negative bigInteger to string throws", () => {
+		expect(() => integerToString(ImmutableBigInteger.fromNumber(-1))).toThrow(new IllegalArgumentError());
+	});
 
-    test("zero biginteger to string and back is original value", () => {
-        const value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
-        const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
+	test("zero biginteger to string and back is original value", () => {
+		const value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+		const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
 
-        expect(cycledValue.equals(value)).toBe(true);
-    });
+		expect(cycledValue.equals(value)).toBe(true);
+	});
 
-    test("random biginteger to string and back is original value", () => {
+	test("random biginteger to string and back is original value", () => {
 		expect.extend({
 			toBeTruthyWithMessage(received: any, errMsg: string) {
 				const result = {
@@ -167,13 +167,13 @@ describe("integerToString of", () => {
 			}
 		});
 
-        const randomService = new RandomService();
-        for (let i = 0; i < 100; i++) {
-            const size = randomService.nextInt(32)+1; // Size needs to be > 0
-            const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
-            const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
+		const randomService = new RandomService();
+		for (let i = 0; i < 100; i++) {
+			const size = randomService.nextInt(32) + 1; // Size needs to be > 0
+			const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
+			const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
 
-            expect(cycledValue.equals(value)).toBeTruthy();
-        }
-    });
+			expect(cycledValue.equals(value)).toBeTruthy();
+		}
+	});
 });

@@ -182,6 +182,13 @@ export class ImmutableBigInteger {
     }
 
     /**
+     * Delegates the divide function to the backing {@link BigInteger}.
+     */
+    public divide(val: ImmutableBigInteger): ImmutableBigInteger {
+        return new ImmutableBigInteger(this.bigIntegerInternal.divide(val.bigIntegerInternal));
+    }
+
+    /**
      * Delegates the negate function to the backing {@link BigInteger}.
      */
     public negate(): ImmutableBigInteger {

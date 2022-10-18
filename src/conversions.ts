@@ -19,9 +19,6 @@ import {ImmutableBigInteger} from "./immutable_big_integer";
 
 /**
  * Converts a byte array to its {@link ImmutableBigInteger} equivalent.
- * <p>
- * Uses the ImmutableBigInteger implementation of the byte array to integer transformation, which is equivalent to the specification of
- * ByteArrayToInteger.
  *
  * @param bytes B, the byte array to convert. Must be non-null and non-empty.
  * @return an ImmutableBigInteger corresponding to the provided byte array representation.
@@ -42,6 +39,11 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
 
 /**
  * Converts an {@link ImmutableBigInteger} to a byte array representation.
+ * <p>
+ * NOTE: our implementation slightly deviates from the specifications for performance reasons. Benchmarks show that our implementation is orders
+ * of magnitude faster than the pseudo-code implementation integerToByteArraySpec. Both implementations are equivalent, and we have a unit test
+ * ensuring it.
+ * </p>
  *
  * @param x the positive BigInteger to convert.
  * @return the byte array representation of this BigInteger as {@link Uint8Array}.
@@ -71,7 +73,8 @@ export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array 
 export function stringToByteArray(s: string): ImmutableUint8Array {
 	checkNotNull(s);
 
-	return ImmutableUint8Array.from(s.split('').map(str => str.charCodeAt(0)));
+	// Corresponds to UTF-8(S)
+	return ImmutableUint8Array.from(new TextEncoder().encode(s));
 }
 
 /**
@@ -87,6 +90,7 @@ export function stringToInteger(s: string): ImmutableBigInteger {
 	checkArgument(s.length > 0, "The string to convert cannot be empty.");
 	checkArgument(s.match("^\\d+$") != null, "The string to convert is not a valid decimal representation of an ImmutableBigInteger.");
 
+	// Corresponds to UTF-8^-1(B)
 	return ImmutableBigInteger.fromString(s, 10);
 }
 
@@ -102,5 +106,6 @@ export function integerToString(x: ImmutableBigInteger): string {
     checkNotNull(x);
     checkArgument(x.compareTo(ImmutableBigInteger.ZERO) >= 0);
 
+	// Corresponds to Decimal^-1(x)
     return x.toString(10);
 }

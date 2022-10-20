@@ -115,13 +115,6 @@ export class ImmutableBigInteger {
     }
 
     /**
-     * Delegates the isProbablePrime function to the backing {@link BigInteger}.
-     */
-    public isProbablePrime(n: number): boolean {
-        return this.bigIntegerInternal.isProbablePrime(n);
-    }
-
-    /**
      * Computes the Legendre symbol
      */
     public legendre(other: ImmutableBigInteger): number {

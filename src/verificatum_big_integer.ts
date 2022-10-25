@@ -122,7 +122,7 @@ export class VerificatumBigInteger {
     }
 
     gcd(other: VerificatumBigInteger): VerificatumBigInteger {
-        var egcd: LargeInteger[]
+        let egcd: LargeInteger[]
         if (this.value.sign == -1) {
             // VJSC gets stuck indefinitely if this.value is negative
             egcd = this.value.mod(other.value).egcd(other.value)

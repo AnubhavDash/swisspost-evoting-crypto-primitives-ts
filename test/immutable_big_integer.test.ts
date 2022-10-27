@@ -15,7 +15,6 @@
  */
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {VerificatumBigInteger as BigInteger} from "../src/verificatum_big_integer";
-import {CertaintyLevel} from "../src/math/certainty_level";
 import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
 
 test("calling factories does not throw error", () => {
@@ -80,16 +79,6 @@ test("delegate intValue method return same result", () => {
 
 	const expected: number = mutable.intValue();
 	const actual :number = immutable.intValue();
-
-	expect(expected === actual).toBe(true);
-});
-
-test("delegate probablePrime method return same result", () => {
-	let mutable: BigInteger = new BigInteger("12", 10);
-	const immutable = ImmutableBigInteger.fromNumber(12);
-
-	const expected: boolean = mutable.isProbablePrime(CertaintyLevel.getCertaintyLevel(mutable.bitLength()));
-	const actual :boolean = immutable.isProbablePrime(CertaintyLevel.getCertaintyLevel(immutable.bitLength()));
 
 	expect(expected === actual).toBe(true);
 });

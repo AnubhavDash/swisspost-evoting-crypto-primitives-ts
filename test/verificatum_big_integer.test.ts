@@ -188,23 +188,4 @@ describe("VerificatumBigInteger operations", () => {
             expect(base.modPow(exponent, p3072)).toBeTruthy();
         })
     })
-
-    describe("isProbablePrime", () => {
-        test("some known values", () => {
-            expect(new VerificatumBigInteger(2).isProbablePrime(0)).toBeTruthy();
-            expect(new VerificatumBigInteger(3).isProbablePrime(0)).toBeTruthy();
-            expect(new VerificatumBigInteger(5).isProbablePrime(0)).toBeTruthy();
-            expect(new VerificatumBigInteger(7).isProbablePrime(0)).toBeTruthy();
-            expect(new VerificatumBigInteger(23).isProbablePrime(0)).toBeTruthy();
-            expect(new VerificatumBigInteger(15).isProbablePrime(0)).toBeFalsy();
-        });
-
-        test("now lets go for larger numbers", () => {
-            expect(p3072.isProbablePrime(80)).toBeTruthy();
-            let q = p3072.subtract(VerificatumBigInteger.ONE).divide(VerificatumBigInteger.TWO);
-            expect(q.isProbablePrime(0)).toBeTruthy();
-            expect(p3072.subtract(VerificatumBigInteger.TWO).isProbablePrime(0)).toBeFalsy();
-        });
-
-    })
 })

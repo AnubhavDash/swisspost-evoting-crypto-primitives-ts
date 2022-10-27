@@ -26,7 +26,7 @@ export class ZqGroupGenerator {
 
 	constructor(group: ZqGroup) {
 		this.groupInternal = group;
-		this.randomServiceInternal = new RandomService()
+		this.randomServiceInternal = new RandomService();
 	}
 
 	public genRandomZqElementMember(): ZqElement {

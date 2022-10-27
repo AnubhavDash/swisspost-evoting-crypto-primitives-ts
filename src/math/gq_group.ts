@@ -15,7 +15,6 @@
  */
 import {MathematicalGroup} from "./mathematical_group";
 import {GqElement} from "./gq_element";
-import {CertaintyLevel} from "./certainty_level";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
 
@@ -56,11 +55,9 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 		checkNotNull(g, "Group Gq parameter g should not be null");
 
 		// Validate p
-		checkArgument(p.isProbablePrime(CertaintyLevel.getCertaintyLevel(p.bitLength())), "Group Gq parameter p must be prime");
 		this.pInternal = p;
 
 		// Validate q
-		checkArgument(q.isProbablePrime(CertaintyLevel.getCertaintyLevel(p.bitLength())), "Group Gq parameter q must be prime");
 		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0);
 		checkArgument(q.compareTo(p) < 0);
 		const computedP: ImmutableBigInteger = q.multiply(ImmutableBigInteger.fromNumber(2)).add(ImmutableBigInteger.ONE);

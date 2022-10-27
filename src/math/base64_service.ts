@@ -17,7 +17,7 @@ import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class Base64Service {
 
-	private static readonly BASE64_REGEX: RegExp = /^([A-Za-z0-9+\/]{4})*(([A-Za-z0-9+\/]{4})*|[A-Za-z0-9+\/]{3}=|[A-Za-z0-9+\/]{2}==)$/;
+	private static readonly BASE64_REGEX: RegExp = /^([A-Za-z0-9+\/]{4}){0,149}(([A-Za-z0-9+\/]{4})?|[A-Za-z0-9+\/]{3}=|[A-Za-z0-9+\/]{2}==)$/;
 
 	public base64Encode(byteArray: Uint8Array): string {
 		checkNotNull(byteArray);
@@ -25,6 +25,11 @@ export class Base64Service {
 		return Buffer.from(B).toString('base64');
 	}
 
+	/**
+	 *
+	 * @param string value to be decoded. Must be non-null, base64 encoded and of max length 600.
+	 * @Throws IllegalArgument if input is not base64 encoded or has length greater than 600 chars.
+	 */
 	public base64Decode(string: string): Uint8Array {
 		const S: string = checkNotNull(string);
 		checkArgument(this.isBase64(S), "The given string is not a valid Base64 string.");

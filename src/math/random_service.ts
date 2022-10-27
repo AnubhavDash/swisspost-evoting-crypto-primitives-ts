@@ -23,8 +23,8 @@ import {SecureRandomGenerator} from "../generator/secure_random_generator";
 export class RandomService {
 	private readonly randomInternal: SecureRandomGenerator;
 
-	constructor() {
-		this.randomInternal = new SecureRandomGenerator()
+	constructor(random?: SecureRandomGenerator) {
+		this.randomInternal = random || new SecureRandomGenerator();
 	}
 
 	/**

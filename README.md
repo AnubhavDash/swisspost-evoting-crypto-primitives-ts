@@ -32,14 +32,11 @@ We strive for excellent code quality to minimize the risk of bugs and vulnerabil
 
 ### SonarQube Analysis
 
-We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the crypto-primitives-ts code reveals 0 bugs, 0 vulnerabilities, 0 security hotspots, and 3 code smells.
+We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the crypto-primitives-ts code reveals 0 bugs, 0 vulnerabilities, 0 security hotspots, and 1 code smells.
 
 ![SonarQube](SonarQube.jpg)
 
-Out of the 3 code smells:
-
-* 2 code smells concern methods for probabilistic primality testing with too high complexity. We prefer to keep the methods aligned to the relevant standards at the cost of increased cognitive complexity.
-* 1 code smell concern a parameter that is not yet used in a probabilistic primality testing method.
+The code smell concern methods for probabilistic primality testing with too high complexity. We prefer to keep the methods aligned to the relevant standards at the cost of increased cognitive complexity.
 
 Moreover, a high test coverage illustrates that we extensively test the crypto-primitives library.
 

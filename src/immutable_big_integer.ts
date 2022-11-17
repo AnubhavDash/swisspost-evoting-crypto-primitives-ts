@@ -19,6 +19,9 @@
 import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
 import {verificatum} from 'vts';
 import RandomSource = verificatum.base.RandomSource;
+import {ImmutableUint8Array} from "./immutable_uint8Array";
+import {cutToBitLength} from "./arrays";
+import {byteArrayToInteger} from "./conversions";
 
 export class ImmutableBigInteger {
 
@@ -67,7 +70,11 @@ export class ImmutableBigInteger {
      * @param rng source of randomness to be used in computing the new ImmutableBigInteger
      */
     static random(numBits: number, rng: RandomSource): ImmutableBigInteger {
-        return new this(new BigInteger(numBits, rng));
+        const byteLength = Math.floor((numBits + 7) / 8);
+        let r: ImmutableBigInteger;
+        let rBytes: ImmutableUint8Array = cutToBitLength(ImmutableUint8Array.from(rng.getBytes(byteLength)), numBits);
+        r = byteArrayToInteger(rBytes);
+        return r;
     }
 
     // Methods delegation
@@ -115,10 +122,10 @@ export class ImmutableBigInteger {
     }
 
     /**
-     * Computes the Legendre symbol
+     * Computes the Jacobi symbol
      */
-    public legendre(other: ImmutableBigInteger): number {
-        return this.bigIntegerInternal.legendre(other.bigIntegerInternal);
+    public jacobi(other: ImmutableBigInteger): number {
+        return this.bigIntegerInternal.jacobi(other.bigIntegerInternal);
     }
 
     /**

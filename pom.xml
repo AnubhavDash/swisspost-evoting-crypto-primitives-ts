@@ -4,7 +4,7 @@
 
 	<groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
 	<artifactId>crypto-primitives-ts</artifactId>
-	<version>1.1.0.0</version>
+	<version>1.1.0.1</version>
 	<packaging>pom</packaging>
 	<name>Crypto Primitives (Typescript library)</name>
 
@@ -16,7 +16,7 @@
 		<maven-clean-plugin.version>3.2.0</maven-clean-plugin.version>
 		<reproducible-build-maven-plugin.version>0.15.1</reproducible-build-maven-plugin.version>
 		<maven.compiler.release>17</maven.compiler.release>
-		<maven-enforcer-plugin.requiredJavaVersion>[17.0.3]</maven-enforcer-plugin.requiredJavaVersion>
+		<maven-enforcer-plugin.requiredJavaVersion>[17.0.5]</maven-enforcer-plugin.requiredJavaVersion>
 		<maven-enforcer-plugin.requiredMavenVersion>3.8.6</maven-enforcer-plugin.requiredMavenVersion>
 
 		<!-- Plugins versions -->

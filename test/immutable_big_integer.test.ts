@@ -36,6 +36,12 @@ test("calling with default and specific radix", () => {
 	expect(immutable.equals(immutable2)).toBe(true);
 });
 
+test("to string(16) yields normalized hexadecimal representation", () => {
+	const hexBigInt = ImmutableBigInteger.fromString("000D", 16);
+
+	expect(hexBigInt.toString(16)).toEqual("0D")
+});
+
 test("delegate add method return same result", () => {
 	let mutable: BigInteger = new BigInteger("12", 10);
 	const immutable = ImmutableBigInteger.fromNumber(12);

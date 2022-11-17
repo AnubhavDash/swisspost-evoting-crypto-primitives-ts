@@ -91,7 +91,7 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
 		return value != null && value.compareTo(ImmutableBigInteger.ZERO) > 0 && value.compareTo(this.pInternal) < 0 &&
-			value.legendre(this.pInternal) == 1;
+			value.jacobi(this.pInternal) == 1;
 	}
 
 	public equals(o: GqGroup): boolean {

@@ -1,803 +1,857 @@
 /**
  * Subset of non-negative integers.
  */
-declare type S4 = 4;
+export declare type S1 = 1;
 /**
  * Subset of non-negative integers.
  */
-declare type S5 = S4 | 5;
+export declare type S2 = S1 | 2;
 /**
  * Subset of non-negative integers.
  */
-declare type S6 = S5 | 6;
+export declare type S3 = S2 | 3;
 /**
  * Subset of non-negative integers.
  */
-declare type S7 = S6 | 7;
+export declare type S4 = S3 | 4;
 /**
  * Subset of non-negative integers.
  */
-declare type S8 = S7 | 8;
+export declare type S5 = S4 | 5;
 /**
  * Subset of non-negative integers.
  */
-declare type S9 = S8 | 9;
+export declare type S6 = S5 | 6;
 /**
  * Subset of non-negative integers.
  */
-declare type S10 = S9 | 10;
+export declare type S7 = S6 | 7;
 /**
  * Subset of non-negative integers.
  */
-declare type S11 = S10 | 11;
+export declare type S8 = S7 | 8;
 /**
  * Subset of non-negative integers.
  */
-declare type S12 = S11 | 12;
+export declare type S9 = S8 | 9;
 /**
  * Subset of non-negative integers.
  */
-declare type S13 = S12 | 13;
+export declare type S10 = S9 | 10;
 /**
  * Subset of non-negative integers.
  */
-declare type S14 = S13 | 14;
+export declare type S11 = S10 | 11;
 /**
  * Subset of non-negative integers.
  */
-declare type S15 = S14 | 15;
+export declare type S12 = S11 | 12;
 /**
  * Subset of non-negative integers.
  */
-declare type S16 = S15 | 16;
+export declare type S13 = S12 | 13;
 /**
  * Subset of non-negative integers.
  */
-declare type S17 = S16 | 17;
+export declare type S14 = S13 | 14;
 /**
  * Subset of non-negative integers.
  */
-declare type S18 = S17 | 18;
+export declare type S15 = S14 | 15;
 /**
  * Subset of non-negative integers.
  */
-declare type S19 = S18 | 19;
+export declare type S16 = S15 | 16;
 /**
  * Subset of non-negative integers.
  */
-declare type S20 = S19 | 20;
+export declare type S17 = S16 | 17;
 /**
  * Subset of non-negative integers.
  */
-declare type S21 = S20 | 21;
+export declare type S18 = S17 | 18;
 /**
  * Subset of non-negative integers.
  */
-declare type S22 = S21 | 22;
+export declare type S19 = S18 | 19;
 /**
  * Subset of non-negative integers.
  */
-declare type S23 = S22 | 23;
+export declare type S20 = S19 | 20;
 /**
  * Subset of non-negative integers.
  */
-declare type S24 = S23 | 24;
+export declare type S21 = S20 | 21;
 /**
  * Subset of non-negative integers.
  */
-declare type S25 = S24 | 25;
+export declare type S22 = S21 | 22;
 /**
  * Subset of non-negative integers.
  */
-declare type S26 = S25 | 26;
+export declare type S23 = S22 | 23;
 /**
  * Subset of non-negative integers.
  */
-declare type S27 = S26 | 27;
+export declare type S24 = S23 | 24;
 /**
  * Subset of non-negative integers.
  */
-declare type S28 = S27 | 28;
+export declare type S25 = S24 | 25;
 /**
  * Subset of non-negative integers.
  */
-declare type S29 = S28 | 29;
+export declare type S26 = S25 | 26;
 /**
  * Subset of non-negative integers.
  */
-declare type S30 = S29 | 30;
+export declare type S27 = S26 | 27;
 /**
  * Subset of non-negative integers.
  */
-declare type S31 = S30 | 31;
+export declare type S28 = S27 | 28;
 /**
  * Subset of non-negative integers.
  */
-declare type S32 = S31 | 32;
+export declare type S29 = S28 | 29;
 /**
  * Subset of non-negative integers.
  */
-declare type S33 = S32 | 33;
+export declare type S30 = S29 | 30;
 /**
  * Subset of non-negative integers.
  */
-declare type S34 = S33 | 34;
+export declare type S31 = S30 | 31;
 /**
  * Subset of non-negative integers.
  */
-declare type S35 = S34 | 35;
+export declare type S32 = S31 | 32;
 /**
  * Subset of non-negative integers.
  */
-declare type S36 = S35 | 36;
+export declare type S33 = S32 | 33;
 /**
  * Subset of non-negative integers.
  */
-declare type S37 = S36 | 37;
+export declare type S34 = S33 | 34;
 /**
  * Subset of non-negative integers.
  */
-declare type S38 = S37 | 38;
+export declare type S35 = S34 | 35;
 /**
  * Subset of non-negative integers.
  */
-declare type S39 = S38 | 39;
+export declare type S36 = S35 | 36;
 /**
  * Subset of non-negative integers.
  */
-declare type S40 = S39 | 40;
+export declare type S37 = S36 | 37;
 /**
  * Subset of non-negative integers.
  */
-declare type S41 = S40 | 41;
+export declare type S38 = S37 | 38;
 /**
  * Subset of non-negative integers.
  */
-declare type S42 = S41 | 42;
+export declare type S39 = S38 | 39;
 /**
  * Subset of non-negative integers.
  */
-declare type S43 = S42 | 43;
+export declare type S40 = S39 | 40;
 /**
  * Subset of non-negative integers.
  */
-declare type S44 = S43 | 44;
+export declare type S41 = S40 | 41;
 /**
  * Subset of non-negative integers.
  */
-declare type S45 = S44 | 45;
+export declare type S42 = S41 | 42;
 /**
  * Subset of non-negative integers.
  */
-declare type S46 = S45 | 46;
+export declare type S43 = S42 | 43;
 /**
  * Subset of non-negative integers.
  */
-declare type S47 = S46 | 47;
+export declare type S44 = S43 | 44;
 /**
  * Subset of non-negative integers.
  */
-declare type S48 = S47 | 48;
+export declare type S45 = S44 | 45;
 /**
  * Subset of non-negative integers.
  */
-declare type S49 = S48 | 49;
+export declare type S46 = S45 | 46;
 /**
  * Subset of non-negative integers.
  */
-declare type S50 = S49 | 50;
+export declare type S47 = S46 | 47;
 /**
  * Subset of non-negative integers.
  */
-declare type S51 = S50 | 51;
+export declare type S48 = S47 | 48;
 /**
  * Subset of non-negative integers.
  */
-declare type S52 = S51 | 52;
+export declare type S49 = S48 | 49;
 /**
  * Subset of non-negative integers.
  */
-declare type S53 = S52 | 53;
+export declare type S50 = S49 | 50;
+/**
+ * Subset of non-negative integers.
+ */
+export declare type S51 = S50 | 51;
+/**
+ * Subset of non-negative integers.
+ */
+export declare type S52 = S51 | 52;
+/**
+ * Subset of non-negative integers.
+ */
+export declare type S53 = S52 | 53;
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint4_brand {
+export interface uint1_brand {
+    __ubrand__?: S1;
+}
+/**
+ * Brand for construction of branded unsigned integer type.
+ */
+export interface uint2_brand {
+    __ubrand__?: S2;
+}
+/**
+ * Brand for construction of branded unsigned integer type.
+ */
+export interface uint3_brand {
+    __ubrand__?: S3;
+}
+/**
+ * Brand for construction of branded unsigned integer type.
+ */
+export interface uint4_brand {
     __ubrand__?: S4;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint5_brand {
+export interface uint5_brand {
     __ubrand__?: S5;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint6_brand {
+export interface uint6_brand {
     __ubrand__?: S6;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint7_brand {
+export interface uint7_brand {
     __ubrand__?: S7;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint8_brand {
+export interface uint8_brand {
     __ubrand__?: S8;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint9_brand {
+export interface uint9_brand {
     __ubrand__?: S9;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint10_brand {
+export interface uint10_brand {
     __ubrand__?: S10;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint11_brand {
+export interface uint11_brand {
     __ubrand__?: S11;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint12_brand {
+export interface uint12_brand {
     __ubrand__?: S12;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint13_brand {
+export interface uint13_brand {
     __ubrand__?: S13;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint14_brand {
+export interface uint14_brand {
     __ubrand__?: S14;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint15_brand {
+export interface uint15_brand {
     __ubrand__?: S15;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint16_brand {
+export interface uint16_brand {
     __ubrand__?: S16;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint17_brand {
+export interface uint17_brand {
     __ubrand__?: S17;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint18_brand {
+export interface uint18_brand {
     __ubrand__?: S18;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint19_brand {
+export interface uint19_brand {
     __ubrand__?: S19;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint20_brand {
+export interface uint20_brand {
     __ubrand__?: S20;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint21_brand {
+export interface uint21_brand {
     __ubrand__?: S21;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint22_brand {
+export interface uint22_brand {
     __ubrand__?: S22;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint23_brand {
+export interface uint23_brand {
     __ubrand__?: S23;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint24_brand {
+export interface uint24_brand {
     __ubrand__?: S24;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint25_brand {
+export interface uint25_brand {
     __ubrand__?: S25;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint26_brand {
+export interface uint26_brand {
     __ubrand__?: S26;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint27_brand {
+export interface uint27_brand {
     __ubrand__?: S27;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint28_brand {
+export interface uint28_brand {
     __ubrand__?: S28;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint29_brand {
+export interface uint29_brand {
     __ubrand__?: S29;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint30_brand {
+export interface uint30_brand {
     __ubrand__?: S30;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint31_brand {
+export interface uint31_brand {
     __ubrand__?: S31;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint32_brand {
+export interface uint32_brand {
     __ubrand__?: S32;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint33_brand {
+export interface uint33_brand {
     __ubrand__?: S33;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint34_brand {
+export interface uint34_brand {
     __ubrand__?: S34;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint35_brand {
+export interface uint35_brand {
     __ubrand__?: S35;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint36_brand {
+export interface uint36_brand {
     __ubrand__?: S36;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint37_brand {
+export interface uint37_brand {
     __ubrand__?: S37;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint38_brand {
+export interface uint38_brand {
     __ubrand__?: S38;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint39_brand {
+export interface uint39_brand {
     __ubrand__?: S39;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint40_brand {
+export interface uint40_brand {
     __ubrand__?: S40;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint41_brand {
+export interface uint41_brand {
     __ubrand__?: S41;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint42_brand {
+export interface uint42_brand {
     __ubrand__?: S42;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint43_brand {
+export interface uint43_brand {
     __ubrand__?: S43;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint44_brand {
+export interface uint44_brand {
     __ubrand__?: S44;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint45_brand {
+export interface uint45_brand {
     __ubrand__?: S45;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint46_brand {
+export interface uint46_brand {
     __ubrand__?: S46;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint47_brand {
+export interface uint47_brand {
     __ubrand__?: S47;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint48_brand {
+export interface uint48_brand {
     __ubrand__?: S48;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint49_brand {
+export interface uint49_brand {
     __ubrand__?: S49;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint50_brand {
+export interface uint50_brand {
     __ubrand__?: S50;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint51_brand {
+export interface uint51_brand {
     __ubrand__?: S51;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint52_brand {
+export interface uint52_brand {
     __ubrand__?: S52;
 }
 /**
  * Brand for construction of branded unsigned integer type.
  */
-interface uint53_brand {
+export interface uint53_brand {
     __ubrand__?: S53;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int4_brand {
+export interface int2_brand {
+    __ubrand__?: S2;
+}
+/**
+ * Brand for construction of branded signed integer type.
+ */
+export interface int3_brand {
+    __ubrand__?: S3;
+}
+/**
+ * Brand for construction of branded signed integer type.
+ */
+export interface int4_brand {
     __ubrand__?: S4;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int5_brand {
+export interface int5_brand {
     __ubrand__?: S5;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int6_brand {
+export interface int6_brand {
     __ubrand__?: S6;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int7_brand {
+export interface int7_brand {
     __ubrand__?: S7;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int8_brand {
+export interface int8_brand {
     __ibrand__?: S8;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int9_brand {
+export interface int9_brand {
     __ibrand__?: S9;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int10_brand {
+export interface int10_brand {
     __ibrand__?: S10;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int11_brand {
+export interface int11_brand {
     __ibrand__?: S11;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int12_brand {
+export interface int12_brand {
     __ibrand__?: S12;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int13_brand {
+export interface int13_brand {
     __ibrand__?: S13;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int14_brand {
+export interface int14_brand {
     __ibrand__?: S14;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int15_brand {
+export interface int15_brand {
     __ibrand__?: S15;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int16_brand {
+export interface int16_brand {
     __ibrand__?: S16;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int17_brand {
+export interface int17_brand {
     __ibrand__?: S17;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int18_brand {
+export interface int18_brand {
     __ibrand__?: S18;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int19_brand {
+export interface int19_brand {
     __ibrand__?: S19;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int20_brand {
+export interface int20_brand {
     __ibrand__?: S20;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int21_brand {
+export interface int21_brand {
     __ibrand__?: S21;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int22_brand {
+export interface int22_brand {
     __ibrand__?: S22;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int23_brand {
+export interface int23_brand {
     __ibrand__?: S23;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int24_brand {
+export interface int24_brand {
     __ibrand__?: S24;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int25_brand {
+export interface int25_brand {
     __ibrand__?: S25;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int26_brand {
+export interface int26_brand {
     __ibrand__?: S26;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int27_brand {
+export interface int27_brand {
     __ibrand__?: S27;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int28_brand {
+export interface int28_brand {
     __ibrand__?: S28;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int29_brand {
+export interface int29_brand {
     __ibrand__?: S29;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int30_brand {
+export interface int30_brand {
     __ibrand__?: S30;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int31_brand {
+export interface int31_brand {
     __ibrand__?: S31;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int32_brand {
+export interface int32_brand {
     __ibrand__?: S32;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int33_brand {
+export interface int33_brand {
     __ibrand__?: S33;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int34_brand {
+export interface int34_brand {
     __ibrand__?: S34;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int35_brand {
+export interface int35_brand {
     __ibrand__?: S35;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int36_brand {
+export interface int36_brand {
     __ibrand__?: S36;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int37_brand {
+export interface int37_brand {
     __ibrand__?: S37;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int38_brand {
+export interface int38_brand {
     __ibrand__?: S38;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int39_brand {
+export interface int39_brand {
     __ibrand__?: S39;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int40_brand {
+export interface int40_brand {
     __ibrand__?: S40;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int41_brand {
+export interface int41_brand {
     __ibrand__?: S41;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int42_brand {
+export interface int42_brand {
     __ibrand__?: S42;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int43_brand {
+export interface int43_brand {
     __ibrand__?: S43;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int44_brand {
+export interface int44_brand {
     __ibrand__?: S44;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int45_brand {
+export interface int45_brand {
     __ibrand__?: S45;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int46_brand {
+export interface int46_brand {
     __ibrand__?: S46;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int47_brand {
+export interface int47_brand {
     __ibrand__?: S47;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int48_brand {
+export interface int48_brand {
     __ibrand__?: S48;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int49_brand {
+export interface int49_brand {
     __ibrand__?: S49;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int50_brand {
+export interface int50_brand {
     __ibrand__?: S50;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int51_brand {
+export interface int51_brand {
     __ibrand__?: S51;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int52_brand {
+export interface int52_brand {
     __ibrand__?: S52;
 }
 /**
  * Brand for construction of branded signed integer type.
  */
-interface int53_brand {
+export interface int53_brand {
     __ibrand__?: S53;
 }
+/**
+ * Unsigned "branded" integer type which allows implicit upward cast.
+ */
+export declare type uint1_t = number & uint1_brand;
+/**
+ * Unsigned "branded" integer type which allows implicit upward cast.
+ */
+export declare type uint2_t = number & uint2_brand;
+/**
+ * Unsigned "branded" integer type which allows implicit upward cast.
+ */
+export declare type uint3_t = number & uint3_brand;
 /**
  * Unsigned "branded" integer type which allows implicit upward cast.
  */
@@ -1001,6 +1055,14 @@ export declare type uint53_t = number & uint53_brand;
 /**
  * Signed "branded" integer type which allows implicit upward cast.
  */
+export declare type int2_t = number & int2_brand;
+/**
+ * Signed "branded" integer type which allows implicit upward cast.
+ */
+export declare type int3_t = number & int3_brand;
+/**
+ * Signed "branded" integer type which allows implicit upward cast.
+ */
 export declare type int4_t = number & int4_brand;
 /**
  * Signed "branded" integer type which allows implicit upward cast.
@@ -1199,7 +1261,7 @@ export declare type int52_t = number & int52_brand;
  */
 export declare type int53_t = number & int53_brand;
 /**
- * Pointer to memory cell in WASM.
+ * Pointer/index to memory cell in WASM engine.
  */
 export declare type ptr_t = int32_t;
 /**
@@ -1219,6 +1281,10 @@ export declare type bin_t = 0 | 1;
  */
 export declare type sign_t = -1 | 0 | 1;
 /**
+ * Radix of a non-negative integer in [2,64].
+ */
+export declare type radix_t = 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40 | 42 | 44 | 46 | 48 | 50 | 52 | 54 | 56 | 58 | 60 | 62 | 64;
+/**
  * Non-negative integer used as size of arrays.
  */
 export declare type size_t = uint32_t;
@@ -1227,6 +1293,12 @@ export declare type size_t = uint32_t;
  * during compilation.
  */
 export declare type word_t = uint30_t;
+/**
+ * Raw representation of large integer consisting of multiple
+ * words. Whether it is an integer in two's complement or not is
+ * determined by the context.
+ */
+export declare type uli_t = word_t[];
 /**
  * Word of large integer, plus one bit in size. This is instantiated
  * by an integer type during compilation.
@@ -1247,11 +1319,6 @@ export declare type half_t = uint15_t;
  * instantiated by an integer type during compilation.
  */
 export declare type half_a1_t = uint16_t;
-/**
- * Raw representation of non-negative large integer consisting of
- * multiple words.
- */
-export declare type uli_t = word_t[];
 export declare namespace verificatum {
     namespace base {
         const version: string;
@@ -1271,16 +1338,30 @@ export declare namespace verificatum {
          */
         abstract class RandomSource {
             /**
-             * Generates the given number of random bytes.
+             * Returns bytes from the underlying source of randomness.
+             *
+             * @param len - Number of bytes to generate.
+             * @returns Array of random bytes.
+             */
+            protected abstract getRandomUint8Array(len: size_t): Uint8Array;
+            /**
+             * Generates the given non-negative number of random bytes.
              *
              * @param len - Number of bytes to generate.
              */
-            abstract getBytes(len: size_t): uint8_t[];
+            getBytes(len: size_t): uint8_t[];
         }
         /**
          * Utility classes and functions.
          * TSDOC_MODULE
          */
+        /**
+         * Integer division rounded towards -infinity.
+         *
+         * @param n - Numerator.
+         * @param d - Divisor.
+         */
+        function divide(n: int32_t, d: int32_t): int32_t;
         /**
          * Tests if an object is an instance of the given class.
          *
@@ -1342,16 +1423,6 @@ export declare namespace verificatum {
          * @returns List containing the value or the value itself if width == 1.
          */
         function full<T>(value: T, width?: size_t): T | T[];
-        /**
-         * Changes the wordsize of an array of words.
-         *
-         * @param words - Array of words.
-         * @param orig_wordsize - Original bitsize of words (at most 32).
-         * @param new_wordsize - Bitsize of output words (at most 32).
-         * @returns Representation of the input array of bits with new
-         * wordsize.
-         */
-        function change_wordsize(words: uint32_t[], orig_wordsize: size_t, new_wordsize: size_t): uint32_t[];
         function hexbyte(b: uint8_t): string;
         /**
          * Converts an ASCII string to a byte array.
@@ -1409,16 +1480,6 @@ export declare namespace verificatum {
          */
         function equalsArray(x: uint8_t[], y: uint8_t[]): boolean;
         /**
-         * Generates random array of the given length and
-         * wordsize.
-         *
-         * @param len - Number of nominal bits in random output.
-         * @param wordsize - Number of bits in each word.
-         * @param randomSource - Source of randomness.
-         * @returns Array of randomly generated words.
-         */
-        function randomArray(len: size_t, wordsize: size_t, randomSource: RandomSource): uint32_t[];
-        /**
          * Reads a 32-bit integer in little-endian byte order
          * from the given byte array.
          *
@@ -1453,6 +1514,7 @@ export declare namespace verificatum {
     }
     namespace arithm {
         namespace uli {
+            import RandomSource = verificatum.base.RandomSource;
             /**
              * Provides the core large integer arithmetic routines needed to
              * implement multiplicative groups and elliptic curve groups over
@@ -1470,18 +1532,18 @@ export declare namespace verificatum {
              * <p>
              *
              * Integers are represented as arrays of numbers constrained to
-             * WORDSIZE bits, where WORDSIZE is any even number between 4 and 30
-             * and there are hardcoded constants derived from this when the script
-             * is generated, so do not attempt to change the wordsize in the
-             * generated code. These wordsizes are natural since JavaScript only
-             * allows bit operations on 32-bit signed integers. To see this, note
-             * that although we can do arithmetic on floating point numbers, e.g.,
-             * by setting WORDSIZE = 24 we could do multiplications directly, it
-             * is expensive to recover parts of the result. Bit operations on
-             * 32-bit integers are provided in Javascript, but they are
-             * implemented on top of the native "number" datatype, i.e., numbers
-             * are cast to 32-bit signed integers, the bit operation is applied,
-             * and the result is cast back to a "number".
+             * WORDSIZE bits, where WORDSIZE is any even number between 2 and 30
+             * (inclusive) and there are hardcoded constants derived from this
+             * when the script is generated, so do not attempt to change the
+             * wordsize in the generated code. These wordsizes are natural since
+             * JavaScript only allows bit operations on signed 32-bit integers. To
+             * see this, note that although we can do arithmetic on floating point
+             * numbers, e.g., by setting WORDSIZE = 24 we could do multiplications
+             * directly, it is expensive to recover parts of the result. Bit
+             * operations on 32-bit integers are provided in Javascript, but they
+             * are implemented on top of the native "number" datatype, i.e.,
+             * numbers are cast (with sign) to 32-bit signed integers, the bit
+             * operation is applied, and the result is cast back to a "number".
              *
              * <p>
              *
@@ -1491,10 +1553,11 @@ export declare namespace verificatum {
              *
              * <p>
              *
-             * Functions are only implemented for unsigned integers and when
+             * Functions are mainly implemented for unsigned integers and when
              * called from external functions they assume that any result
-             * parameter is of a given length. All arithmetic functions guarantee
-             * that any leading unused words are set to zero.
+             * parameter is of a given length. Some routines deal with integers
+             * interpreted in variable length htwo's complement. All arithmetic
+             * functions guarantee that any leading unused words are set to zero.
              *
              * <p>
              *
@@ -1503,36 +1566,40 @@ export declare namespace verificatum {
              * may be zero if there are limbs at higher indices holding
              * data. Thus, the number of limbs is the length of an array and the
              * number of words is the index of the most significant word in the
-             * array plus one.
+             * array plus one. We make sure to hint to the engine to avoid using
+             * sparse arrays by always initializing all elements.
              *
              * <p>
              *
              * The workhorse routine is muladd_loop() which is generated for a
              * given fixed wordsize. This routine determines the speed of
-             * multiplication and squaring. To a large extent it also determines
-             * the speed of division, but here div3by2() also plays an important
-             * role. These routines are generated from M4 macro code to allow
-             * using hard coded wordsize dependent constants for increased
-             * speed. The square_naive() routine also contains some generated
-             * code.
+             * multiplication, squaring, division, and exponentiation. For
+             * division div3by2() also plays an important role. These routines are
+             * generated from M4 macro code to allow using hard coded wordsize
+             * dependent constants for increased speed.
+             *
+             * <p>
+             *
+             * The M4 macros improve readability, make the code more robust, and
+             * simplify experimentation much like snippets of assembler code do in
+             * compiled code.
              *
              * <p>
              *
              * JavaScript is inherently difficult to optimize, since the
-             * JavaScript engines are moving targets, but it seems that the
-             * built-in arrays in Javascript are faster than the new typed arrays
-             * if they are handled properly. A first version of the library was
-             * based on Uint32Array for which, e.g., allocation of a fixed-size
-             * array is slower than a builtin array.
+             * JavaScript engines hot-spot optimize and are moving
+             * targets. However, it seems that the built-in arrays in Javascript
+             * are faster than the new typed arrays if they are handled
+             * properly.
              *
              * <p>
              *
              * One notable observation is that it sometimes makes sense to inform
-             * the interpreter that a JavaScript "number" / float is really a
-             * 32-bit integer by saying, e.g., (x | 0) even if we are guaranteed
-             * that x is a 32-bit integer. This is important when accessing
-             * elements from arrays and it seems to prevent the interpreter from
-             * converting to and from floats.
+             * the engine that a JavaScript "number" / float is really a 32-bit
+             * integer by saying, e.g., (x | 0) even if we are guaranteed that x
+             * is a 32-bit integer. This is important when accessing elements from
+             * arrays and it seems to prevent the engine from emitting native code
+             * that does dynamic type checking.
              *
              * <p>
              *
@@ -1542,30 +1609,41 @@ export declare namespace verificatum {
              * it is encapsulated to reduce complexity, i.e., calling functions
              * remain unaware of this. This approach works well in our
              * applications, since higher level routines work with integers of
-             * fixed bit length;
+             * fixed bit length.
              *
              * <p>
              *
-             * <a href="http://cacr.uwaterloo.ca/hac">Handbook of Cryptography
-             * (HAC), Alfred J. Menezes, Paul C. van Oorschot and Scott
-             * A. Vanstone</a> gives a straightforward introduction to the basic
+             * The main implemented algorithms are listed below. <a
+             * href="http://cacr.uwaterloo.ca/hac">Handbook of Cryptography,
+             * Alfred J. Menezes, Paul C. van Oorschot and Scott A. Vanstone
+             * (HAC)</a> gives a straightforward introduction to the basic
              * algorithms used and we try to follow their notation for easy
-             * reference. Division exploits the techniques of <a
-             * href="http://lkk.lysator.liu.se/~nisse/archive/draft-division-paper.pdf">
-             * Improved division by invariant integers, Niels Moller and Torbjorn
-             * Granlund (MG)</a>. This is needed to implement div3by2() efficiently.
+             * reference. Multiplication and squaring uses <a
+             * href="https://en.wikipedia.org/wiki/Karatsuba_algorithm">Karatsuba's
+             * algorithm (K)</a>. Division exploits ideas from <a
+             * href="https://gmplib.org/~tege/division-paper.pdf">Improved
+             * division by invariant integers, IEEE Transactions on Computers,
+             * Niels Moller and Torbjorn Granlund (MG)</a>. This is needed to
+             * implement div3by2() efficiently. Simultaneous and fixed-base
+             * exponentiations rely on a generalization for wider inputs from <a
+             * href="https://github.com/verificatum/verificatum-gmpmee">GMPMEE
+             * (WG)</a>.
              *
-             * <p>
-             *
-             * <table style="text-align: left;">
-             * <tr><th>Reference        </th><th> Operation</th><th> Comment</th></tr>
-             * <tr><td>HAC 14.7.        </td><td> Addition</td><td></td></tr>
-             * <tr><td>HAC 14.9.        </td><td> Subtraction</td><td></td></tr>
-             * <tr><td>HAC 14.12.       </td><td> Multiplication</td><td> Uses Karatsuba.</td></tr>
-             * <tr><td>HAC 14.16.       </td><td> Squaring</td><td> Uses Karatsuba.</td></tr>
-             * <tr><td>HAC 14.20 and MG.</td><td> Division.</td><td> Uses reciprocals for invariant moduli.</td></tr>
-             * <tr><td>HAC 14.83.       </td><td> Modular exponentiation</td><td> Left-to-right k-ary.</td></tr>
-             * </table>
+             * <pre>
+             * REFERENCE      | OPERATION                   | COMMENT
+             * HAC 14.7       | Addition                    | Grade-school
+             * HAC 14.9       | Subtraction                 | Grade-school
+             * HAC 14.12, K   | Multiplication              | Karatsuba
+             * HAC 14.16, K   | Squaring                    | Karatsuba
+             * HAC 14.20, MG  | Division                    | Integer reciprocals
+             * HAC 14.36      | Montgomery multiplication   | Avoids division
+             * HAC 14.82      | Modular exponentiation      | Square and multiply
+             * HAC 14.85      | Modular exponentiation      | Sliding window
+             * HAC 14.94      | Modular exponentiation      | Montgomery
+             * HAC 14.88, WG  | Simultaneous exponentiation | Orthogonal windowing
+             * HAC 14.109, WG | Fixed-base exponentiation   | Windowing
+             * HAC 4.24       | Primality test              | Miller-Rabin
+             * </pre>
              * TSDOC_MODULE
              */
             /**
@@ -1574,171 +1652,251 @@ export declare namespace verificatum {
              */
             export const WORDSIZE: size_t;
             /**
+             * The value 2^WORDSIZE.
+             */
+            export const TWO_POW_WORDSIZE: size_t;
+            /**
+             * The word 2^WORDSIZE - 1, i.e., the all-one bit mask.
+             */
+            export const MASK_ALL: size_t;
+            /**
              * Indicates if WebAssembly is enabled or not.
              */
             export const wasm: boolean;
             /**
-             * Byte offset at which the register is allocated.
+             * Maximal number of limbs in an uli_t.
              */
-            export const intOffset0: size_t;
+            export const MAX_LIMBS: size_t;
             /**
-             * Byte offset at which the register is allocated.
+             * Maximum number of bits in an uli_t.
              */
-            export const intOffset1: size_t;
-            /**
-             * Byte offset at which the register is allocated.
-             */
-            export const intOffset2: size_t;
-            /**
-             * First register (twice the length of the others).
-             */
-            export let V0: Int32Array;
-            /**
-             * Second register.
-             */
-            export let V1: Int32Array;
-            /**
-             * Third register.
-             */
-            export let V2: Int32Array;
+            export const MAX_BITS: size_t;
             /**
              * Type of muladd_loop() in C from WebAssembly/TypeScript.
              */
             type mal_type = (byteOffsetA: int32_t, byteOffsetB: int32_t, start: int32_t, end: int32_t, Y: int32_t, i: int32_t, c: int32_t) => int32_t;
+            type mml_type = (byteOffsetA: int32_t, byteOffsetB: int32_t, byteOffsetC: int32_t, len: int32_t, xi: int32_t, w: int32_t, yw: int32_t, i: int32_t) => void;
             /**
              * muladd_loop() see description below.
              */
             export let muladd_loop: mal_type;
             /**
+             * mul_mont_loop() see description below.
+             */
+            export let mul_mont_loop: mml_type;
+            /**
              * Initializes the WASM code.
              */
             export function initialize(): void;
             /**
+             * Returns the sign extension mask of the given uli.
+             *
+             * @param x - Integer.
+             */
+            export function sign_mask(x: uli_t): word_t;
+            /**
              * Sets x = 0.
              *
-             * @param x - Array to modify.
+             * @param x - Variable.
              */
-            export function setzero(x: word_t[]): void;
+            export function setzero(x: uli_t): void;
             /**
-             * Sets w = x and truncates or pads with zeros as needed
-             * depending on the number of limbs in w.
+             * Allocates new variable initialized to zero with the given number of
+             * limbs.
+             *
+             * @param limbs - Number of limbs.
+             * @returns Zero with the given number of limbs.
+             */
+            export function new_uli(limbs: size_t): uli_t;
+            /**
+             * Sets w = x with sign extension.
              *
              * <p>
              *
              * ASSUMES: x has fewer words than w has limbs.
              *
-             * @param w - Array storing the result.
-             * @param x - Array holding a value.
+             * @param w - Variable.
+             * @param x - Signed integer.
              */
             export function set(w: uli_t, x: uli_t): void;
             /**
-             * Sets w = x and truncates or pads with zeros as needed
-             * depending on the number of limbs in w.
-             *
-             * @param w - Array storing the result.
-             * @param x - Integer value < 2^30.
-             */
-            export function set(w: uli_t, x: word_t): void;
-            /**
-             * Allocates new array of the given length where all
-             * elements are zero.
-             *
-             * @param len - Length of array.
-             * @returns Array of the given length where all elements are zero.
-             */
-            export function newarray(len: size_t): uli_t;
-            /**
-             * Returns a copy of the given array.
-             *
-             * @param x - Original array.
-             * @param len - Maximal length of copy.
-             * @returns Copy of original array.
-             */
-            export function copyarray(x: uli_t, len?: size_t): uli_t;
-            /**
-             * Resizes the array to the given number of limbs,
-             * either by truncating or by adding leading zero words.
-             *
-             * @param x - Original array.
-             * @param len - New length.
-             */
-            export function resize(x: uli_t, len: size_t): void;
-            /**
-             * Truncates the input to the shortest possible array
-             * that represents the same absolute value in two's complement, i.e.,
-             * there is always a leading zero bit.
-             *
-             * @param x - Array to truncate.
-             * @param mask_top - Mask for a given wordsize with only most
-             * significant bit set.
-             */
-            export function normalize(x: uli_t, mask_top?: word_t): void;
-            /**
-             * Sets x = 1.
-             *
-             * @param x - Array to modify.
-             */
-            export function setone(x: uli_t): void;
-            /**
-             * Returns the index of the most significant bit in x.
-             *
-             * @param x - Array containing bit.
-             * @returns An index i such that 0 <= i < x.length * 30.
-             */
-            export function msbit(x: uli_t): size_t;
-            /**
-             * Returns the lowest index of a set bit in the input or
-             * zero if the input is zero.
-             *
-             * @param Array - containing bit.
-             * @returns An index i such that 0 <= i < x.length * 30.
-             */
-            export function lsbit(x: uli_t): size_t;
-            /**
-             * Returns the array index of the most significant word.
-             *
-             * @param x - Array containing word.
-             * @returns An index i such that 0 <= i < x.length.
-             */
-            export function msword(x: uli_t): size_t;
-            /**
-             * Returns 1 or 0 depending on if the given bit is set or
-             * not. Accessing a bit outside the number of limbs returns zero.
-             *
-             * @param x - Array containing bit.
-             * @param index - Index of bit.
-             * @returns Bit as a "number" at the given position.
-             */
-            export function getbit(x: uli_t, index: size_t): word_t;
-            /**
-             * Checks if the input represents the zero integer.
-             *
-             * @param x - Array to inspect.
-             * @returns True or false depending on if x represents zero or not.
-             */
-            export function iszero(x: uli_t): boolean;
-            /**
-             * Returns -1, 0, or 1 depending on if x < y, x == y, or
-             * x > y.
+             * Sets w = x without sign extension, i.e., x is interpreted as the
+             * least significant word of a non-negative integer.
              *
              * <p>
              *
-             * ASSUMES: x and y are positive.
+             * ASSUMES: x has at least two limbs.
              *
-             * @param x - Left array.
-             * @param x - Right array.
-             * @returns Sign of comparison relation.
+             * @param w - Variable.
+             * @param x - Value in [0,2^30 - 1].
+             */
+            export function set(w: uli_t, x: word_t): void;
+            /**
+             * Returns a copy of the input, possibly with additional limbs
+             * with sign extension.
+             *
+             * @param x - Signed integer.
+             * @param limbs - Number of limbs in the copy, if larger than the
+             * number of limbs in x.
+             * @returns Copy of x.
+             */
+            export function copy_uli(x: uli_t, limbs?: size_t): uli_t;
+            /**
+             * Returns the index of the most significant word in a non-negative
+             * integer.
+             *
+             * @param x - Unsigned integer.
+             * @returns Index of the most significant word in x.
+             */
+            export function msword(x: uli_t, mask?: word_t): size_t;
+            /**
+             * Resizes the variable to the smallest number of limbs that represent
+             * the same integer in two's complement.
+             *
+             * @param x - Signed integer.
+             */
+            export function normalize(x: uli_t): void;
+            /**
+             * Returns a normalized copy of x.
+             *
+             * @param x - Signed integer.
+             */
+            export function normalized(x: uli_t): uli_t;
+            /**
+             * Resizes the uli_t to the given number of limbs, either by
+             * truncating or by adding leading words with sign extension.
+             *
+             * @param x - Signed integer.
+             * @param limbs - New number of limbs.
+             */
+            export function resize(x: uli_t, limbs: size_t): void;
+            /**
+             * Returns a uint8_t array representation in two's complement of a
+             * normalized integer in two's complement representation.
+             *
+             * @param x - Integer in two's complement representation.
+             * @returns Byte array representation in two's complement of this
+             * integer.
+             */
+            export function to_uint8_array(x: uli_t): uint8_t[];
+            /**
+             * Returns a uli_t representation in two's complement of a normalized
+             * uint8_t array in two's complement representation of an integer.
+             *
+             * @param x - Normalized uint8_t array two's complement representation
+             * of an integer.
+             * @returns Integer in two's complement representation.
+             */
+            export function from_uint8_array(x: uint8_t[]): uli_t;
+            /**
+             * Returns a normalized non-negative integer with the given number of
+             * nominal random bits.
+             *
+             * @param bitlen - Nominal number of bits.
+             * @param rs - Source of randomness.
+             */
+            export function new_random(bitlen: size_t, rs: RandomSource): uli_t;
+            /**
+             * Sets w to a non-negative random integer with the given nominal
+             * number of bits or as many there is room for in w as a non-negative
+             * integer.
+             *
+             * @param w - Variable.
+             * @param bitlen - Nominal number of bits.
+             * @param rs - Source of randomness.
+             */
+            export function random(w: uli_t, bitlen: size_t, rs: RandomSource): void;
+            /**
+             * Sets x = 1.
+             *
+             * @param x - Variable.
+             */
+            export function setone(x: uli_t): void;
+            /**
+             * Returns the index of the most significant bit of a non-negative
+             * integer x.
+             *
+             * @param x - Unsigned integer.
+             * @returns Index of the most significant bit of x.
+             */
+            export function msbit(x: uli_t): size_t;
+            /**
+             * Returns the index of a the least significant set bit in a
+             * non-negative integer or zero if it is zero.
+             *
+             * @param x - Unsigned integer.
+             * @returns Index of a the least significant set bit in the input or
+             * zero if the input is zero.
+             */
+            export function lsbit(x: uli_t): size_t;
+            /**
+             * Returns 1 or 0 depending on if the bit at the index is set or
+             * not. Accessing a bit outside the number of limbs returns the most
+             * significant bit.
+             *
+             * @param x - Signed integer.
+             * @param index - Index of bit.
+             * @returns Bit at the given position.
+             */
+            export function getbit(x: uli_t, index: size_t): word_t;
+            /**
+             * Sets a bit to the given value. This may change the sign of x.
+             *
+             * <p>
+             *
+             * ASSUMES: 0 <= index < x.length
+             *
+             * @param x - Signed integer.
+             * @param index - Index of bit.
+             * @param bit - Bit.
+             */
+            export function setbit(x: uli_t, index: size_t, bit: bin_t): void;
+            /**
+             * Computes the Hamming weight of x.
+             *
+             * @param x - Value.
+             * @returns Hamming weight of x.
+             */
+            export function weight_word(x: int32_t): uint5_t;
+            /**
+             * Returns the number of bits set in a non-negative integer.
+             *
+             * @param x - Signed integer.
+             * @returns Bits set in x.
+             */
+            export function weight(x: uli_t): int32_t;
+            /**
+             * Checks if all elements of the input are zero.
+             *
+             * @param x - Array of integers.
+             * @returns True or false depending on if all elements are zero or not.
+             */
+            export function iszero(x: int32_t[], s?: size_t): boolean;
+            /**
+             * Checks if the input is one.
+             *
+             * @param x - Signed integer.
+             */
+            export function isone(x: uli_t): boolean;
+            /**
+             * Returns -1, 0, or 1 depending on if x < y, x == y, or
+             * x > y, respectively.
+             *
+             * @param x - Unsigned integer.
+             * @param y - Unsigned integer.
+             * @returns Sign of x - y.
              */
             export function cmp(x: uli_t, y: uli_t): sign_t;
             /**
-             * Shifts the given number of bits within the array,
-             * i.e., the allocated space is not expanded.
+             * Shifts the given number of bits within the existing limbs, i.e.,
+             * the allocated space is not expanded. Shifting may create an integer
+             * with a leading one.
              *
              * <p>
              *
              * ASSUMES: offset >= 0.
              *
-             * @param x - Array to be shifted.
+             * @param x - Signed integer.
              * @param offset - Number of bit positions to shift.
              */
             export function shiftleft(x: uli_t, offset: size_t): void;
@@ -1755,24 +1913,19 @@ export declare namespace verificatum {
              */
             export function shiftright(x: uli_t, offset: size_t): void;
             /**
-             * Sets w = x + y.
-             *
-             * <p>
-             *
-             * ASSUMES: x and y are positive and have B and B' bits and w can
-             * store (B + B' + 1) bits. A natural choice in general is to let w
-             * have (L + L' + 1) limbs if x and y have L and L' limbs, but the
-             * number of limbs can be arbitrary.
+             * Sets w = x + y mod 2^(w.length * 30) with sign extension
+             * for x and y by default, without otherwise.
              *
              * <p>
              *
              * References: HAC 14.7.
              *
-             * @param w - Array holding the result.
-             * @param x - Left term.
-             * @param y - Right term.
+             * @param w - Variable which may be x or y.
+             * @param x - Signed term.
+             * @param y - Signed term.
+             * param signed - Indicates unsigned addition.
              */
-            export function add(w: uli_t, x: uli_t, y: uli_t): void;
+            export function add(w: uli_t, x: uli_t, y: uli_t, signed?: bin_t): void;
             /**
              * Sets w to the negative of x in two's complement
              * representation using L * 30 bits, where L is the number of
@@ -1782,10 +1935,19 @@ export declare namespace verificatum {
              *
              * ASSUMES: w has at least as many limbs as x.
              *
-             * @param w - Array holding the result.
-             * @param x - Integer.
+             * @param w - Variable which may be x.
+             * @param x - Signed integer.
              */
             export function neg(w: uli_t, x: uli_t): void;
+            /**
+             * Interprets x as an integer in two's complement representation,
+             * replaces it by the absolute value in two's complement and returns
+             * the sign of x.
+             *
+             * @param x - Signed integer.
+             * @return Sign of x.
+             */
+            export function tosigned(x: uli_t): sign_t;
             /**
              * Sets w = x - y if x >= y and otherwise it simply
              * propagates -1, i.e., 0x3fffffff, through the remaining words of
@@ -1802,22 +1964,12 @@ export declare namespace verificatum {
              *
              * References: HAC 14.9.
              *
-             * @param w - Array holding the result.
-             * @param x - Left term.
-             * @param y - Right term.
+             * @param w - Variable.
+             * @param x - Unsigned term.
+             * @param y - Unsigned term.
              * @returns Finally carry.
              */
             export function sub(w: uli_t, x: uli_t, y: uli_t): int32_t;
-            /**
-             * Sets w = x * y, where w has two limbs and x and y are words. This
-             * is specialized similarly to muladd_loop and generated using the
-             * same macro.
-             *
-             * @param w - Destination long.
-             * @param x - Single word factor.
-             * @param y - Single word factor.
-             */
-            export function word_mul(w: uli_t, x: word_t, y: word_t): void;
             /**
              * Sets w = x * x.
              *
@@ -1830,8 +1982,8 @@ export declare namespace verificatum {
              *
              * References: HAC 14.16.
              *
-             * @param w - Array holding the result.
-             * @param x - Factor.
+             * @param w - Unsigned integer.
+             * @param x - Unsigned factor.
              */
             export function square_naive(w: uli_t, x: uli_t): void;
             /**
@@ -1848,8 +2000,8 @@ export declare namespace verificatum {
              * References: HAC <sectionsign>14.2,
              * https://en.wikipedia.org/wiki/Karatsuba_algorithm
              *
-             * @param w - Array holding the result.
-             * @param x - Factor.
+             * @param w - Variable.
+             * @param x - Unsgined factor.
              * @param depth - Recursion depth of the Karatsuba algorithm.
              */
             export const square_karatsuba: (w: uli_t, x: uli_t, depth: size_t, len?: size_t) => void;
@@ -1865,8 +2017,8 @@ export declare namespace verificatum {
              *
              * References: HAC 14.16.
              *
-             * @param w - Array holding the result.
-             * @param x - Factor.
+             * @param w - Variable.
+             * @param x - Unsigned factor.
              * @param len - Actual lengths of inputs. Useful when stored in longer arrays.
              */
             export function square(w: uli_t, x: uli_t, len?: size_t): void;
@@ -1875,16 +2027,16 @@ export declare namespace verificatum {
              *
              * <p>
              *
-             * ASSUMES: x and y are both non-negative with L and L' limbs
-             * respectively, and that w has at least L + L' limbs.
+             * ASSUMES: x and y are both non-negative with W and W' limbs
+             * respectively, and that w has at least W + W' limbs.
              *
              * <p>
              *
              * References: HAC 14.12.
              *
-             * @param w - Array holding the result.
-             * @param x - Left factor.
-             * @param y - Right factor.
+             * @param w - Variable.
+             * @param x - Unsigned factor.
+             * @param y - Unsigned factor.
              */
             export function mul_naive(w: uli_t, x: uli_t, y: uli_t): void;
             /**
@@ -1893,17 +2045,17 @@ export declare namespace verificatum {
              *
              * <p>
              *
-             * ASSUMES: x and y are both non-negative, with L and L' limbs
-             * respectively, and that w has at least L + L' limbs.
+             * ASSUMES: x and y are both non-negative, with W and W' limbs
+             * respectively, and that w has at least W + W' limbs.
              *
              * <p>
              *
              * References: HAC <sectionsign>14.2,
              * https://en.wikipedia.org/wiki/Karatsuba_algorithm
              *
-             * @param w - Array holding the result.
-             * @param x - Left factor.
-             * @param y - Right factor.
+             * @param w - Variable.
+             * @param x - Unsigned factor.
+             * @param y - Unsigned factor.
              * @param depth - Recursion depth of the Karatsuba algorithm.
              * @param len - Actual lengths of inputs. Useful when stored in longer arrays.
              */
@@ -1913,12 +2065,12 @@ export declare namespace verificatum {
              *
              * <p>
              *
-             * ASSUMES: x and y are both non-negative with L and L' limbs
-             * respectively, and that w has at least L + L' limbs.
+             * ASSUMES: x and y are both non-negative with W and W' limbs
+             * respectively, and that w has at least W + W' limbs.
              *
-             * @param w - Array holding the result.
-             * @param x - Left factor.
-             * @param y - Right factor.
+             * @param w - Variable.
+             * @param x - Unsigned factor.
+             * @param y - Unsigned factor.
              * @param len - Actual lengths of inputs. Useful when stored in longer arrays.
              */
             export function mul(w: uli_t, x: uli_t, y: uli_t, len?: size_t): void;
@@ -1956,8 +2108,8 @@ export declare namespace verificatum {
              */
             export const reciprocal_word_3by2: (d: uli_t) => word_t;
             /**
-             * Computes q and r such that u = q * d + r, where d has
-             * two limbs/words, d has three limbs/words, and 0 <= r < d.
+             * Computes q and r such that u = q * d + r, where d has two
+             * limbs/words, u has three limbs and three words, and 0 <= r < d.
              *
              * <p>
              *
@@ -1986,55 +2138,168 @@ export declare namespace verificatum {
              *
              * <p>
              *
-             * ASSUMES: x and y are positive, x has L words and at least L + 2
-             * limbs (i.e., two leading unused zero words), y has L' words, and q
-             * has at least L'' = max{L - L', 0} + 1 limbs and will finally hold
+             * ASSUMES: x and y are positive, x has W words and at least W + 2
+             * limbs (i.e., two leading unused zero words), y has L' words, and w
+             * has at least L'' = max{W - L', 0} + 1 limbs and will finally hold
              * a result with at most L'' words and a leading zero limb.
              *
              * <p>
              *
              * References: HAC 14.20.
              *
-             * @param q - Holder of quotient.
-             * @param x - Divident and holder of remainder at end of computation.
-             * @param y - Divisor.
+             * @param q - Variable holding unsigned quotient at end of computation.
+             * @param x - Unsigned divident and holder of remainder at end of computation.
+             * @param y - Unsigned divisor.
              */
             export const div_qr: (w: uli_t, x: uli_t, y: uli_t) => void;
             /**
-             * Sets w = b^e mod m.
+             * Sets w to a random integer modulo m > 0 with distribution
+             * statistically close to uniform.
+             *
+             * @param w - Variable.
+             * @param m - Modulus.
+             * @param rs - Source of randomness.
+             * @param sd - Determines statistical distance.
+             */
+            export const modrandom: (w: uli_t, m: uli_t, rs: RandomSource, sd?: size_t) => void;
+            /**
+             * Sets w = x * y mod m.
              *
              * <p>
              *
-             * ASSUMES: b >= 0, e >= 0, and m > 1, and w, b and m have L limbs.
-             *
-             * <p>
-             *
-             * References: HAC 14.82.
+             * ASSUMES: m > 1, 0 <= x,y < m and w has Wx + Wy + 2 limbs, where Wx
+             * and Wy are the number of words in x and y respectively.
              *
              * @param w - Array holding the result.
-             * @param b - Basis integer.
-             * @param e - Exponent.
+             * @param x - Integer in 0 <= x < m.
              * @param m - Modulus.
              */
-            export const modpow_naive: (w: uli_t, b: uli_t, e: uli_t, m: uli_t) => void;
+            export const modmul: (w: uli_t, x: uli_t, y: uli_t, m: uli_t) => void;
+            /**
+             * Montgomery multiplication, i.e., it sets a = x * y * R^(-1) mod m,
+             * where b = 2^30, R = b^n, w is the Montgomery inverse of m,
+             * and n is the number of words in m, i.e., m < 2^n.
+             *
+             * <p>
+             *
+             * ASSUMES: m > 0 is odd, 0 <= x,y < m, m has L limbs of which at
+             * least the top two words equal zero, a is distinct from x,
+             * y. Furthermore, m, x, and y must have L limbs and a 2 * L + 2
+             * limbs.
+             *
+             * <p>
+             *
+             * References: HAC 14.36.
+             */
+            export function mul_mont(a: uli_t, x: uli_t, y: uli_t, m: uli_t, mn: size_t, w: word_t): void;
+            /**
+             * Abstract class which represents a way to square and multiply
+             * elements in a modular ring for use in exponentiation algorithms.
+             */
+            export abstract class ModPowCtx {
+                m: uli_t;
+                mn: size_t;
+                lim1: size_t;
+                lim2: size_t;
+                /**
+                 * Creates a context from a modulus. A product of two integers
+                 * with lim1 limbs can have at most 2 * lim1 limbs, but for
+                 * modular reduction we need two extra limbs.
+                 *
+                 * @param m Modulus.
+                 */
+                constructor(m: uli_t);
+                /**
+                 * Returns the appropriate size of a pre-computed table for
+                 * windowing exponentiation.
+                 *
+                 * @param bitLength Number of bits in exponent.
+                 */
+                abstract getk(bitLength: size_t): size_t;
+                /**
+                 * Transforms an element to a form which this context can perform
+                 * multiplications with.
+                 *
+                 * @param xt Transformed element.
+                 * @param x Element.
+                 */
+                abstract set(xt: uli_t, x: uli_t): void;
+                /**
+                 * Recovers an element from a transformed element.
+                 *
+                 * @param x Element.
+                 * @param xt Transformed element.
+                 */
+                abstract get(x: uli_t, xt: uli_t): void;
+                /**
+                 * Sets xt to the transformation of one.
+                 *
+                 * @param xt Transformed one.
+                 */
+                abstract setOne(xt: uli_t): void;
+                /**
+                 * Computes the transformed square of a transformed element.
+                 *
+                 * @param wt Transformed square.
+                 * @param xt Transformed element.
+                 */
+                abstract square(wt: uli_t, xt: uli_t): void;
+                /**
+                 * Computes the transformed product of a transformed elements.
+                 *
+                 * @param wt Transformed square.
+                 * @param xt Transformed element.
+                 * @param yt Transformed element.
+                 */
+                abstract mul(wt: uli_t, xt: uli_t, yt: uli_t): void;
+            }
+            /**
+             * Class which represents the straightforward way to square and
+             * multiply in a modular ring for use in exponentiation algorithms.
+             */
+            export class ModularCtx extends ModPowCtx {
+                getk(bitLength: size_t): size_t;
+                set(xt: uli_t, x: uli_t): void;
+                get(x: uli_t, xt: uli_t): void;
+                setOne(xt: uli_t): void;
+                square(wt: uli_t, xt: uli_t): void;
+                mul(wt: uli_t, xt: uli_t, yt: uli_t): void;
+                static getCtx(m: uli_t): ModPowCtx;
+            }
             /**
              * Sets w = b^e mod m.
              *
              * <p>
              *
-             * ASSUMES: 0 < b < m, e >= 0, and m > 1, and w, b and m have L limbs
-             * and e may have an arbirary number of limbs.
+             * ASSUMES: 0 < b < m, and 0 < e, and w, b and m have L limbs.
              *
              * <p>
              *
-             * References: HAC 14.83.
+             * References: HAC 14.82, 14.94.
              *
              * @param w - Array holding the result.
              * @param b - Basis integer.
              * @param e - Exponent.
              * @param m - Modulus.
              */
-            export const modpow: (w: uli_t, b: uli_t, e: uli_t, m: uli_t) => void;
+            export const modpow_sqrmul: (w: uli_t, b: uli_t, e: uli_t, m: uli_t, getCtx: (m: uli_t) => ModPowCtx) => void;
+            /**
+             * Sets w = b^e mod m.
+             *
+             * <p>
+             *
+             * ASSUMES: 0 < b < m, and 0 < e, and w, b and m have L limbs.
+             *
+             * <p>
+             *
+             * References: HAC 14.85.
+             *
+             * @param w - Array holding the result.
+             * @param b - Basis integer.
+             * @param e - Exponent.
+             * @param m - Modulus.
+             */
+            export const modpow_window: (w: uli_t, b: uli_t, e: uli_t, m: uli_t, getCtx: (m: uli_t) => ModPowCtx) => void;
             /**
              * Returns a table of all possible modular products of a
              * list of bases. More precisely, given a list b of k bases and a
@@ -2052,6 +2317,10 @@ export declare namespace verificatum {
              *
              * ASSUMES: m has L limbs and b[i] has L limbs and all inputs are
              * positive.
+             *
+             * <p>
+             *
+             * References: HAC 14.88
              *
              * @param b - List of bases.
              * @param m - Modulus.
@@ -2073,6 +2342,10 @@ export declare namespace verificatum {
              * ASSUMES: m has L limbs and b[i] has L limbs and all inputs are
              * positive, and width <= 30.
              *
+             * <p>
+             *
+             * References: HAC 14.88
+             *
              * @param b - List of bases.
              * @param m - Modulus.
              * @param width - Maximal number of bases used for each table.
@@ -2090,6 +2363,10 @@ export declare namespace verificatum {
              * ASSUMES: m > 1 has L limbs and each e[i] has L limbs and all inputs
              * are positive, and that the table was computed with the same number
              * of bases and the same modulus m.
+             *
+             * <p>
+             *
+             * References: HAC 14.88
              *
              * @param w - Holds the result.
              * @param t - Tables of products.
@@ -2113,11 +2390,9 @@ export declare namespace verificatum {
              */
             export function slice(x: uli_t, s: size_t, e: size_t): uli_t;
             /**
-             * Returns a hexadecimal representation of this input
-             * array by content, i.e., unused bits of each limb are dropped before
-             * conversion.
+             * Returns a minimal hexadecimal representation in two's complement.
              *
-             * @param x - Array of words.
+             * @param x - Unsigned integer.
              * @returns Hexadecimal string representation of the array.
              */
             export function hex(x: uli_t): string;
@@ -2128,19 +2403,34 @@ export declare namespace verificatum {
              * @returns Represented integer.
              */
             export function hex_to_li(s: string): uli_t;
+            /**
+             * Miller-Rabin test for the input integer using the given number of
+             * repetition. We do not bother optimizing for small integers with
+             * trial division.
+             *
+             * <p>
+             *
+             * ASSUMES: n >= 0 and t > 0
+             *
+             * <p>
+             *
+             * References: HAC 4.24
+             *
+             * @param n - Non-negative integer to test.
+             * @param t - Repetitions.
+             * @param rs - Source of randomness.
+             * @returns True or false depending on if n is considered to be a prime or not.
+             */
+            export const miller_rabin: (n: uli_t, t: size_t, rs: RandomSource) => boolean;
             export {};
         }
         namespace li {
             import VerificatumObject = verificatum.base.VerificatumObject;
             /**
-             * Simple container class for signed mutable integers with manual
-             * memory management as for uli_t. Instantiated with sign and value,
-             * with a length of the underlying array for an uninitialized
-             * instance, or with no parameters.
-             *
-             * @param first - Empty, sign, or number of words in empty instance.
-             * @param second - Empty or array containing value.
-             * @returns Instance of a container for signed integers.
+             * Container class for signed mutable integers with manual memory
+             * management as for uli_t. Instantiated with sign and value, with a
+             * length of the underlying array for an uninitialized instance, or
+             * with no parameters.
              */
             class SLI extends VerificatumObject {
                 sign: sign_t;
@@ -2149,8 +2439,8 @@ export declare namespace verificatum {
                 /**
                  * Constructs an SLI.
                  *
-                 * @param first
-                 *
+                 * @param first - Empty, sign, or number of words in empty instance.
+                 * @param second - Empty or array containing value.
                  * @throws Error if an input is incorrectly formatted, but does
                  * not perform a full dynamic type check of the input.
                  */
@@ -2185,7 +2475,7 @@ export declare namespace verificatum {
              *
              * <table style="text-align: left;">
              * <tr><th>Reference        </th><th> Operation</th><th> Comment</th></tr>
-             * <tr><td>HAC 2.149</td><td> Legendre symbol</td><td></td></tr>
+             * <tr><td>HAC 2.149</td><td> Jacobi symbol</td><td></td></tr>
              * <tr><td>HAC 14.36</td><td> Montgomery modular multiplication</td><td></td></tr>
              * <tr><td>HAC 14.61</td><td> Extended Euclidian algorithm (variation)</td><td></td></tr>
              * <tr><td>HAC 14.94</td><td> Montgomery modular exponentiation</td><td></td></tr>
@@ -2193,14 +2483,13 @@ export declare namespace verificatum {
              * TSDOC_MODULE
              */
             /**
-             * Truncates the input to the shortest possible array
-             * that represents the same absolute value in two's complement, i.e.,
-             * there is always a leading zero bit.
+             * Truncates the input to the shortest possible array that represents
+             * the same absolute value in two's complement. It sets the sign to
+             * zero if necessary, but does not modify the sign otherwise.
              *
-             * @param x - Array to be truncated.
-             * @param mask_top - Word used to normalize.
+             * @param x - Signed integer.
              */
-            function normalize(x: SLI, mask_top?: word_t): void;
+            function normalize(x: SLI): void;
             /**
              * Resizes the underlying array to the given length.
              *
@@ -2231,7 +2520,7 @@ export declare namespace verificatum {
              *
              * <p>
              *
-             * ASSUMES: 0 <= |b| < 2^30.
+             * ASSUMES: 0 <= |b| < 2^WORDSIZE.
              *
              * @param a - SLI holding the result.
              * @param b - Integer value represented as a "number".
@@ -2356,7 +2645,7 @@ export declare namespace verificatum {
              * <p>
              *
              * ASSUMES: b has L limbs, c is a word such that 0 <=
-             * c < 2^30, and a has at least L + 1 limbs.
+             * c < 2^WORDSIZE, and a has at least L + 1 limbs.
              *
              * @param a - SLI holding the result.
              * @param b - Left factor.
@@ -2408,6 +2697,8 @@ export declare namespace verificatum {
              *
              * <p>
              *
+             * ASSUMES: x, y >= 0
+             *
              * References: HAC 14.61 (5th printing + errata)
              *
              * @param a - Linear coefficient of Bezout expression.
@@ -2448,9 +2739,9 @@ export declare namespace verificatum {
              */
             function modpow(w: SLI, b: SLI, e: SLI, m: SLI): void;
             /**
-             * Returns (a | b), i.e., the Legendre symbol of a modulo
-             * b for an odd prime b. (This is essentially a GCD algorithm that
-             * keeps track of the symbol.)
+             * Returns (a | b), i.e., the Jacobi symbol of a modulo b for an odd
+             * integer b > 2. (This is essentially a GCD algorithm that keeps track
+             * of the residue symbol.)
              *
              * <p>
              *
@@ -2458,9 +2749,9 @@ export declare namespace verificatum {
              *
              * @param a - Integer modulo b.
              * @param b - An odd prime modulus.
-             * @returns Legendre symbol of this instance modulo the input.
+             * @returns Jacobi symbol of this instance modulo the input.
              */
-            function legendre(a: SLI, b: SLI): sign_t;
+            function jacobi(a: SLI, b: SLI): sign_t;
             /**
              * Sets w to an integer such that w^2 = x mod p, i.e., it
              * computes the square root of an integer modulo a positive odd prime
@@ -2481,8 +2772,8 @@ export declare namespace verificatum {
              */
             function hex(a: SLI): string;
             /**
-             * Returns the Montomery inverse of m modulo 2^30, i.e., the
-             * inverse w such that w = -m^(-1) mod 2^30.
+             * Returns the Montomery inverse of m modulo 2^WORDSIZE, i.e., the
+             * inverse w such that w = -m^(-1) mod 2^WORDSIZE.
              *
              * <p>
              *
@@ -2493,66 +2784,272 @@ export declare namespace verificatum {
              * @returns Montgomery inverse of m.
              */
             function neginvm_mont(m: uli_t): word_t;
-            /**
-             * Montgomery multiplication, i.e., it sets a = x * y * R^(-1) mod m,
-             * where b = 2^30, R = b^n, and n is the number of limbs in
-             * m, i.e., m < 2^n.
-             *
-             * <p>
-             *
-             * ASSUMES: m > 0 is odd and 0 <= x,y < m, m has L limbs of which at
-             * least the top two words equal zero, a is distinct from x, y, and m
-             * and have 2 * L limbs, and finally x and y must have at least L
-             * limbs.
-             *
-             * <p>
-             *
-             * References: HAC 14.36.
-             */
-            const mul_mont: (a: uli_t, x: uli_t, y: uli_t, m: uli_t) => void;
-            /**
-             * Sets w = x^e mod m using Montgomery exponentiation.
-             *
-             * <p>
-             *
-             * ASSUMES: x >= 0, e >= 0, and m > 1 is odd, and w, x and m have L limbs.
-             *
-             * <p>
-             *
-             * References: HAC 14.94.
-             *
-             * @param w - Array holding the result.
-             * @param x - Basis integer.
-             * @param e - Exponent.
-             * @param m - Modulus.
-             */
-            const modpow_mont: (w: uli_t, x: uli_t, e: uli_t, m: uli_t) => void;
         }
+        import ModPowCtx = verificatum.arithm.uli.ModPowCtx;
         import RandomSource = verificatum.base.RandomSource;
         import SLI = verificatum.arithm.li.SLI;
         enum ModPowAlg {
-            naive = 0,
-            window = 1,
-            montgomery = 2
+            smart = 0,
+            modular = 32,
+            montgomery = 48,
+            sqrmul = 2,
+            window = 3,
+            modular_sqrmul = 34,
+            montgomery_sqrmul = 50,
+            modular_window = 35,
+            montgomery_window = 51
         }
         /**
-         * Class for large immutable integers that handles memory
-         * allocation and provided utility functions.
+         * Class which represents Montgomery's way to square and
+         * multiply in a modular ring for use in exponentiation algorithms.
+         */
+        class MontgomeryCtx extends ModPowCtx {
+            q: uli_t;
+            r: uli_t;
+            rr: uli_t;
+            mw: word_t;
+            Rmodm: uli_t;
+            R2modm: uli_t;
+            one: uli_t;
+            /**
+             * Creates a Montgomery context from a modulus.
+             *
+             * @param m Modulus.
+             */
+            constructor(m: uli_t);
+            getk(bitLength: size_t): size_t;
+            set(xt: uli_t, x: uli_t): void;
+            get(x: uli_t, xt: uli_t): void;
+            setOne(xt: uli_t): void;
+            square(wt: uli_t, xt: uli_t): void;
+            mul(wt: uli_t, xt: uli_t, yt: uli_t): void;
+            static getCtx(m: uli_t): MontgomeryCtx;
+        }
+        /**
+         * Converts various representations of integers to and from instances
+         * of LI with rigorous dynamic type checking and static typing as far
+         * as is possible. This implementation is meant to be stringent, but
+         * not necessarily fast. It does not treat powers of two as a special
+         * case.
+         */
+        class LIE {
+            /**
+             * Maximal radix.
+             */
+            static readonly MAX_RADIX = 64;
+            /**
+             * Maximal radix for strings of digits in standard alphabets.
+             */
+            static readonly MAX_STRING_RADIX = 36;
+            /**
+             * Returns the number of bytes needed to generate the
+             * given number of bits.
+             *
+             * @param bitLength - Number of bits.
+             * @returns Number of bytes needed.
+             */
+            static byteLengthRandom(bitLength: size_t): size_t;
+            /**
+             * Verifies that a radix is an integer in the range [2, maxRadix],
+             * where maxRadix defaults to LIE.MAX_RADIX.
+             *
+             * @param maxRadix - Maximal radix allowed. This defaults to LIE.MAX_RADIX.
+             * @returns The input radix.
+             * @throws Error if the radix is not an integer in [2, maxRadix].
+             */
+            private static typeCheckRadix;
+            /**
+             * Verifies that a sign is an integer in {-1, 0, 1}.
+             *
+             * @returns The input sign.
+             * @throws Error if the sign is not in {-1, 0, 1}.
+             */
+            private static typeCheckSign;
+            /**
+             * Verifies that the input is an array of integers in [0, bound]
+             * of positive length, where inclusive bound is at most 2^30 - 1.
+             *
+             * @param value - Array to be checked.
+             * @param bound - Inclusive upper bound on the elements of the array
+             * @returns The input array.
+             * @throws Error if the array does not represent a normalized
+             * non-negative integer in the given basis.
+             */
+            private static typeCheckUintArray;
+            /**
+             * Verify that (sign, value) is a valid representation of a
+             * sign-value represented integer, where the value is a
+             * non-negative integer in minimal two's complement
+             * representation, i.e., it has at most WORDSIZE leading zero
+             * bits.
+             *
+             * @param sign - Supposedly a sign.
+             * @param value - Supposedly a non-negative integer in two's complement.
+             */
+            static fromSignValue(sign: int32_t, value: any[], radix: radix_t): [
+                sign_t,
+                uint30_t[]
+            ];
+            /**
+             * Converts an unsigned integer represented in the given radix in
+             * small endian order to an instance of LI.
+             *
+             * @param values - Representation in small endian order.
+             * @param rx - Integer radix in [2,LIE.MAX_RADIX].
+             * @returns Instance of LI representing the input integer.
+             */
+            private static fromRx;
+            /**
+             * Converts a non-negative integer to the given radix in small
+             * endian order.
+             *
+             * @param li - Non-negative integer to convert.
+             * @param rx - Integer radix in [2,LIE.MAX_RADIX].
+             * @returns Integer as an array of digits in small endian order in
+             * the given radix.
+             */
+            private static toRx;
+            /**
+             * Converts a JavaScript number to an instance of LI, the input
+             * must be an integer in the set [-(2^53 - 1), 2^53 - 1].
+             *
+             * @param num Integer of type number.
+             * @return Corresponding value as a LI.
+             * @throws Error if the number is not an integer.
+             */
+            static fromNumber(num: number): LI;
+            /**
+             * Returns the signed number formed by interpreting the least
+             * significant 53 bits of the magnitude of the input as the mantissa
+             * and setting the sign.
+             *
+             * @param li Integer to convert.
+             */
+            static toNumber(li: LI): number;
+            /**
+             * Converts a sign value representation of an integer in the given
+             * radix in small endian order to an instance of LI. Any integer
+             * radix in [2,LIE.MAX_RADIX] works.
+             *
+             * @param rx - Integer radix in [2,LIE.MAX_RADIX].
+             * @returns Integer as an array of digits in small endian order in
+             * the given radix.
+             */
+            static fromRadix([sign, value]: [sign_t, int32_t[]], radix: int32_t): LI;
+            /**
+             * Converts an integer to a sign-magnitude pair in the given radix
+             * in small endian order. Any integer radix in [2,LIE.MAX_RADIX] works.
+             *
+             * @param rx - Integer radix in [2,LIE.MAX_RADIX].
+             * @returns Integer as an array of digits in small endian order in
+             * the given radix.
+             */
+            static toRadix(li: LI, radix: int32_t): [sign_t, int32_t[]];
+            /**
+             * Converts an integer in two's complement byte array
+             * representation to a sign value pair. Spurious leading bits are
+             * ignored.
+             *
+             * @param bytes - Two's complement representation of an integer.
+             * @returns Sign value pair representation of the input integer.
+             * @throws Error if the input is not a normalized representation.
+             */
+            static fromByteArray(bytes: uint8_t[]): [sign_t, uli_t];
+            private static readDigit;
+            /**
+             * Converts a string in the given radix to a sign value representation
+             * in small endian order.
+             *
+             * @param s - String to convert.
+             * @param rx - Integer radix in [2,LIE.MAX_RADIX].
+             * @returns Integer as a sign value pair.
+             */
+            static fromString(s: string, radix: int32_t, maxRadix?: radix_t): LI;
+            /**
+             * Returns a sign value representation of a non-negative random
+             * integer with the given nominal number of bits.
+             *
+             * @param bitLength - Positive nominal number of bits.
+             * @param randomSource - Source of randomness.
+             */
+            static fromRandomSource(bitLength: size_t, randomSource: RandomSource): [
+                sign_t,
+                uli_t
+            ];
+        }
+        /**
+         * Class for large immutable signed integers that handles memory
+         * allocation and provides utility functions. All constructors perform
+         * a complete dynamic type check of the inputs.
          */
         class LI extends SLI {
             /**
-             * Creates a zero with the given number of limbs internally.
+             * Creates an instance from a sign and a magnitude without
+             * typechecking the inputs.
+             *
+             * @param sign - Sign.
+             * @param value - Magnitude.
+             */
+            static create(sign: sign_t, value: uli_t): LI;
+            /**
+             * Creates an instance from a hexadecimal string representation of
+             * a byte array in small endian order interpreted as a
+             * non-negative integer.
+             *
+             * @param s - Hexadecimal string.
+             */
+            static ux(s: string): LI;
+            /**
+             * Verifies that the input is a non-negative integer.
+             *
+             * @param num Value.
+             * @return Non-negative integer.
+             */
+            private static typeCheckSize;
+            /**
+             * Allocates an instance that violates the invariant that every
+             * instance has a normalized magnitude. WARNING! Do not use this.
              *
              * @param limbs - Number of limbs.
              */
-            constructor(limbs: size_t);
+            private static alloc;
             /**
-             * Creates an integer from its hexadecimal string representation.
+             * Converts a JavaScript integer, i.e., an integer in the set
+             * [-(2^53 - 1), 2^53 - 1] to an instance of LI.
              *
-             * @param hexString - Hexadecimal string which may begin with "-"
-             * to indicate that the integer is negative.
+             * @param num Integer of type number.
+             * @return Corresponding value as a LI.
+             * @throws Error if the input is not an integer.
              */
-            constructor(hexString: string);
+            static fromNumber(num: int53_t): LI;
+            /**
+             * Returns a random integer that is prime with probability at
+             * least 1 - 2^certainty using Miller-Rabin primality test.
+             *
+             * @param bitLength - Bit length of generated prime.
+             * @param randomSource - Source of randomness.
+             * @param certainty - Determines probability of accepting a composite.
+             * @returns Random integer that is most likely prime.
+             */
+            static getProbablePrime(bitLength: size_t, certainty: size_t, randomSource: RandomSource): LI;
+            /**
+             * Creates a new instance representing zero, i.e., a shallow copy of
+             * zero. This is a way to enable unsafe creation of instances in
+             * LI.alloc and LI.create.
+             */
+            constructor();
+            /**
+             * Converts a string in the given radix to an instance of LI. The
+             * alphabet is defined by the JavaScript Number.parseInt() method
+             * for radix in [2,36]. Use toRadix() and your own alphabet for
+             * converting strings with larger radix. Negative integers start
+             * with a minus character. Leading zeros are ignored.
+             *
+             * @param s - String to convert.
+             * @param rx - Integer radix in [2,36].
+             * @returns Integer as a sign value pair.
+             */
+            constructor(s: string, radix?: int32_t);
             /**
              * Creates an integer from a sign and array of words. A zero array
              * of {@link WORDSIZE}-bit words throws an error if the sign is
@@ -2560,24 +3057,78 @@ export declare namespace verificatum {
              *
              * @param sign - Sign of the integer.
              * @param value - Array of words representing a non-negative
-             * integer.
+             * integer in small endian order.
              */
             constructor(sign: sign_t, value: uli_t);
             /**
-             * Creates a non-negative integer from a raw array of 8-bit bytes.
+             * Creates a non-negative integer from a raw array of bytes.
              *
              * @param rawbytes - Array of words representing an non-negative
              * integer.
              */
-            constructor(rawbytes: uli_t);
+            constructor(bytes: uint8_t[]);
             /**
-             * Samples a random integer of the given nominal bit length, i.e.,
-             * additional leading bits may be zero by chance.
+             * Samples a random non-negative integer of the given nominal bit
+             * length, i.e., additional leading bits may be zero by chance.
              *
-             * @param bitLength - Number of bits in the sampled integer..
+             * @param bitLength - Number of randomly chosen bits in the
+             * sampled integer.
              * @param randomSource - Source of randomness.
              */
             constructor(bitLength: size_t, randomSource: RandomSource);
+            /**
+             * Chooses a suitable modular power algorithm narrowed down by the
+             * input.
+             *
+             * @param modulus - Modulus.
+             * @param alg - Requested algorithm.
+             * @throws Error if the requested algorithm is not feasible for
+             * the given modulus.
+             */
+            private static chooseModPowAlg;
+            /**
+             * Chooses a suitable modular power algorithm narrowed down by the
+             * input.
+             *
+             * @param modulus - Modulus.
+             * @param alg - Requested algorithm.
+             * @throws Error if the requested algorithm is not feasible for
+             * the given modulus.
+             */
+            private static getModPowCtxFactory;
+            /**
+             * Returns this integer as a raw array of words in two's
+             * complement and caches it.
+             *
+             * @return Two's complement representation of this integer.
+             */
+            private twos;
+            /**
+             * Returns true or false depending on if this integer is likely
+             * to be a prime or not, determined using Miller-Rabins primality
+             * test with the given number of repetitions.
+             *
+             * @param certainty - Repetitions of Miller-Rabins test.
+             * @param randomSource - Source of randomness.
+             * @returns True or false depending on if this integer is likely to
+             * be a prime or not.
+             */
+            isProbablePrime(certainty: size_t, randomSource: RandomSource): boolean;
+            /**
+             * Returns a float64_t by interpreting the least significant 53
+             * bits of this integer as the mantissa.
+             *
+             * @returns The 32 least significant bits of this integer in two's
+             */
+            numberValue(): float64_t;
+            /**
+             * Returns true or false depending on if this integer is zero or
+             * not.
+             *
+             * @returns True or false depending on if this integer is zero or
+             * not.
+             */
+            isZero(): boolean;
             /**
              * Compares this integer with the input.
              *
@@ -2594,42 +3145,127 @@ export declare namespace verificatum {
              */
             equals(other: LI): boolean;
             /**
-             * Checks if this integer is zero.
-             * @returns true or false depending on if this is zero or not.
-             */
-            iszero(): boolean;
-            /**
              * Bit length of this integer.
+             *
              * @returns Bit length of this integer.
              */
             bitLength(): size_t;
             /**
-             * Returns 1 or 0 depending on if the given bit is set or
-             * not.
+             * Returns the number of bits in the two's complement
+             * representation of this integer that differs from the sign
+             * bit. This is the Hamming weight for non-negative numbers.
+             *
+             * @returns Number of bits in the two's complement
+             * representation of this integer that differs from the sign
+             * bit.
+             */
+            bitCount(): size_t;
+            /**
+             * Returns the index of the least significant set bit or -1 if
+             * this integer is zero.
+             *
+             * @returns Index of the least significant set bit or -1 if
+             * this integer is zero
+             */
+            getLSB(): size_t;
+            /**
+             * Returns 1 or 0 depending on if the given bit is set or not in
+             * the two's complement representation of this integer.
              *
              * @param index - Position of bit.
              * @returns 1 or 0 depending on if the given bit is set or not.
              */
-            getBit(index: size_t): word_t;
+            getBit(index: size_t): bin_t;
             /**
-             * Returns the absolute value of this integer.
-             * @returns Absolute value of this integer.
+             * Set the bit at the given index to a bit value of this integer
+             * in two's complement representation.
+             *
+             * @parameter index - Index.
+             * @parameter bit - Bit.
              */
-            abs(): LI;
+            setBit(index: size_t, bit: bin_t): LI;
+            /**
+             * Flips the bit at the given index.
+             *
+             * @parameter index - Index.
+             */
+            flipBit(index: size_t): LI;
+            /**
+             * Applies a commutative function f to words at each index of this
+             * integer and the input integer. The output of f is computed
+             * modulo 2^WORDSIZE.
+             *
+             * @param other - A second integer.
+             * @return Resulting integer.
+             */
+            private word2;
+            /**
+             * Applies the function f to words at each index of this
+             * integer. The output of f is computed modulo 2^WORDSIZE.
+             *
+             * @return Resulting integer.
+             */
+            private word1;
+            /**
+             * Returns the bitwise AND of this integer and the input.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise AND of this integer and the input.
+             */
+            and(other: LI): LI;
+            /**
+             * Returns the bitwise OR of this integer and the input.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise OR of this integer and the input.
+             */
+            or(other: LI): LI;
+            /**
+             * Returns the bitwise XOR of this integer and the input.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise XOR of this integer and the input.
+             */
+            xor(other: LI): LI;
+            /**
+             * Returns the bitwise complement of this integer.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise complement of this integer.
+             */
+            not(): LI;
             /**
              * Shifts this integer to the left.
              *
              * @param offset - Bit positions to shift.
              * @returns This integer shifted the given number of bits to the left.
+             * @throws ArithmeticException - if the shift distance is
+             * Integer.MIN_VALUE.
              */
             shiftLeft(offset: size_t): LI;
             /**
-             * Shifts this integer to the right.
+             * Shifts this integer to the right with sign extension, i.e., an
+             * arithmetic right shift.
              *
              * @param offset - Bit positions to shift.
              * @returns This integer shifted the given number of bits to the right.
+             * Integer.MIN_VALUE.
              */
             shiftRight(offset: size_t): LI;
+            /**
+             * Shifts this integer to the left for positive offsets and to the
+             * right for negative offsets.
+             *
+             * @param offset - Bit positions to shift.
+             * @returns This integer shifted the given number of bits to the left
+             * or right depending on the sign of the offset.
+             */
+            shift(offset: int32_t): LI;
+            /**
+             * Returns the absolute value of this integer.
+             * @returns Absolute value of this integer.
+             */
+            abs(): LI;
             /**
              * Returns negative of this integer.
              * @returns -this.
@@ -2663,22 +3299,29 @@ export declare namespace verificatum {
             square(): LI;
             /**
              * Returns [q, r] such that q = this / divisor + r with
-             * this / divisor and r rounded with sign, in particular, if divisor
-             * is positive, then 0 <= r < divisor.
+             * 0 <= |r| < divisor. Note that r may be negative, i.e., we round
+             * division towards -infinity.
              *
              * @param divisor - Divisor.
              * @returns Quotient and divisor.
              */
             divQR(divisor: LI): [LI, LI];
             /**
-             * Computes integer quotient of this integer and the
-             * input.
+             * Computes the integer quotient of this integer and the input.
              *
              * @param divisor - Integer divisor.
-             * @returns this / divisor for positive integers with rounding
-             * according to signs.
+             * @returns this / divisor with rounding according to signs.
              */
             div(divisor: LI): LI;
+            /**
+             * Computes the integer remainder of this integer and the input. Note
+             * that the remainder may be negative if this and divisor have
+             * different signs.
+             *
+             * @param divisor - Integer divisor.
+             * @returns this % divisor with rounding according to signs.
+             */
+            remainder(divisor: LI): LI;
             /**
              * Computes integer remainder of this integer divided by
              * the input as a value in [0, modulus - 1].
@@ -2688,8 +3331,7 @@ export declare namespace verificatum {
              */
             mod(modulus: LI): LI;
             /**
-             * Computes modular sum when this integer and the first
-             * input are non-negative and the last input is positive.
+             * Syntactic sugar for this.add(term).mod(modulus).
              *
              * @param term - Other integer.
              * @param modulus - Modulus.
@@ -2697,8 +3339,7 @@ export declare namespace verificatum {
              */
             modAdd(term: LI, modulus: LI): LI;
             /**
-             * Computes modular difference when this integer and the
-             * first input are non-negative and the last input is positive.
+             * Syntactic sugar for this.sub(term).mod(modulus).
              *
              * @param term - Other integer.
              * @param modulus - Modulus.
@@ -2706,8 +3347,7 @@ export declare namespace verificatum {
              */
             modSub(term: LI, modulus: LI): LI;
             /**
-             * Computes modular product when this integer and the first
-             * input are non-negative and the last input is positive.
+             * Syntactic sugar for this.mul(factor).mod(modulus).
              *
              * @param term - Other integer.
              * @param modulus - Modulus.
@@ -2720,37 +3360,41 @@ export declare namespace verificatum {
              *
              * @param exponent - Non-negative exponent.
              * @param modulus - Integer greater than one.
-             * @param alg - Algorithm used. Montgomery exponentiation throws
-             * an error if the modulus is even.
-             * @returns this ^ exponent mod modulus for positive integers.
+             * @param alg - Algorithm used.
+             * @returns this^exponent mod modulus for positive integers.
+             * @throws Error if Montgomery exponentiation is used with even
+             * modulus, or if the exponent is negative and this integer is not
+             * relatively prime to the modulus.
              */
             modPow(exponent: LI, modulus: LI, alg?: ModPowAlg): LI;
             /**
-             * Computes extended greatest common divisor.
+             * Computes extended greatest common divisor tuple [a, b, v] such
+             * that a * this + b * other = v with v >= 0. If this = 0, then it
+             * is guaranteed that a = 0, and correspondingly for other and b
+             * to guarantee a unique minimal solution.
              *
              * @param other - Other integer.
-             * @returns Array [a, b, v] such that a * this + b * other = v and v is
-             * the greatest common divisor of this and other.
+             * @returns Typle [a, b, v] such that a * this + b * other = v.
              */
             egcd(other: LI): [LI, LI, LI];
             /**
-             * Computes modular inverse of this integer modulo the
-             * input prime.
+             * Computes modular inverse of this integer modulo the input
+             * modulus, which must be relative prime to this integer.
              *
-             * @param prime - Odd positive prime integer.
-             * @returns Integer x such that x * this = 1 mod prime, where 0
-             * <= x < prime.
+             * @param modulus - Modulus.
+             * @returns Integer 0 < x < modulus such that x * this = 1 mod modulus.
+             * @throws Error if this integer is not relative prime with the
+             * modulus.
              */
-            modInv(prime: LI): LI;
+            modInv(modulus: LI): LI;
             /**
-             * Returns (this | prime), i.e., the Legendre symbol of
-             * this modulo prime for an odd prime prime. (This is essentially a
-             * GCD algorithm that keeps track of the symbol.)
+             * Returns (this | modulus), i.e., the Jacobi symbol of this
+             * modulo modulus for an odd modulus > 2.
              *
-             * @param prime - An odd prime modulus.
-             * @returns Legendre symbol of this instance modulo the input.
+             * @param modulus - An odd modulus > 2.
+             * @returns Jacobi symbol of this instance modulo the input.
              */
-            legendre(prime: LI): sign_t;
+            jacobi(modulus: LI): sign_t;
             /**
              * Returns a square root of this integer modulo an odd
              * prime, where this integer is a quadratic residue modulo the prime.
@@ -2760,37 +3404,49 @@ export declare namespace verificatum {
              */
             modSqrt(prime: LI): LI;
             /**
-             * Returns the bits between the start index and end index
-             * as an integer.
+             * Returns the bits between the start index and end index of the
+             * absolute value of this intger as an integer.
              *
              * @param start - Inclusive start index.
              * @param end - Exclusive end index.
-             * @returns Bits between the start index and end index as an integer.
+             * @returns Bits between the start index and end index of the
+             * absolute integer of this integer as an integer.
              */
             slice(start: size_t, end: size_t): LI;
             /**
-             * Computes a byte array that represents the absolute
-             * value of this integer. The parameter can be used to truncate the
-             * most significant bytes or to ensure that a given number of bytes
-             * are used, effectively padding the representation with zeros.
+             * Returns this integer as a byte array in small endian two's
+             * complement representation with sign extension if a larger
+             * length is requested.
              *
-             * @param byteSize - Number of bytes used in output.
+             * @param len - Length of output, if larger than the needed number
+             * of bytes it is sign extended, and if smaller it is truncated.
              * @returns Resulting array.
              */
-            toByteArray(byteSize?: size_t): uint8_t[];
+            toByteArray(len?: size_t): uint8_t[];
             /**
              * Computes a hexadecimal representation of this integer.
              * @returns Hexadecimal representation of this integer.
              */
             toHexString(): string;
             /**
-             * Returns the number of bytes needed to generate the
-             * given number of bits.
+             * Raises this integer to the given exponent.
              *
-             * @param bitLength - Number of bits.
-             * @returns Number of bytes needed.
+             * @param exponent - Non-negative exponent in [0,2^30-1].
+             * @returns Power of this integer.
              */
-            static byteLengthRandom(bitLength: size_t): size_t;
+            pow(exponent: int32_t): LI;
+            /**
+             * Converts this integer to a string in the given radix. Negative
+             * integers are indicated by a leading "-" character. The alphabet
+             * for each digit is defined by the JavaScript Number.toString()
+             * method for radix in [2,36]. Use LIE.toRadix() and your own
+             * alphabet for converting to strings with larger radix.
+             *
+             * @param rx - Integer radix in [2,36], defaults to 10.
+             * @returns Integer as an array of digits in small endian order in
+             * the given radix, possibly with a leading "-" for negative integers.
+             */
+            toString(radix?: int32_t): string;
             /**
              * Representation of zero.
              */
@@ -2807,7 +3463,7 @@ export declare namespace verificatum {
         /**
          * Pre-computes values to be used for simultaneous exponentiation for
          * a given list b of k bases and a modulus m. The method {@link
-         * ModPowProd.modPowProd} then takes a list of exponents e and outputs
+          * ModPowProd.modPowProd} then takes a list of exponents e and outputs
          * the modular power product
          *
          * <p>
@@ -2884,7 +3540,466 @@ export declare namespace verificatum {
              */
             static optimalWidth(bitLength: size_t, size: size_t): size_t;
         }
+        /**
+         * Drop-in replacement for the BigInteger class of Tom Wu's JSBN
+         * library.
+         *
+         * <p>
+         *
+         * This implements the functionality of the Java class
+         * java.math.BigInteger from JDK 8 faithfully when possible at
+         * all. The class verificatum.arithm.LIE may also be relevant for
+         * encoding purposes. Bit operations and printing in different radix
+         * is implemented in a simplistic slow way in some cases. We recommend
+         * using VTS-BA to implement any algorithms.
+         *
+         * <p>
+         *
+         * The following methods appear in java.math.BigInteger JDK 8, but do
+         * not make sense in TypeScript/JavaScript.
+         *
+         * <pre>
+         * public static long BigInteger valueOf(long)
+         * public float floatValue()
+         * public long longValue()
+         * public double doubleValue()
+         * public int hashCode()
+         * </pre>
+         */
+        class BigInteger {
+            /**
+             * Underlying instance of verificatum.arithm.LI.
+             */
+            li: LI;
+            /**
+             * The BigInteger constant zero.
+             */
+            static ZERO: BigInteger;
+            /**
+             * The BigInteger constant one.
+             */
+            static ONE: BigInteger;
+            /**
+             * The BigInteger constant ten.
+             */
+            static TEN: BigInteger;
+            /**
+             * Default number of repetitions of Miller-Rabin primality test.
+             */
+            static MILLER_RABIN_REPS: size_t;
+            /**
+             * Random source associated with this class.
+             */
+            static randomSource: RandomSource;
+            /**
+             * Initializes the random source of this instance. This has to be
+             * set to use invoke isProbablePrime(), nextProbablePrime(), and
+             * to use the constructor to generate a random prime.
+             *
+             * @param randomSource - Source of randomness.
+             */
+            static setRandomSource(randomSource: RandomSource): void;
+            /**
+             * Create a BigInteger wrapper of an instance of LI.
+             *
+             * @param s - Instance of LI.
+             */
+            constructor(li: LI);
+            /**
+             * Creates a non-negative integer from a raw array of bytes in
+             * two's complement big endian representation.
+             *
+             * @param rawbytes - Array of words representing an non-negative
+             * integer.
+             */
+            constructor(val: uint8_t[]);
+            /**
+             * Converts a string in the given radix to an instance of LI. The
+             * alphabet is defined by the JavaScript Number.parseInt() method
+             * for radix in [2,36]. Use LIE.toRadix(), your own alphabet, and
+             * LI for converting strings with larger radix. Negative integers
+             * start with a minus character. Leading zeros are ignored. By
+             * default strings are assumed to be decimal strings.
+             *
+             * @param val - String to convert.
+             * @param radix - Integer radix in [2,36].
+             * @returns Integer as a sign value pair.
+             */
+            constructor(val: string, radix?: radix_t);
+            /**
+             * Returns a random integer that is prime with probability at
+             * least 1 - 2^certainty using Miller-Rabin primality test. The
+             * static function setRandomSource() must be called before this
+             * constructor.
+             *
+             * @param bitLength - Bit length of generated prime.
+             * @param randomSource - Source of randomness.
+             * @param certainty - Determines probability of accepting a composite.
+             * @returns Random integer that is most likely prime.
+             */
+            constructor(bitLength: size_t, certainty: size_t, randomSource: RandomSource);
+            /**
+             * Creates an integer from a sign and array of words. A zero array
+             * of {@link WORDSIZE}-bit words throws an error if the sign is
+             * incorrect relative the words.
+             *
+             * @param sign - Sign of the integer.
+             * @param value - Array of words representing a non-negative
+             * integer in big endian order.
+             */
+            constructor(signum: sign_t, magnitude: uint8_t[]);
+            /**
+             * Samples a random non-negative integer of the given nominal bit
+             * length, i.e., additional leading bits may be zero by chance.
+             *
+             * @param bitLength - Number of randomly chosen bits in the
+             * sampled integer.
+             * @param randomSource - Source of randomness.
+             */
+            constructor(bitLength: size_t, randomSource: RandomSource);
+            /**
+             * Returns the underlying instance of LI.
+             */
+            toLI(): LI;
+            /**
+             * Returns the sign of this integer.
+             *
+             * @returns Signum of this integer.
+             */
+            signum(): sign_t;
+            /**
+             * Returns the absolute value of this integer.
+             *
+             * @returns Absolute value of this integer.
+             */
+            abs(): BigInteger;
+            /**
+             * Returns negative of this integer.
+             *
+             * @returns -this.
+             */
+            negate(): BigInteger;
+            /**
+             * Computes sum of this integer and the input.
+             *
+             * @param term - Other integer.
+             * @returns this + term.
+             */
+            add(term: BigInteger): BigInteger;
+            /**
+             * Computes difference of this integer and the input.
+             *
+             * @param term - Other integer.
+             * @returns this - term.
+             */
+            subtract(term: BigInteger): BigInteger;
+            /**
+             * Computes product of this integer and the input.
+             *
+             * @param factor - Other integer.
+             * @returns this * term.
+             */
+            multiply(factor: BigInteger): BigInteger;
+            /**
+             * Returns [q, r] such that q = this / divisor + r with
+             * this / divisor and r rounded with sign, in particular, if divisor
+             * is positive, then 0 <= r < divisor.
+             *
+             * @param divisor - Non-zero divisor.
+             * @returns Quotient and divisor.
+             */
+            divideAndRemainder(divisor: BigInteger): [BigInteger, BigInteger];
+            /**
+             * Computes the integer quotient of this integer and the
+             * input. See divideAndRemainder().
+             *
+             * @param divisor - Integer divisor.
+             * @returns this / divisor for integers with rounding
+             * according to signs.
+             */
+            divide(divisor: BigInteger): BigInteger;
+            /**
+             * Computes integer remainder of this integer divided by the
+             * input. The remainder may be negative when the parameters have
+             * different signs. See divideAndRemainder().
+             *
+             * @param divisor - Non-zero divisor.
+             * @returns Integer remainder.
+             */
+            remainder(divisor: BigInteger): BigInteger;
+            /**
+             * Computes integer remainder of this integer divided by
+             * the input as a value in [0, modulus - 1].
+             *
+             * @param modulus - Positive modulus.
+             * @returns Integer remainder.
+             */
+            mod(modulus: BigInteger): BigInteger;
+            /**
+             * Raises this integer to the given exponent.
+             *
+             * @param exponent - Non-negative exponent.
+             * @returns Power of this integer.
+             */
+            pow(exponent: int32_t): BigInteger;
+            /**
+             * Computes modular inverse of this integer modulo the input
+             * modulus, which must be relative prime to this integer.
+             *
+             * @param modulus - Modulus.
+             * @returns Integer x such that x * this = 1 mod modulus, where 0
+             * <= x < modulus.
+             */
+            modInverse(modulus: BigInteger): BigInteger;
+            /**
+             * Computes modular power of this integer raised to the exponent
+             * modulo the given modulus. The modulus must be non-negative and
+             * this must either be non-negative or relatively prime with the
+             * modulus.
+             *
+             * @param exponent - Exponent.
+             * @param modulus - Integer greater than one.
+             * @returns this^exponent mod modulus for positive integers.
+             */
+            modPow(exponent: BigInteger, modulus: BigInteger): BigInteger;
+            /**
+             * Computes greatest common divisor.
+             *
+             * @param other - Other integer.
+             * @returns Greatest common divisor of this integer and the input.
+             */
+            gcd(other: BigInteger): BigInteger;
+            /**
+             * Returns true or false depending on if this integer is likely to
+             * be a prime or not, determined using Miller-Rabins primality
+             * test with the given number of
+             * repetitions. BigInteger.setRandomSource must be called before
+             * using this method.
+             *
+             * @param certainty - Repetitions of Miller-Rabins test.
+             * @returns True or false depending on if this integer is likely to
+             * be a prime or not.
+             */
+            isProbablePrime(certainty: size_t): boolean;
+            /**
+             * Returns true or false depending on if this integer is likely
+             * to be a prime or not, determined using Miller-Rabins primality
+             * test with the given number of repetitions.
+             *
+             * @param certainty - Repetitions of Miller-Rabins test.
+             * @param randomSource - Source of randomness.
+             * @returns True or false depending on if this integer is likely to
+             * be a prime or not.
+             */
+            isProbablePrime(certainty: size_t, randomSource: RandomSource): boolean;
+            /**
+             * Returns the smallest integer greater than the absolute value of
+             * this integer that that passes the Miller-Rabin primality test
+             * with BigInteger.MILLER_RABIN_REPS repetitions.
+             *
+             * @returns the first integer greater than this BigInteger that is
+             * probably prime.
+             * @throws ArithmeticException - this < 0.
+             */
+            nextProbablePrime(): BigInteger;
+            /**
+             * Compares this integer with the input.
+             *
+             * @param other - Other integer.
+             * @returns -1, 0, or 1 depending on if this integer is smaller than,
+             * equal to, or greater than the input.
+             */
+            compareTo(other: BigInteger): sign_t;
+            /**
+             * Checks if this integer is equal to the input.
+             *
+             * @param other - Other integer.
+             * @returns true if and only if this integer equals the input.
+             */
+            equals(other: BigInteger): boolean;
+            /**
+             * Returns the minimum of this integer and the input or this
+             * integer if they are equal.
+             *
+             * @param other - Other integer.
+             * @returns Minimum of this integer and the input.
+             */
+            min(other: BigInteger): BigInteger;
+            /**
+             * Returns the maximum of this integer and the input or this
+             * integer if they are equal.
+             *
+             * @param other - Other integer.
+             * @returns Maximum of this integer and the input.
+             */
+            max(other: BigInteger): BigInteger;
+            /**
+             * Returns the String representation of this BigInteger in the
+             * given radix. If the radix is outside the range from
+             * Character.MIN_RADIX to Character.MAX_RADIX (inclusive), it will
+             * default to 10 (as is the case for Integer.toString). The
+             * digit-to-character mapping provided by Character.forDigit is
+             * used, and a minus sign is prepended if appropriate. (This
+             * representation is compatible with the (String, int)
+             * constructor.)
+             *
+             * @param radix - radix of the String representation.
+             * @returns String representation of this BigInteger in the given
+             * radix.
+             * @see Integer.toString(int, int32_t), Character.forDigit(int, int32_t),
+             * BigInteger(java.lang.String, int32_t)
+             */
+            toString(radix: radix_t): string;
+            /**
+             * Returns this integer in big endian two's complement
+             * representation, i.e., the most significant byte appears last
+             * and has a leading signum bit.
+             *
+             * @returns Byte array representation of this integer.
+             */
+            toByteArray(): uint8_t[];
+            /**
+             * Returns the 32 least significant bits of this integer in two's
+             * complement.
+             *
+             * @returns The 32 least significant bits of this integer in two's
+             */
+            intValue(): int32_t;
+            /**
+             * This integer as a 16-bit signed integer.
+             *
+             * @returns This integer as a 16-bit signed integer.
+             */
+            shortValue(): int16_t;
+            /**
+             * This integer as a 32-bit signed integer represented as a
+             * JavaScript number.
+             *
+             * @returns This integer as a 32-bit signed integer represented as a
+             * JavaScript number.
+             */
+            byteValue(): int8_t;
+            /**
+             * Shifts this integer to the left. A negative offset shifts the
+             * absolute value to the left.
+             *
+             * @param offset - Bit positions to shift.
+             * @returns This integer shifted the given number of bits to the left.
+             */
+            shiftLeft(offset: int32_t): BigInteger;
+            /**
+             * Shifts this integer to the right. A negative offset shifts the
+             * absolute value to the left.
+             *
+             * @param offset - Bit positions to shift.
+             * @returns This integer shifted the given number of bits to the right.
+             */
+            shiftRight(offset: int32_t): BigInteger;
+            /**
+             * Returns the bitwise AND of this integer and the input.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise AND of this integer and the input.
+             */
+            and(other: BigInteger): BigInteger;
+            /**
+             * Returns the bitwise OR of this integer and the input.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise OR of this integer and the input.
+             */
+            or(other: BigInteger): BigInteger;
+            /**
+             * Returns the bitwise XOR of this integer and the input.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise XOR of this integer and the input.
+             */
+            xor(other: BigInteger): BigInteger;
+            /**
+             * Returns the bitwise complement of this integer.
+             *
+             * @param other - Other integer.
+             * @returns Bitwise complement of this integer.
+             */
+            not(): BigInteger;
+            /**
+             * Syntactic sugar for this.and(other.not()).
+             *
+             * @param other - Other integer.
+             * @returns Bitwise and of this integer and the complement of the
+             * input.
+             */
+            andNot(other: BigInteger): BigInteger;
+            /**
+             * Returns true if the bit is set and false otherwise.
+             *
+             * @param index Index of bit.
+             * @returns The bit as a boolean.
+             */
+            testBit(index: size_t): boolean;
+            /**
+             * Sets the bit at the given index.
+             *
+             * @parameter index - Index.
+             */
+            setBit(index: size_t): BigInteger;
+            /**
+             * Clears the bit at the given index.
+             *
+             * @parameter index - Index.
+             */
+            clearBit(index: size_t): BigInteger;
+            /**
+             * Returns a BigInteger whose value is equivalent to this BigInteger
+             * with the designated bit flipped. (Computes (this ^ (1<<n)).)
+             *
+             * @param n - index of bit to flip.
+             * @returns this ^ (1<<n)
+             * @throws ArithmeticException - n is negative.
+             */
+            flipBit(index: size_t): BigInteger;
+            /**
+             * Returns the index of the least significant set bit or -1 if
+             * this integer is zero.
+             *
+             * @returns Index of the least significant set bit or -1 if
+             * this integer is zero
+             */
+            getLowestSetBit(): size_t;
+            /**
+             * Bit length of this integer in two's complement excluding sign
+             * bit.
+             *
+             * @returns Bit length of this integer.
+             */
+            bitLength(): size_t;
+            /**
+             * Returns the number of bits in the two's complement
+             * representation of this integer that differs from the sign
+             * bit. This is the Hamming weight for non-negative numbers.
+             *
+             * @returns Number of bits in the two's complement
+             * representation of this integer that differs from the sign
+             * bit.
+             */
+            bitCount(): size_t;
+            /**
+             * Clones this integer.
+             *
+             * @returns Clone of this integer.
+             */
+            clone(): BigInteger;
+            /**
+             * Computes modular power of this integer raised to the exponent
+             * modulo the given modulus. This integer must be non-negative.
+             *
+             * @param exponent - Non-negative exponent.
+             * @param modulus - Integer greater than one.
+             * @returns this^exponent mod modulus for positive integers.
+             */
+            modPowInt(exponent: int32_t, modulus: BigInteger): BigInteger;
+        }
     }
 }
-export {};
 //# sourceMappingURL=vts-ba-1.0.0-a30.d.ts.map

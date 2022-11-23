@@ -221,9 +221,7 @@ export class PlaintextEqualityProofService {
 		const x: GroupVector<GqElement, GqGroup> = PlaintextEqualityProofService.computePhiPlaintextEquality(z, h, h_prime);
 		const f: ImmutableArray<Hashable> = ImmutableArray.of(p, q, g.toHashableForm(), h.toHashableForm(), h_prime.toHashableForm());
 		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.multiply(c_1_prime.invert()));
-
-		const y_minus_e: GroupVector<GqElement, GqGroup> = vectorExponentiation(y, e.negate());
-		const c_prime: GroupVector<GqElement, GqGroup> = vectorMultiplication(x, y_minus_e);
+		const c_prime: GroupVector<GqElement, GqGroup> = vectorMultiplication(x, vectorExponentiation(y, e.negate()));
 
 		let h_aux: ImmutableArray<Hashable>;
 		if (i_aux.length !== 0) {

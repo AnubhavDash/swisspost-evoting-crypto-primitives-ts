@@ -109,5 +109,11 @@ export class GqElement extends MultiplicativeGroupElement {
 		return new GqElement(invertedValue, this.group);
 	}
 
+	public divide(divisor: GqElement): GqElement {
+		checkNotNull(divisor);
+		checkArgument(this.group.equals(divisor.group));
+
+		return this.multiply(divisor.invert());
+	}
 
 }

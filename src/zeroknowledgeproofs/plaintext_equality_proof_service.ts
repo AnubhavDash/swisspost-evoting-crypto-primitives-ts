@@ -76,7 +76,7 @@ export class PlaintextEqualityProofService {
 		const h: GqElement = firstPublicKey;
 		const h_prime: GqElement = secondPublicKey;
 
-		return GroupVector.of(g.exponentiate(x), g.exponentiate(x_prime), h.exponentiate(x).multiply(h_prime.exponentiate(x_prime).invert()));
+		return GroupVector.of(g.exponentiate(x), g.exponentiate(x_prime), h.exponentiate(x).divide(h_prime.exponentiate(x_prime)));
 	}
 
 	/**
@@ -140,7 +140,7 @@ export class PlaintextEqualityProofService {
 		const b: GroupVector<ZqElement, ZqGroup> = this.randomService.genRandomVector(q, 2);
 		const c: GroupVector<GqElement, GqGroup> = PlaintextEqualityProofService.computePhiPlaintextEquality(b, h, h_prime);
 		const f: ImmutableArray<Hashable> = ImmutableArray.of(p, q, g.toHashableForm(), h.toHashableForm(), h_prime.toHashableForm());
-		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.multiply(c_1_prime.invert()));
+		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.divide(c_1_prime));
 
 		let h_aux: ImmutableArray<Hashable>;
 		if (i_aux.length !== 0) {
@@ -220,7 +220,7 @@ export class PlaintextEqualityProofService {
 		// Operation.
 		const x: GroupVector<GqElement, GqGroup> = PlaintextEqualityProofService.computePhiPlaintextEquality(z, h, h_prime);
 		const f: ImmutableArray<Hashable> = ImmutableArray.of(p, q, g.toHashableForm(), h.toHashableForm(), h_prime.toHashableForm());
-		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.multiply(c_1_prime.invert()));
+		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.divide(c_1_prime));
 		const c_prime: GroupVector<GqElement, GqGroup> = vectorMultiplication(x, vectorExponentiation(y, e.negate()));
 
 		let h_aux: ImmutableArray<Hashable>;

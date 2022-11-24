@@ -237,6 +237,46 @@ describe('Exponentiation method validations', () => {
 
 });
 
+describe("Divide method validations", () => {
+	test("Given element and null divisor when divide then exception", () => {
+		let element = GqElement.fromValue(ImmutableBigInteger.fromNumber(1), group);
+		expect(() => element.divide(null)).toThrow(NullPointerError);
+	});
+
+	test("Given element and divisor from different groups when divide then exception", () => {
+		const value1: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+		const value2: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+
+		const element1: GqElement = GqElement.fromValue(value1, group);
+		const element2: GqElement = GqElement.fromValue(value2, new GqGroup(ImmutableBigInteger.fromNumber(7), ImmutableBigInteger.fromNumber(3), g));
+
+		expect(() => element1.divide(element2)).toThrow(IllegalArgumentError);
+	});
+
+	test("Divide element by itself gives 1", () => {
+		let gqElements = groupGenerator.genRandomGqElementVector(10);
+		gqElements.elements.forEach(e => expect(e.divide(e)).toEqual(group.identity));
+	});
+
+	test("Given two elements when multiplied then succeeds", () => {
+		const integer2: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
+		const integer3: ImmutableBigInteger = ImmutableBigInteger.fromNumber(3);
+		const integer4: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
+		const integer9: ImmutableBigInteger = ImmutableBigInteger.fromNumber(9);
+		const integer12: ImmutableBigInteger = ImmutableBigInteger.fromNumber(12);
+
+		const two: GqElement = GqElement.fromValue(integer2, group);
+		const three: GqElement = GqElement.fromValue(integer3, group);
+		const four: GqElement = GqElement.fromValue(integer4, group);
+		const nine: GqElement = GqElement.fromValue(integer9, group);
+		const twelve: GqElement = GqElement.fromValue(integer12, group);
+
+		expect(four.divide(two).equals(two)).toBe(true);
+		expect(twelve.divide(three).equals(four)).toBe(true);
+		expect(four.divide(three).equals(nine)).toBe(true);
+	});
+});
+
 
 test("Equals method validations", () => {
 	const element1_value1_q11: GqElement = GqElement.fromValue(ImmutableBigInteger.ONE, group);

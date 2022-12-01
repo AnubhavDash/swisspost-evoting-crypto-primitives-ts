@@ -164,7 +164,7 @@ export class ExponentiationProofService {
 		checkNotNull(proof);
 		checkNotNull(auxiliaryInformation);
 
-		checkArgument(auxiliaryInformation.every(aux_info => aux_info != null), "The auxiliary information must not contain null objects.");
+		checkArgument(auxiliaryInformation.every(aux_info => aux_info != null), "The auxiliary information must not contain null elements.");
 
 		const i_aux: ImmutableArray<string> = ImmutableArray.from(auxiliaryInformation);
 		const g: GroupVector<GqElement, GqGroup> = bases;

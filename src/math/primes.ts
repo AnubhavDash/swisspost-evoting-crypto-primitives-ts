@@ -37,16 +37,19 @@ export class Primes {
 
 		if (n === 1) {
 			return false;
-		} else if (n === 2) {
+		} else if (n === 2 || n === 3) {
 			return true;
+		} else if (n % 2 == 0 || n % 3 == 0) {
+			return false;
 		} else {
-			for (let i = 2; i <= Math.ceil(Math.sqrt(n)); i++) {
-				if (n % i == 0) {
+			let i = 5;
+			while (i <= Math.ceil(Math.sqrt(n))) {
+				if (n % i == 0 || n % (i + 2) == 0) {
 					return false;
 				}
+				i = i + 6;
 			}
+			return true;
 		}
-
-		return true;
 	}
 }

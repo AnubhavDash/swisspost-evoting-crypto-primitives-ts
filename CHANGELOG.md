@@ -1,20 +1,37 @@
 # Changelog
 
-## Release 1.1
+## Release 1.2
 
-Release 1.1 includes some feedback from the Federal Chancellery's mandated experts. We want to thank the experts for their high-quality, constructive remarks:
+Release 1.2 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community. We want to thank the experts
+for their high-quality, constructive remarks:
 
 * Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
+The following functionalities and improvements are included in release 1.2:
+
+* Improved the secure random generator when invoked inside a WebWorker (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Improved the alignment of the GenRandomInteger algorithm and implemented the byteLength method (feedback from Rolf Haenni, Reto Koenig, Philipp
+  Locher, and Eric Dubuis).
+* Simplified the VerifyPlaintext algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Introduced a divide method for GqElements (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Implemented the Schnorr proofs.
+* Updated dependencies, notably the Verificatum typescript library.
+
+---
+
+## Release 1.1
+
+Release 1.1 includes some feedback from the Federal Chancellery's mandated experts (see above)
+
 The following functionalities and improvements are included in release 1.1:
+
 * Implemented the Base16Encode and Base16Decode wrapper methods (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Improved the immutability of objects (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Implemented the prime-gq-element objects.
 * Improved the alignment of the method GenRandomInteger (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Removed the probabilistic primality tests (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
-
 
 ---
 
@@ -23,9 +40,12 @@ The following functionalities and improvements are included in release 1.1:
 Release 1.0 includes the following improvements:
 
 * Split the algorithm Argon2id into two separate algorithm GenArgon2id and GetArgon2id.
-* Improved the RecursiveHash's collision-resistance for nested objects (refers to #YWH-PGM2323-69 mentionned in [GitLab issue #37](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/37)).
-* Ensured the injective encoding of the associated data in the GenCiphertextSymmetric method (refers to #YWH-PGM2323-70 mentionned in [GitLab issue #37](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/37)).
-* Switched the underlying cryptographic library to the [Verificatum TypeScript Big Integer library](https://github.com/verificatum/verificatum-vts-ba), implemented by Douglas Wikström.
+* Improved the RecursiveHash's collision-resistance for nested objects (refers to #YWH-PGM2323-69 mentionned
+  in [GitLab issue #37](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/37)).
+* Ensured the injective encoding of the associated data in the GenCiphertextSymmetric method (refers to #YWH-PGM2323-70 mentionned
+  in [GitLab issue #37](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/37)).
+* Switched the underlying cryptographic library to
+  the [Verificatum TypeScript Big Integer library](https://github.com/verificatum/verificatum-vts-ba), implemented by Douglas Wikström.
 
 ---
 

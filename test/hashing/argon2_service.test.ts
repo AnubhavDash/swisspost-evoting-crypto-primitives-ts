@@ -19,7 +19,6 @@ import {Base64} from "js-base64";
 import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import genArgon2idJson from './gen-argon2id.json';
 import getArgon2idJson from './get-argon2id.json';
-import {Argon2Profile} from "../../src/hashing/argon2_profile";
 
 jest.mock("../../src/generator/secure_random_generator.ts")
 
@@ -28,7 +27,7 @@ const genRandomBytesMock = jest.fn();
 
 beforeAll(() => {
 	SecureRandomGenerator.genRandomBytes = genRandomBytesMock;
-	argon2Service = new Argon2Service(Argon2Profile.TEST);
+	argon2Service = new Argon2Service({m: 14, p: 1, i: 2});
 })
 
 

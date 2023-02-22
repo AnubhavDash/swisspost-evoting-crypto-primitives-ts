@@ -140,12 +140,8 @@ export class HashService {
 		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive.")
 		checkArgument(q.bitLength() >= 512, "The exclusive upper bound must have a bit length of at least 512.");
 
-		let h: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...v));
-		while (h.compareTo(q) >= 0) {
-			let h_prependedTo_v: Hashable[] = [h, ...v];
-			h = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength(), ...h_prependedTo_v));
-		}
-		return ZqElement.create(h, new ZqGroup(q));
+		let h_prime: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength() + 256, ...v));
+		return ZqElement.create(h_prime.mod(q), new ZqGroup(q));
 	}
 
 	/**

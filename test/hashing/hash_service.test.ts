@@ -33,7 +33,6 @@ import {NullPointerError} from "../../src/error/null_pointer_error";
 import {integerToByteArray, stringToByteArray} from "../../src/conversions";
 import {GqElement} from "../../src/math/gq_element";
 import {GqGroup} from "../../src/math/gq_group";
-import {BigIntegerOperations} from "../../src/math/big_integer_operations";
 
 const TEST_INPUT_LENGTH = 5;
 
@@ -268,6 +267,23 @@ describe("recursiveHashToZq", () => {
 			})
 		});
 	});
+
+	test("with null exclusiveUpperBound throws a NullPointerError", () => {
+		expect(() => hashService.recursiveHashToZq(null, "")).toThrow(NullPointerError);
+	});
+
+	test("without hash values throws an IllegalArgumentError", () => {
+		expect(() => hashService.recursiveHashToZq(ImmutableBigInteger.ONE)).toThrow(IllegalArgumentError);
+	});
+
+	test("with exclusiveUpperBound smaller than 1 throws an IllegalArgumentError", () => {
+		expect(() => hashService.recursiveHashToZq(ImmutableBigInteger.ZERO, "")).toThrow(IllegalArgumentError);
+	});
+
+	test("with exclusiveUpperBound with bit size smaller than 512 throws an IllegalArgumentError", () => {
+		let tooSmallExclusiveUpperBound: ImmutableBigInteger = ImmutableBigInteger.fromString("6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042047");
+		expect(() => hashService.recursiveHashToZq(tooSmallExclusiveUpperBound, "")).toThrow(IllegalArgumentError);
+	});
 });
 
 
@@ -301,8 +317,8 @@ describe('hashAndSquare', () => {
 		const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(4);
 		const group: GqGroup = new GqGroup(p, q, g);
 
-		const hashValue: ImmutableBigInteger = ImmutableBigInteger.fromString("32BE0928B88AD7D03948441BDA95DF8E2D1BFE488232E67496B6590252B1819D59D75E376C0FAAE53FF13BDE6F491E965BE4053063A9A014B861B09B26D5D641727A075A882D5C5B50395E5729454D43596D95A2A410A3549450FB1A4B1DCFFB83FE90D7F310AED8D0719275CD5E6979F68131C707952B623C8E34E3E8BA9DDEC8A76838820625F539138B986F7294928C67BC10FD80811A0300BC9B79E1098512FE6108440452ED002283B97C9E099BA83E262D311C94C497F93987F643ABD88188E2CC2A1D4E29504C6B2AA783592C9C76F3906C5EAEDE056228F871159631D57D25B36D1C8D0BB779E0B5EEAD00FBFF5A11B82D116D5CA277CAE3718E0D34", 16);
-		const expected: GqElement = GqElement.fromValue(BigIntegerOperations.modExponentiate(hashValue, ImmutableBigInteger.fromNumber(2), p), group);
+		const hashValue: ImmutableBigInteger = ImmutableBigInteger.fromString("2F423FB51724DD9F57C7BBB8EB63629469B98BEB1362CC87EF0BE5D389EE9A726AEE6909DBD8573D10F95E9456A9E98DB13B62C452A33684D5678AB925140514941CB30EFE16D00A6CD7D59B8D516527F0CDEEB800A200EB12A204A0495C2F5C7849168C53AC7DB0B905C70EBA7AFFF04606492E2ACCD3E1EFFB96498D32BEB4DB163C62DC245B75C74D809D1BE9E19960465127BB316F2B6626B95DA3B378C8513365A48173D3804DBB5B9CD94A37AB1E6C6B6B1D06DAC679803749B9394D825DEF01E04038DDADC3F12B6FCFEA325DD1CBE8866C1324ACEC5376F0AF337C6F9CC223CB26C33F729985BADAA54E477ED5846543F142D2158E35591CCE6CE7A1", 16);
+		const expected: GqElement = GqElement.fromValue(hashValue, group);
 		expect(hashService.hashAndSquare(x, group)).toEqual(expected);
 	});
 });

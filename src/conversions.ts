@@ -16,6 +16,8 @@
 import {checkArgument, checkNotNull} from "./validation/preconditions";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {ImmutableBigInteger} from "./immutable_big_integer";
+import * as UTF8 from "utf8";
+import {IllegalArgumentError} from "./error/illegal_argument_error";
 
 /**
  * Converts a byte array to its {@link ImmutableBigInteger} equivalent.
@@ -72,6 +74,12 @@ export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array 
  */
 export function stringToByteArray(s: string): ImmutableUint8Array {
 	checkNotNull(s);
+
+	try {
+		UTF8.encode(s);
+	} catch (e) {
+		throw new IllegalArgumentError("The string does not correspond to a valid sequence of UTF-8 encoding.")
+	}
 
 	// Corresponds to UTF-8(S)
 	return ImmutableUint8Array.from(new TextEncoder().encode(s));

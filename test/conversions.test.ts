@@ -97,7 +97,13 @@ describe("integerToByteArray of", () => {
 
 describe("stringToByteArray of", () => {
 	test("null string to byte array throws", () => {
-		expect(() => stringToByteArray(null)).toThrow(NullPointerError)
+		expect(() => stringToByteArray(null)).toThrow(NullPointerError);
+	});
+
+	test("invalid UTF-8 string to byte array throws", () => {
+		expect(() => stringToByteArray("\uD8E5")).toThrow(IllegalArgumentError);
+		expect(() => stringToByteArray("All good until here \uDFFF")).toThrow(IllegalArgumentError);
+		expect(() => stringToByteArray("\uDEEF and something else")).toThrow(IllegalArgumentError);
 	});
 
 	test("string to byte array is correct", () => {

@@ -194,7 +194,7 @@ export class ExponentiationProofService {
 
 		const result: GqElement[] = [];
 		for (let i = 0; i < n; i++) {
-			result[i] = x.get(i).multiply(y.get(i).exponentiate(e.negate()));
+			result[i] = x.get(i).multiply(y.get(i).invert().exponentiate(e));
 		}
 
 		const c_prime: GroupVector<GqElement, GqGroup> = GroupVector.from(result);

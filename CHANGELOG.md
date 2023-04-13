@@ -1,13 +1,27 @@
 # Changelog
 
-## Release 1.2.1
+## Release 1.3.0
 
-Release 1.2.1 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Release 1.3.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 * Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+The following functionalities and improvements are included in release 1.3.0:
+
+* Added a validation in the StringToByteArray method that the input is a valid UTF-8 string (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines and reported in GitLab Issue [46 / #YWH-PGM232-122](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/46)).
+* Improved the performance of the verification of the zero-knowledge proofs.
+* Centralized the Argon2id parameters.
+* Implemented the Base16 encode and decode methods.
+* Updated dependencies and third-party libraries.
+
+---
+
+## Release 1.2.1
+
+Release 1.2.1 includes some feedback from the Federal Chancellery's mandated experts (see above)
 
 The following functionalities and improvements are included in release 1.2.1:
 

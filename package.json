@@ -14,6 +14,12 @@
 	},
 	"author": "Swiss Post",
 	"license": "Apache-2.0",
+	"dependencies": {
+		"hash-wasm": "4.9.0",
+		"jssha": "^3.3.0",
+		"utf8": "^3.0.0",
+		"vts": "file:vendor/vts"
+	},
 	"devDependencies": {
 		"@types/jest": "^29.5.0",
 		"@types/node": "^18.15.11",
@@ -24,11 +30,5 @@
 		"ts-node": "^10.9.1",
 		"tslib": "^2.5.0",
 		"typescript": "^5.0.4"
-	},
-	"dependencies": {
-		"hash-wasm": "4.9.0",
-		"jssha": "^3.3.0",
-		"utf8": "^3.0.0",
-		"vts": "file:vendor/vts"
 	}
 }

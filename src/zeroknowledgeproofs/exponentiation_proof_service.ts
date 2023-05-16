@@ -27,7 +27,6 @@ import {HashService} from "../hashing/hash_service";
 import {Hashable} from "../hashing/hashable";
 import {byteArrayToInteger} from "../conversions";
 import {BYTE_SIZE} from "../constants";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
 
 export class ExponentiationProofService {
 
@@ -206,8 +205,7 @@ export class ExponentiationProofService {
 			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF);
 		}
 
-		const h: ImmutableUint8Array = this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c_prime.toHashableForm(), h_aux);
-		const e_prime_value: ImmutableBigInteger = byteArrayToInteger(h);
+		const e_prime_value: ImmutableBigInteger = byteArrayToInteger(this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c_prime.toHashableForm(), h_aux));
 		const e_prime: ZqElement = ZqElement.create(e_prime_value, zqGroup);
 
 		return e.equals(e_prime);

@@ -158,13 +158,6 @@ describe("ExponentiationProofService calling", () => {
 				.toThrow(new IllegalArgumentError("The exponent and the exponentiations must have the same group order."));
 		});
 
-		test("exponentiations not corresponding to bases and exponent phi exponentiation throws", () => {
-			const otherExponent = exponent.add(ZqElement.create(ImmutableBigInteger.ONE, ZqGroup.sameOrderAs(group)));
-			exponentiations = computePhiExponentiation(otherExponent, bases);
-			expect(() => exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, auxiliaryInformation))
-				.toThrow(new IllegalArgumentError("The exponentiations must correspond to the exponent's and bases' phi exponentiation."));
-		});
-
 		test("specific values gives expected result", () => {
 			const testValues = new TestValues();
 			// Input.

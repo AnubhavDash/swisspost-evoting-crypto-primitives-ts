@@ -107,8 +107,8 @@ export class ExponentiationProofService {
 		checkArgument(x.group.hasSameOrderAs(y.group),
 			"The exponent and the exponentiations must have the same group order.");
 
-		checkArgument(y.equals(ExponentiationProofService.computePhiExponentiation(x, g)),
-			"The exponentiations must correspond to the exponent's and bases' phi exponentiation.");
+		// By construction, we assume that the precondition y_i = g_i^x holds and, thus, we avoid to explicitly check it for performance reasons.
+		// The proof would not verify otherwise.
 
 		// Context
 		const p: ImmutableBigInteger = g.group.p;

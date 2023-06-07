@@ -21,14 +21,14 @@
 		"vts": "file:vendor/vts"
 	},
 	"devDependencies": {
-		"@types/jest": "^29.5.1",
-		"@types/node": "^20.2.3",
+		"@types/jest": "^29.5.2",
+		"@types/node": "^20.2.5",
 		"@types/utf8": "^3.0.1",
 		"jest": "^29.5.0",
 		"js-base64": "^3.7.5",
 		"ts-jest": "^29.1.0",
 		"ts-node": "^10.9.1",
-		"tslib": "^2.5.2",
-		"typescript": "^5.0.4"
+		"tslib": "^2.5.3",
+		"typescript": "^5.1.3"
 	}
 }

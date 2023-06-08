@@ -108,7 +108,7 @@ export class HashService {
 
 		const q: ImmutableBigInteger = group.q;
 
-		const x_h = this.recursiveHashToZq(q.subtract(ImmutableBigInteger.ONE), x).value.add(ImmutableBigInteger.ONE);
+		const x_h = this.recursiveHashToZq(q.subtract(ImmutableBigInteger.ONE), "HashAndSquare", x).value.add(ImmutableBigInteger.ONE);
 
 		return GqElement.fromSquareRoot(x_h, group);
 	}
@@ -140,7 +140,7 @@ export class HashService {
 		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive.")
 		checkArgument(q.bitLength() >= 512, "The exclusive upper bound must have a bit length of at least 512.");
 
-		let h_prime: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength() + 256, ...v));
+		let h_prime: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength() + 256, q, "RecursiveHash", ...v));
 		return ZqElement.create(h_prime.mod(q), new ZqGroup(q));
 	}
 

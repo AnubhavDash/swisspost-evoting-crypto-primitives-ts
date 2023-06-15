@@ -36,7 +36,7 @@ We strive for excellent code quality to minimize the risk of bugs and vulnerabil
 ### SonarQube Analysis
 
 We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the crypto-primitives-ts code reveals 0 bugs, 0
-vulnerabilities, 0 security hotspots, and 1 code smells.
+vulnerabilities, 0 security hotspots, and 0 code smells.
 
 ![SonarQube](SonarQube.jpg)
 

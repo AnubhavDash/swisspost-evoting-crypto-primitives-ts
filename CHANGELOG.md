@@ -1,13 +1,24 @@
 # Changelog
 
-## Release 1.3.0
+## Release 1.3.1
 
-Release 1.3.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Release 1.3.1 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
-* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+The following functionalities and improvements are included in release 1.3.1:
+
+* Adapted algorithms RecurisveHashToZq and HashAndSquare (feedback from Thomas Haines, Olivier Pereira, and Vanessa Teague).
+* Optimized the GenExponentiationProof algorithm by omitting the costly input check on the input elements. Included a justification.
+* VerifyExponentiation - merged lines to be consistent with the proof generation (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Updated dependencies and third-party libraries.
+
+## Release 1.3.0
+
+Release 1.3.0 includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
 
 The following functionalities and improvements are included in release 1.3.0:
 

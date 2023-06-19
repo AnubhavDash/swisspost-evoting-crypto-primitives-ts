@@ -4,7 +4,7 @@
 
 	<groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
 	<artifactId>crypto-primitives-ts</artifactId>
-	<version>1.3.1.1-SNAPSHOT</version>
+	<version>1.4.0.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>Crypto Primitives (Typescript library)</name>
 

@@ -84,7 +84,7 @@ describe("recursiveHash", () => {
 	});
 
 	test("of a random BigInteger returns same hash of its integer value", () => {
-		const bigInteger: ImmutableBigInteger = ImmutableBigInteger.random(2048, secureRandom);
+		const bigInteger: ImmutableBigInteger = ImmutableBigInteger.random(3072, secureRandom);
 		const recursiveHash: ImmutableUint8Array = hashService.recursiveHash(bigInteger);
 		const regularHash: ImmutableUint8Array = messageDigest.digest(concat(ImmutableUint8Array.from([0x01]), integerToByteArray(bigInteger)));
 

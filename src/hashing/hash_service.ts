@@ -108,7 +108,7 @@ export class HashService {
 
 		const q: ImmutableBigInteger = group.q;
 
-		const x_h = this.recursiveHashToZq(q.subtract(ImmutableBigInteger.ONE), "HashAndSquare", x).value.add(ImmutableBigInteger.ONE);
+		const x_h = this.recursiveHashToZq(q, "HashAndSquare", x).value.add(ImmutableBigInteger.ONE);
 
 		return GqElement.fromSquareRoot(x_h, group);
 	}

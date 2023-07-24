@@ -1,6 +1,6 @@
 {
 	"name": "crypto-primitives-ts",
-	"version": "1.4.0-2-SNAPSHOT",
+	"version": "1.4.0-3-SNAPSHOT",
 	"description": "The crypto-primitives-ts library provides a robust and misuse-resistant library implementing some of the Swiss Post Voting System's cryptographic algorithms.",
 	"main": "./lib/cjs/index.js",
 	"types": "./lib/esm/index.js",

@@ -16,32 +16,21 @@
 import {argon2id} from "hash-wasm"
 import {SecureRandomGenerator} from "../generator/secure_random_generator";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkNotNull} from "../validation/preconditions";
 import {Argon2Hash} from "./argon2_hash";
-import {Argon2Context} from "./argon2_context";
+import {Argon2Profile} from "./argon2_profile";
 
 export class Argon2Service {
 	public static readonly SALT_LENGTH_BYTES = 16;
 	public static readonly TAG_LENGTH_BYTES = 32;
 
 	/**
-	 * Creates an instance of Argon2Service with the required configuration values in the context
-	 * @param context the configuration to use
-	 * @throws {@link NullPointerError} if any of the arguments is null.
-	 * @throws {@link IllegalArgumentError} if the
-	 * 	<ul>
-	 * 		<li>memory is not in the expected range of [14, 24]</li>
-	 * 		<li>parallelism is not in the expected range of [1, 16]</li>
-	 * 		<li>iteration count is not in the expected range of [1, 256]</li>
-	 * 	</ul>
+	 * Creates an instance of Argon2Service with the required configuration values in the profile
+	 * @param profile the profile to use
+	 * @throws {@link NullPointerError} if the profile is null
 	 */
-	public constructor(private context: Argon2Context) {
-		checkNotNull(context.m);
-		checkNotNull(context.p);
-		checkNotNull(context.i);
-		checkArgument(14 <= context.m && context.m <= 24, "memory outside of expected range");
-		checkArgument(1 <= context.p && context.p <= 16, "parallelism outside of expected range");
-		checkArgument(1 <= context.i && context.i <= 256, "iteration count outside of expected range");
+	public constructor(private profile: Argon2Profile) {
+		checkNotNull(profile);
 	}
 
 	private static async argon2id(c: Argon2Config, k: ImmutableUint8Array): Promise<ImmutableUint8Array> {
@@ -88,9 +77,9 @@ export class Argon2Service {
 	public getArgon2id(inputKeyingMaterial: ImmutableUint8Array, salt: ImmutableUint8Array): Promise<ImmutableUint8Array> {
 		const k = checkNotNull(inputKeyingMaterial);
 		const s = checkNotNull(salt);
-		const m: number = this.context.m;
-		const p: number = this.context.p;
-		const i: number = this.context.i;
+		const m: number = this.profile.m;
+		const p: number = this.profile.p;
+		const i: number = this.profile.i;
 
 		const c: Argon2Config = {
 			tagLength: Argon2Service.TAG_LENGTH_BYTES,

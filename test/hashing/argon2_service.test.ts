@@ -20,6 +20,7 @@ import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import genArgon2idJson from './gen-argon2id.json';
 import getArgon2idJson from './get-argon2id.json';
 import {Argon2Profile} from "../../src/hashing/argon2_profile";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 jest.mock("../../src/generator/secure_random_generator.ts")
 
@@ -38,7 +39,7 @@ describe("genArgon2id with", () => {
 
 		for (const x of parameters) {
 			const context = x.context;
-			argon2Service = new Argon2Service({m: context.m, p: context.p, i: context.i});
+			argon2Service = new Argon2Service(getArgon2Profile(context.m, context.p, context.i));
 
 			const salt = ImmutableUint8Array.from(Base64.toUint8Array(x.mocked.s));
 			genRandomBytesMock.mockReturnValue(salt);
@@ -61,7 +62,7 @@ describe("getArgon2id with", () => {
 
 		for (const x of parameters) {
 			const context = x.context;
-			argon2Service = new Argon2Service({m: context.m, p: context.p, i: context.i});
+			argon2Service = new Argon2Service(getArgon2Profile(context.m, context.p, context.i));
 
 			const inputKeyingMaterial = ImmutableUint8Array.from(Base64.toUint8Array(x.input.k));
 			const salt = ImmutableUint8Array.from(Base64.toUint8Array(x.input.s));
@@ -73,3 +74,15 @@ describe("getArgon2id with", () => {
 		}
 	})
 })
+
+let getArgon2Profile = function (m: number, p: number, i: number): Argon2Profile {
+	if (m == 21 && p == 4 && i == 1) {
+		return Argon2Profile.STANDARD;
+	} else if (m == 16 && p == 4 && i == 3) {
+		return Argon2Profile.LESS_MEMORY;
+	} else if (m == 14 && p == 4 && i == 1) {
+		return Argon2Profile.TEST;
+	} else {
+		throw new IllegalArgumentError("Given arguments do not correspond to any known profile.");
+	}
+}

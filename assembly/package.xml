@@ -15,9 +15,13 @@
 			<includes>
 				<include>lib/**</include>
 				<include>src/**</include>
-				<include>vendor/**</include>
+				<include>vendor/vts/**</include>
 				<include>package.json</include>
 				<include>package-lock.json</include>
+				<include>vendor/ev-argon2-wasm/wasm/**</include>
+				<include>vendor/ev-argon2-wasm/dist/**</include>
+				<include>vendor/ev-argon2-wasm/package.json</include>
+				<include>vendor/ev-argon2-wasm/package-lock.json</include>
 			</includes>
 		</fileSet>
 	</fileSets>

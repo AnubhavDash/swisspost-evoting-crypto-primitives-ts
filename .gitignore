@@ -7,7 +7,7 @@ node_modules/
 
 # Crypto Primitive Library
 coverage/
-lib/
+/lib/
 
 # Maven
 target/
@@ -15,3 +15,7 @@ target/
 # Maven local repository
 .m2/
 
+vendor/ev-argon2-wasm/.jest-cache
+vendor/ev-argon2-wasm/wasm/
+!vendor/ev-argon2-wasm/wasm/argon2.wasm.json
+!vendor/ev-argon2-wasm/wasm/blake2b.wasm.json

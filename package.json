@@ -1,6 +1,6 @@
 {
 	"name": "crypto-primitives-ts",
-	"version": "1.4.0-3-SNAPSHOT",
+	"version": "1.4.0-4-SNAPSHOT",
 	"description": "The crypto-primitives-ts library provides a robust and misuse-resistant library implementing some of the Swiss Post Voting System's cryptographic algorithms.",
 	"main": "./lib/cjs/index.js",
 	"types": "./lib/esm/index.js",
@@ -10,8 +10,8 @@
 	"scripts": {
 		"build": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json",
 		"test:crypto-primitives-ts": "jest --coverage --colors --logHeapUsage --testPathIgnorePatterns /vendor/",
-        "test:argon2": "cd vendor/ev-argon2-wasm/ && npm run test",
-        "test": "npm run test:argon2 && npm run test:crypto-primitives-ts",
+		"test:argon2": "cd vendor/ev-argon2-wasm/ && npm run test",
+		"test": "npm run test:argon2 && npm run test:crypto-primitives-ts",
 		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose"
 	},
 	"author": "Swiss Post",

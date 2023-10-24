@@ -80,3 +80,6 @@ You can find additional documents related to the crypto-primitives in the follow
 This software uses the Verificatum TypeScript Big Integer library, https://github.com/verificatum/verificatum-vts-ba, implemented by Douglas Wikström
 and made publicly available by Verificatum AB with the financial support of Swiss Post under MIT License. We want to thank Douglas Wikström for his
 kind support.
+
+Moreover, we use the hash-WASM library, a fast hash function library for browsers and Node.js (https://github.com/Daninet/hash-wasm), 
+implemented by Dani Biró and Nicholas Sherlock.

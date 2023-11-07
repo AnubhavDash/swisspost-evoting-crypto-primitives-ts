@@ -39,7 +39,7 @@ describe("A PlaintextEqualityProof", () => {
 
 	test("equals works as expected", () => {
 		const proof1 = new PlaintextEqualityProof(e, z);
-		const z2 = zqGroupGenerator.genRandomZqElementVector(2);
+		const z2 = zqGroupGenerator.otherVector(z);
 		const proof2 = new PlaintextEqualityProof(e, z2);
 		const e3 = zqGroupGenerator.otherElement(e);
 		const proof3 = new PlaintextEqualityProof(e3, z);

@@ -60,4 +60,13 @@ export class ZqGroupGenerator {
 		return member;
 	}
 
+	public otherVector(vector: GroupVector<ZqElement, ZqGroup>): GroupVector<ZqElement, ZqGroup> {
+		let otherVector: GroupVector<ZqElement, ZqGroup>;
+		do {
+			otherVector = this.genRandomZqElementVector(vector.size);
+		} while (otherVector.equals(vector));
+
+		return otherVector;
+	}
+
 }

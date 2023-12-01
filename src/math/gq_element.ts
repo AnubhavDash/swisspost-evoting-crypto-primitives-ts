@@ -18,7 +18,7 @@ import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
-import {MultiplicativeGroupElement} from "./multiplicative_group_element";
+import {GroupElement} from "./group_element";
 
 
 /**
@@ -26,49 +26,7 @@ import {MultiplicativeGroupElement} from "./multiplicative_group_element";
  *
  * <p>Instances of this class are immutable.
  */
-export class GqElement extends MultiplicativeGroupElement {
-
-	// Private constructor without input validation. Used only for operations that provide a mathematical guarantee that the element is within the
-	// group (such as multiplying two elements of the same group).
-	private constructor(value: ImmutableBigInteger, group: GqGroup) {
-		super(value, group);
-	}
-
-	/**
-	 * Creates a <code>GqElement</code>. The specified value should be an element of the group.
-	 *
-	 * @param value the value of the element. Must not be null and must be an element of the group.
-	 * @param group the {@link GqGroup} to which this element belongs.
-	 * @return a new GqElement with the specified value in the given group
-	 */
-	public static fromValue(value: ImmutableBigInteger, group: GqGroup) {
-		checkNotNull(value);
-		checkNotNull(group);
-		checkArgument(
-			group.isGroupMember(value),
-			`Cannot create a GroupElement with value ${value} as it is not an element of group ${group}`
-		);
-
-		return new GqElement(value, group);
-	}
-
-	/**
-	 * Creates a <code>GqElement</code> from an {@link ImmutableBigInteger} by squaring it modulo p.
-	 *
-	 * @param element the {@link ImmutableBigInteger} to be squared. Must be non-null.
-	 * @param group the {@link GqGroup} in which to get the new GqElement. Must be non-null.
-	 * @return the squared element modulo p.
-	 */
-	public static fromSquareRoot(element: ImmutableBigInteger, group: GqGroup) {
-		checkNotNull(element);
-		checkNotNull(group);
-
-		checkArgument(element.compareTo(ImmutableBigInteger.ZERO) > 0, "The element must be strictly greater than 0");
-		checkArgument(element.compareTo(group.q) < 0, "The element must be smaller than the group's order");
-
-		const y: ImmutableBigInteger = BigIntegerOperations.modExponentiate(element, ImmutableBigInteger.fromNumber(2), group.p);
-		return new GqElement(y, group);
-	}
+export class GqElement extends GroupElement<GqGroup> {
 
 
 	/**
@@ -77,7 +35,7 @@ export class GqElement extends MultiplicativeGroupElement {
 	 * @param other The element to be multiplied by this. It must be from the same group and non null.
 	 * @return (this * element).
 	 */
-	public multiply(other: MultiplicativeGroupElement): GqElement {
+	public multiply(other: GqElement): GqElement {
 		checkNotNull(other);
 		checkArgument(this.group.equals(other.group));
 
@@ -116,4 +74,40 @@ export class GqElement extends MultiplicativeGroupElement {
 		return this.multiply(divisor.invert());
 	}
 
+	/**
+	 * Creates a <code>GqElement</code>. The specified value should be an element of the group.
+	 *
+	 * @param value the value of the element. Must not be null and must be an element of the group.
+	 * @param group the {@link GqGroup} to which this element belongs.
+	 * @return a new GqElement with the specified value in the given group
+	 */
+	public static fromValue(value: ImmutableBigInteger, group: GqGroup) {
+		checkNotNull(value);
+		checkNotNull(group);
+		checkArgument(
+			group.isGroupMember(value),
+			`Cannot create a GqElement with value ${value} as it is not an element of group ${group}`
+		);
+
+		return new GqElement(value, group);
+	}
+
+	/**
+	 * Creates a <code>GqElement</code> from an {@link ImmutableBigInteger} by squaring it modulo p.
+	 *
+	 * @param element the {@link ImmutableBigInteger} to be squared. Must be non-null.
+	 * @param group the {@link GqGroup} in which to get the new GqElement. Must be non-null.
+	 * @return the squared element modulo p.
+	 */
+	public static fromSquareRoot(element: ImmutableBigInteger, group: GqGroup): GqElement {
+		checkNotNull(element);
+		checkNotNull(group);
+
+		checkArgument(element.compareTo(ImmutableBigInteger.ZERO) > 0, "The element must be strictly greater than 0");
+		checkArgument(element.compareTo(group.q) < 0, "The element must be smaller than the group's order");
+
+		const y: ImmutableBigInteger = BigIntegerOperations.modExponentiate(element, ImmutableBigInteger.fromNumber(2), group.p);
+		return new GqElement(y, group);
+	}
 }
+

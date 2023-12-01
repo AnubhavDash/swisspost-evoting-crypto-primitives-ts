@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ElGamalMultiRecipientObject} from "./elgamal_multi_recipient_object";
 import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
 import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
 import {Hashable} from "src/hashing/hashable";
+import {GroupVectorElement} from "../group_vector_element";
 
 /**
  * Encapsulates an ElGamal multi recipient public key with N elements, each corresponding to a different recipient. The order of the elements must
@@ -30,7 +30,7 @@ import {Hashable} from "src/hashing/hashable";
  *
  * <p>Instances of this class are immutable. </p>
  */
-export class ElGamalMultiRecipientPublicKey implements ElGamalMultiRecipientObject<GqElement, GqGroup> {
+export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGroup> {
 
 	private readonly publicKeyElementsInternal: GroupVector<GqElement, GqGroup>;
 

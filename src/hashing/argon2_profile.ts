@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+
 /**
- * A collection of predefined {@link Argon2Context}s.
+ * A collection of predefined {@link Argon2Profile}s.
  * <p>
  *     <ul>
  *         <li>STANDARD - Corresponds to the "uniformly safe option" from RFC-9106</li>
@@ -26,8 +28,45 @@
  */
 export class Argon2Profile {
 
-	public static readonly STANDARD = {m: 21, p: 4, i: 1};
-	public static readonly LESS_MEMORY = {m: 16, p: 4, i: 3};
-	public static readonly TEST = {m: 14, p: 4, i: 1};
+	public static readonly STANDARD = new this(21, 4, 1);
+	public static readonly LESS_MEMORY = new this(16, 4, 3);
+	public static readonly TEST = new this(14, 4, 1);
 
+	private readonly mInternal: number;
+	private readonly pInternal: number;
+	private readonly iInternal: number;
+
+	/**
+	 * Creates an instance of Argon2Service with the required configuration values in the profile
+	 * @param m
+	 * @param p
+	 * @param i
+	 * @throws {@link NullPointerError} if any of the arguments is null.
+	 * @throws {@link IllegalArgumentError} if the
+	 * 	<ul>
+	 * 		<li>memory is not in the expected range of [14, 24]</li>
+	 * 		<li>parallelism is not in the expected range of [1, 16]</li>
+	 * 		<li>iteration count is not in the expected range of [1, 256]</li>
+	 * 	</ul>
+	 */
+	private constructor(m: number, p: number, i: number) {
+		this.mInternal = checkNotNull(m);
+		this.pInternal = checkNotNull(p);
+		this.iInternal = checkNotNull(i);
+		checkArgument(14 <= m && m <= 24, "memory outside of expected range");
+		checkArgument(1 <= p && p <= 16, "parallelism outside of expected range");
+		checkArgument(1 <= i && i <= 256, "iteration count outside of expected range");
+	}
+
+	get m(): number {
+		return this.mInternal;
+	}
+
+	get	p(): number {
+		return this.pInternal;
+	}
+
+	get i(): number {
+		return this.iInternal;
+	}
 }

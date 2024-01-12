@@ -14,20 +14,19 @@
  * limitations under the License.
  */
 
-import {MultiplicativeGroupElement} from "./multiplicative_group_element";
 import {GqElement} from "./gq_element";
 import {GqGroup} from "./gq_group";
 import {ImmutableBigInteger} from "../immutable_big_integer";
-import {ZqElement} from "./zq_element";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {Primes} from "./primes";
+import {UnsupportedOperationError} from "../error/unsupported_operation_error";
 
-export class PrimeGqElement extends MultiplicativeGroupElement {
-	private delegate: GqElement;
+// @ts-ignore
+// PrimeGqElement's fromValue method needs a number instead of ImmutableBigInteger
+export class PrimeGqElement extends GqElement {
 
 	private constructor(value: number, group: GqGroup) {
 		super(ImmutableBigInteger.fromNumber(value), group);
-		this.delegate = GqElement.fromValue(ImmutableBigInteger.fromNumber(value), group);
 	}
 
 	/**
@@ -51,14 +50,16 @@ export class PrimeGqElement extends MultiplicativeGroupElement {
 		checkArgument(Primes.isSmallPrime(value), `Cannot create a PrimeGqElement with given value as it is not a prime element. [value: ${value}]`)
 		checkArgument(ImmutableBigInteger.fromNumber(value).compareTo(group.generator.value) !== 0,
 			`Cannot create a PrimeGqElement with given value as it is the generator of the group. [value: ${value}, group: ${group}]`);
+		checkArgument(group.isGroupMember(ImmutableBigInteger.fromNumber(value)),
+			`Cannot create a PrimeGqElement with value ${value} as it is not an element of group ${group}`);
 		return new PrimeGqElement(value, group);
 	}
 
-	public multiply(other: MultiplicativeGroupElement): GqElement {
-		return this.delegate.multiply(other);
-	}
-
-	public exponentiate(exponent: ZqElement): GqElement {
-		return this.delegate.exponentiate(exponent);
+	/**
+	 * This operation is not supported for PrimeGqElement.
+	 * @throws UnsupportedOperationError
+	 */
+	public static fromSquareRoot(): GqElement {
+		throw new UnsupportedOperationError('This operation is not supported for PrimeGqElement');
 	}
 }

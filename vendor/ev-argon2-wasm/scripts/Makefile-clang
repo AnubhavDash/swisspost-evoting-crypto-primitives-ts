@@ -1,0 +1,20 @@
+CFLAGS=-flto -O3 -nostdlib -fno-builtin -ffreestanding -mexec-model=reactor --target=wasm32
+LDFLAGS=-Wl,--strip-all -Wl,--initial-memory=131072 -Wl,--max-memory=131072 -Wl,--no-entry -Wl,--allow-undefined -Wl,--compress-relocations -Wl,--export-dynamic
+
+all : \
+		/app/wasm/blake2b.wasm \
+	    /app/wasm/argon2.wasm
+	clang --version
+	wasm-ld --version
+
+# Generic targets:
+/app/wasm/%.wasm : /app/src/%.c
+	clang $(CFLAGS) $(LDFLAGS) -o $@ $<
+	sha1sum $@
+	stat -c "%n size: %s bytes" $@
+
+# Targets that need special compile arguments: 
+/app/wasm/argon2.wasm : /app/src/argon2.c
+	clang $(CFLAGS) $(LDFLAGS) -Wl,--max-memory=2147483648 -o $@ $<	
+	sha1sum $@
+	stat -c "%n size: %s bytes" $@

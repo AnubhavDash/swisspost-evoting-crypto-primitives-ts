@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ElGamalMultiRecipientObject} from "./elgamal_multi_recipient_object";
 import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
 import {GroupVector} from "../group_vector";
@@ -23,6 +22,7 @@ import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
 import {Hashable} from "../hashing/hashable";
 import {ImmutableArray} from "../immutable_array";
+import {GroupVectorElement} from "../group_vector_element";
 
 /**
  * An ElGamal multi-recipient ciphertext composed of a gamma and a list of phi (γ, 𝜙₀,..., 𝜙ₗ₋₁). The gamma is the left-hand side of a standard
@@ -32,7 +32,7 @@ import {ImmutableArray} from "../immutable_array";
  *
  * <p>Instances of this class are immutable.
  */
-export class ElGamalMultiRecipientCiphertext implements ElGamalMultiRecipientObject<GqElement, GqGroup> {
+export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGroup> {
 
 	private readonly gammaInternal: GqElement;
 	private readonly phisInternal: GroupVector<GqElement, GqGroup>;

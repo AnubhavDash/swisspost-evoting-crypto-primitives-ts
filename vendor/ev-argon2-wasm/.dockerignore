@@ -1,0 +1,5 @@
+# ignore all files
+*
+# except the source and the script folders
+!/scripts
+!/src

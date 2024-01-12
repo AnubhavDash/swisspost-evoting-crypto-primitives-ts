@@ -22,6 +22,7 @@ import {PrimeGqElement} from "../../src/math/prime_gq_element";
 import {GqElement} from "../../src/math/gq_element";
 import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
+import {UnsupportedOperationError} from "../../src/error/unsupported_operation_error";
 
 let g: ImmutableBigInteger;
 let group: GqGroup;
@@ -137,6 +138,10 @@ describe('Exponentiation method validations', () => {
 		expect(() => element.exponentiate(null)).toThrow(NullPointerError);
 	});
 
+});
+
+test("fromSquareRoot throws an UnsupportedOperationError", () => {
+	expect(() => PrimeGqElement.fromSquareRoot()).toThrow(new UnsupportedOperationError('This operation is not supported for PrimeGqElement'));
 });
 
 

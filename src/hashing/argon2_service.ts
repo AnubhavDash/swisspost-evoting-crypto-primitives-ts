@@ -51,10 +51,10 @@ export class Argon2Service {
 	}
 
     /**
-     * Computes the Argon2id tag of the input keying material.
+     * Computes the Argon2id tag and salt from the input keying material.
      *
-     * @param inputKeyingMaterial k ∈ B<sup>*</sup>.
-     * @return The tag and the salt represented as a {@link Argon2Hash} (t,s) ∈ B<sup>32</sup> × B<sup>16</sup>.
+     * @param inputKeyingMaterial k ∈ &#8492;<sup>*</sup>.
+     * @return The tag and the salt represented as a {@link Argon2Hash} (t,s) ∈ &#8492;<sup>32</sup> × &#8492;<sup>16</sup>.
      * @throws {@link NullPointerError} if the input keying material is null.
      */
     public async genArgon2id(inputKeyingMaterial: ImmutableUint8Array): Promise<Argon2Hash> {
@@ -67,11 +67,11 @@ export class Argon2Service {
     }
 
     /**
-     * Computes the Argon2id tag of the input keying material and the given salt.
+     * Computes the Argon2id tag from the input keying material and the given salt.
      *
-     * @param inputKeyingMaterial k ∈ B<sup>*</sup>.
-     * @param salt                s k ∈ B<sup>16</sup>.
-     * @return The tag t ∈ B<sup>32</sup>.
+     * @param inputKeyingMaterial k ∈ &#8492;<sup>*</sup>.
+     * @param salt                s k ∈ &#8492;<sup>16</sup>.
+     * @return The tag t ∈ &#8492;<sup>32</sup>.
      * @throws {@link NullPointerError} if any input is null.
      */
     public getArgon2id(inputKeyingMaterial: ImmutableUint8Array, salt: ImmutableUint8Array): Promise<ImmutableUint8Array> {

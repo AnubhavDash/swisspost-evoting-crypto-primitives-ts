@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Post CH Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -39,7 +39,7 @@ describe("A PlaintextEqualityProof", () => {
 
 	test("equals works as expected", () => {
 		const proof1 = new PlaintextEqualityProof(e, z);
-		const z2 = zqGroupGenerator.genRandomZqElementVector(2);
+		const z2 = zqGroupGenerator.otherVector(z);
 		const proof2 = new PlaintextEqualityProof(e, z2);
 		const e3 = zqGroupGenerator.otherElement(e);
 		const proof3 = new PlaintextEqualityProof(e3, z);

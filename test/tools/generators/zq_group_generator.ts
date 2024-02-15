@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Post CH Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -58,6 +58,15 @@ export class ZqGroupGenerator {
 		} while (member.equals(element));
 
 		return member;
+	}
+
+	public otherVector(vector: GroupVector<ZqElement, ZqGroup>): GroupVector<ZqElement, ZqGroup> {
+		let otherVector: GroupVector<ZqElement, ZqGroup>;
+		do {
+			otherVector = this.genRandomZqElementVector(vector.size);
+		} while (otherVector.equals(vector));
+
+		return otherVector;
 	}
 
 }

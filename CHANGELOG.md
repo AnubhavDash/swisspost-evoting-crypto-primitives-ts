@@ -11,7 +11,7 @@ We want to thank the experts for their high-quality, constructive remarks:
 
 The following functionalities and improvements are included in release 1.4.0:
 * Legacy security level removed, extended security level renamed to standard.
-* Removed a significant amount of third-party code by integrating the Argon2 Hash-Wasm library (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Removed a significant amount of third-party code by integrating the Argon2 Hash-WASM library (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Improved object-oriented design of the GqElement class (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Removed the confusing Argon2 profiles (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Added the generation and verification of Schnorr proofs to TypeScript.

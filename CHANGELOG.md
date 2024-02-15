@@ -1,5 +1,23 @@
 # Changelog
 
+## Release 1.4.0
+
+Release 1.4.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+
+* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+The following functionalities and improvements are included in release 1.4.0:
+* Legacy security level removed, extended security level renamed to standard.
+* Removed a significant amount of third-party code by integrating the Argon2 Hash-Wasm library (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Improved object-oriented design of the GqElement class (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Removed the confusing Argon2 profiles (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Added the generation and verification of Schnorr proofs to TypeScript.
+* Fixed minor errors and inconsistencies.
+* Updated dependencies and third-party libraries.
+
 ## Release 1.3.3
 
 Release 1.3.3 is a minor maintenance patch containing the following changes:
@@ -14,12 +32,7 @@ Release 1.3.2 is a minor maintenance patch containing the following changes:
 
 ## Release 1.3.1
 
-Release 1.3.1 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
-We want to thank the experts for their high-quality, constructive remarks:
-
-* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
-* Aleksander Essex (Western University Canada)
-* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+Release 1.3.1 includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
 
 The following functionalities and improvements are included in release 1.3.1:
 

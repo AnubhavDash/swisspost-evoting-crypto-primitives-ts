@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Post CH Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ElGamalMultiRecipientObject} from "./elgamal_multi_recipient_object";
 import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
 import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
 import {Hashable} from "../hashing/hashable";
+import {GroupVectorElement} from "../group_vector_element";
 
-export class ElGamalMultiRecipientMessage implements ElGamalMultiRecipientObject<GqElement, GqGroup> {
+export class ElGamalMultiRecipientMessage implements GroupVectorElement<GqGroup> {
 
 	private readonly messageElementsInternal: GroupVector<GqElement, GqGroup>;
 

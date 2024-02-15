@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Post CH Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -139,10 +139,10 @@ export class ExponentiationProofService {
 	/**
 	 * Verifies the validity of a given {@link ExponentiationProof}.
 	 *
-	 * @param bases                g, the bases that were used to generate the proof. Must be non null.
-	 * @param exponentiations      y, the exponentiations the were used to generate the proof. Must be non null.
-	 * @param proof                (e, z), the proof to be verified
-	 * @param auxiliaryInformation i<sub>aux</sub>, auxiliary information that was used during proof generation. Must be non null and not contain
+	 * @param bases                g &isin; G<sub>q</sub><sup>n</sup>, the bases that were used to generate the proof. Must be non-null.
+	 * @param exponentiations      y &isin; G<sub>q</sub><sup>n</sup>, the exponentiations that were used to generate the proof. Must be-non null.
+	 * @param proof                (e, z) &isin; &#8484;<sub>q</sub><sup>2</sup>, the proof to be verified
+	 * @param auxiliaryInformation i<sub>aux</sub>, auxiliary information that was used during proof generation. Must be non-null and not contain
 	 *                             nulls.
 	 * @return {@code true} if the exponentiation proof is valid, {@code false} otherwise.
 	 * @throws NullPointerException     if any of the bases, exponentiations, or proof is null
@@ -163,7 +163,7 @@ export class ExponentiationProofService {
 		checkNotNull(proof);
 		checkNotNull(auxiliaryInformation);
 
-		checkArgument(auxiliaryInformation.every(aux_info => aux_info != null), "The auxiliary information must not contain null elements.");
+		checkArgument(auxiliaryInformation.every(aux_info => aux_info != null), "The auxiliary information must not contain null objects.");
 
 		const i_aux: ImmutableArray<string> = ImmutableArray.from(auxiliaryInformation);
 		const g: GroupVector<GqElement, GqGroup> = bases;
@@ -191,12 +191,12 @@ export class ExponentiationProofService {
 		const x: GroupVector<GqElement, GqGroup> = ExponentiationProofService.computePhiExponentiation(z, g);
 		const f: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(p, q, g.toHashableForm());
 
-		const result: GqElement[] = [];
+		const c_prime_elements: GqElement[] = [];
 		for (let i = 0; i < n; i++) {
-			result[i] = x.get(i).multiply(y.get(i).invert().exponentiate(e));
+			c_prime_elements[i] = x.get(i).multiply(y.get(i).invert().exponentiate(e));
 		}
 
-		const c_prime: GroupVector<GqElement, GqGroup> = GroupVector.from(result);
+		const c_prime: GroupVector<GqElement, GqGroup> = GroupVector.from(c_prime_elements);
 
 		let h_aux: ImmutableArray<Hashable>;
 		if (i_aux.length !== 0) {

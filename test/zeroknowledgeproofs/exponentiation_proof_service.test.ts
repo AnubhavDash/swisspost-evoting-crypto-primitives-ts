@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Post CH Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -213,7 +213,7 @@ describe("ExponentiationProofService calling", () => {
 		test("aux information containing null throws IllegalArgumentError", () => {
 			const auxiliaryInformationWithNull = ["test", null];
 			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformationWithNull))
-				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null elements."));
+				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
 
 		test("empty bases throws IllegalArgumentError", () => {

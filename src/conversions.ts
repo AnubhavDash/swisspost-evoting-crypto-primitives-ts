@@ -52,7 +52,7 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
  */
 export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array {
 	checkNotNull(x);
-	checkArgument(x.compareTo(ImmutableBigInteger.ZERO) >= 0);
+	checkArgument(x.signum() >= 0);
 
 	const twosComplement = x.toByteArray();
 	let result: ImmutableUint8Array;
@@ -112,7 +112,7 @@ export function stringToInteger(s: string): ImmutableBigInteger {
  */
 export function integerToString(x: ImmutableBigInteger): string {
     checkNotNull(x);
-    checkArgument(x.compareTo(ImmutableBigInteger.ZERO) >= 0);
+    checkArgument(x.signum() >= 0);
 
 	// Corresponds to Decimal^-1(x)
     return x.toString(10);

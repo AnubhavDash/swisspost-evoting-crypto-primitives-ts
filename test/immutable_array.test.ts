@@ -62,3 +62,70 @@ test("using map on original array does not modify immutable array", () => {
 	expect(immutableArray.get(0)).toEqual(a);
 	expect(immutableArray.get(1)).toEqual(b);
 });
+
+
+test("forEach on immutable array iterates over all elements without modifying the array", () => {
+	const a: number = 12;
+	const b: number = 34;
+	const c: number = 5;
+	const array: number[] = [a, b];
+	const immutableArray = ImmutableArray.from(array);
+
+	immutableArray.forEach(element => {
+		array[array.indexOf(element)] = element + c;
+	});
+
+	expect(immutableArray.length).toBe(2);
+	expect(immutableArray.get(0)).toEqual(a);
+	expect(immutableArray.get(1)).toEqual(b);
+	expect(array[0]).toEqual(a + c);
+	expect(array[1]).toEqual(b + c);
+});
+
+
+test("every on immutable array checks all elements and does not modify the array", () => {
+	const a: number = 12;
+	const b: number = 34;
+	const c: number = 5;
+	const array: number[] = [a, b];
+	const immutableArray = ImmutableArray.from(array);
+
+	const allAreNumbers = immutableArray.every(element => {
+		array[array.indexOf(element)] = element + c;
+		return typeof element === "number"
+	});
+
+	expect(allAreNumbers).toBe(true);
+	expect(immutableArray.length).toBe(2);
+	expect(immutableArray.get(0)).toBe(a);
+	expect(immutableArray.get(1)).toBe(b);
+	expect(array[0]).toEqual(a + c);
+	expect(array[1]).toEqual(b + c);
+});
+
+test("iterator on immutable array iterates over all elements without modifying the array", () => {
+	const array: Hashable[] = ["12", "34"];
+	const immutableArray = ImmutableArray.from(array);
+
+	const iteratedElements: Hashable[] = [];
+	for (const element of immutableArray) {
+		iteratedElements.push(element);
+	}
+
+	expect(iteratedElements).toEqual(["12", "34"]);
+	expect(immutableArray.length).toBe(2);
+	expect(immutableArray.get(0)).toBe("12");
+	expect(immutableArray.get(1)).toBe("34");
+});
+
+test("spread operator on immutable array returns all elements without modifying the array", () => {
+	const array: Hashable[] = ["12", "34"];
+	const immutableArray = ImmutableArray.from(array);
+
+	const spreadElements = [...immutableArray];
+
+	expect(spreadElements).toEqual(["12", "34"]);
+	expect(immutableArray.length).toBe(2);
+	expect(immutableArray.get(0)).toBe("12");
+	expect(immutableArray.get(1)).toBe("34");
+});

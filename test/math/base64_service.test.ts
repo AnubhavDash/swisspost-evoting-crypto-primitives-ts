@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import {Base64Service} from "../../src/math/base64_service";
+import {ImmutableArray} from "../../src/immutable_array";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 
@@ -57,11 +58,11 @@ describe('Base64Decode with', () => {
 		expect(result).toEqual(input);
 	});
 
-	function getInvalidStrings(): string[] {
-		return ["A=", "?sss", "abcdefg", "Inv=====", "x-y."];
+	function getInvalidStrings(): ImmutableArray<string> {
+		return ImmutableArray.of("A=", "?sss", "abcdefg", "Inv=====", "x-y.");
 	}
 
-	test.each(getInvalidStrings())("invalid strings %s throws an IllegalArgumentError", invalidString => {
+	test.each(getInvalidStrings().elements())("invalid strings %s throws an IllegalArgumentError", invalidString => {
 		expect(() => base64Service.base64Decode(invalidString))
 			.toThrow(new IllegalArgumentError("The given string is not a valid Base64 string."));
 	});

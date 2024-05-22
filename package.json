@@ -9,7 +9,7 @@
 	],
 	"scripts": {
 		"build": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json",
-		"test:crypto-primitives-ts": "jest --coverage --colors --logHeapUsage --testPathIgnorePatterns /vendor/",
+		"test:crypto-primitives-ts": "jest --coverage --colors --logHeapUsage --testPathIgnorePatterns /vendor/ --runInBand",
 		"test:argon2": "cd vendor/ev-argon2-wasm/ && npm run test",
 		"test": "npm run test:argon2 && npm run test:crypto-primitives-ts",
 		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose"

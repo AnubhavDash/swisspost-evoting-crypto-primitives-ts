@@ -31,9 +31,8 @@ describe("Conversions implementations are equivalent with specification for", ()
 
 	function integerToByteArraySpec(integer: ImmutableBigInteger): ImmutableUint8Array {
 		const TWOHUNDRED_FIFTY_SIX: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
-		let x = integer;
-		let n = byteLength(x);
-		n = Math.max(n, 1);
+		let x: ImmutableBigInteger = integer;
+		const n: number = byteLength(x);
 		let B: Uint8Array = new Uint8Array(n);
 		for (let i = 0; i < n; i++) {
 			B.fill(x.mod(TWOHUNDRED_FIFTY_SIX).intValue(), n - i - 1, n - i);

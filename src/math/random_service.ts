@@ -39,7 +39,7 @@ export class RandomService {
 	 */
 	public genRandomInteger(upperBound: ImmutableBigInteger): ImmutableBigInteger {
 		const m: ImmutableBigInteger = checkNotNull(upperBound);
-		checkArgument(upperBound.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be a positive integer greater than 0.");
+		checkArgument(upperBound.signum() > 0, "The upper bound must be a positive integer greater than 0.");
 
 		const m_minus_one: ImmutableBigInteger = upperBound.subtract(ImmutableBigInteger.ONE);
 		const length: number = this.byteLength(m_minus_one);
@@ -83,7 +83,7 @@ export class RandomService {
 	 */
 	public genRandomVector(upperBound: ImmutableBigInteger, length: number): GroupVector<ZqElement, ZqGroup> {
 		checkNotNull(upperBound);
-		checkArgument(upperBound.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be greater than zero");
+		checkArgument(upperBound.signum() > 0, "The upper bound must be greater than zero");
 		checkArgument(length > 0, "The length must be greater than zero");
 
 		const q: ImmutableBigInteger = upperBound;

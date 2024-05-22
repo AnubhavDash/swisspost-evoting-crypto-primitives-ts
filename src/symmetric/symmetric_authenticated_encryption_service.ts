@@ -14,13 +14,14 @@
  * limitations under the License.
  */
 import * as crypto from "crypto";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {SecureRandomGenerator} from "../generator/secure_random_generator";
-import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {concat} from "../arrays";
+import {ImmutableArray} from "../immutable_array";
 import {stringToByteArray} from "../conversions";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SymmetricCiphertext} from "./symmetric_ciphertext";
+import {SecureRandomGenerator} from "../generator/secure_random_generator";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
 
 export class SymmetricAuthenticatedEncryptionService {
 	private readonly algorithmInternal: SymmetricEncryptionAlgorithm;
@@ -29,7 +30,7 @@ export class SymmetricAuthenticatedEncryptionService {
 		this.algorithmInternal = algorithm
 	}
 
-	async genCiphertextSymmetric(encryptionKey: ImmutableUint8Array, plaintext: ImmutableUint8Array, associatedData: string[]): Promise<SymmetricCiphertext> {
+	async genCiphertextSymmetric(encryptionKey: ImmutableUint8Array, plaintext: ImmutableUint8Array, associatedData: ImmutableArray<string>): Promise<SymmetricCiphertext> {
 		checkNotNull(encryptionKey);
 		checkNotNull(plaintext);
 		checkNotNull(associatedData);
@@ -50,7 +51,7 @@ export class SymmetricAuthenticatedEncryptionService {
 	}
 
 	async getPlaintextSymmetric(encryptionKey: ImmutableUint8Array, ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array,
-								associatedData: string[]): Promise<ImmutableUint8Array> {
+								associatedData: ImmutableArray<string>): Promise<ImmutableUint8Array> {
 		checkNotNull(encryptionKey);
 		checkNotNull(ciphertext);
 		checkNotNull(nonce);
@@ -68,7 +69,6 @@ export class SymmetricAuthenticatedEncryptionService {
 
 		return this.authenticatedDecryption(K, nonce, C, associated);
 	}
-
 
 	async authenticatedEncryption(encryptionKey: ImmutableUint8Array, nonce: ImmutableUint8Array, plaintext: ImmutableUint8Array,
 								  associatedData: ImmutableUint8Array): Promise<ImmutableUint8Array> {

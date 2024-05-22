@@ -37,7 +37,7 @@ export class GqGroupGenerator {
 		let nonMember: ImmutableBigInteger;
 		do {
 			nonMember = this.randomBigInteger(this.groupInternal.p.bitLength());
-		} while (nonMember.compareTo(ImmutableBigInteger.ZERO) <= 0 || nonMember.compareTo(
+		} while (nonMember.signum() <= 0 || nonMember.compareTo(
 			this.groupInternal.p) >= 0 || this.groupInternal.isGroupMember(nonMember));
 		return nonMember;
 	}
@@ -50,7 +50,7 @@ export class GqGroupGenerator {
 		do {
 			const randomInteger: ImmutableBigInteger = this.randomBigInteger(this.groupInternal.p.bitLength());
 			member = randomInteger.modPow(ImmutableBigInteger.fromNumber(2), this.groupInternal.p);
-		} while (member.compareTo(ImmutableBigInteger.ZERO) <= 0 || member.compareTo(this.groupInternal.p) >= 0);
+		} while (member.signum() <= 0 || member.compareTo(this.groupInternal.p) >= 0);
 		return member;
 	}
 

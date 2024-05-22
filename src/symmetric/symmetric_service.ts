@@ -13,10 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {SymmetricAuthenticatedEncryptionService} from "./symmetric_authenticated_encryption_service";
+import {ImmutableArray} from "../immutable_array";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SymmetricCiphertext} from "./symmetric_ciphertext";
 import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
+import {SymmetricAuthenticatedEncryptionService} from "./symmetric_authenticated_encryption_service";
 
 export class SymmetricService {
 
@@ -35,7 +36,7 @@ export class SymmetricService {
 	 * @return The authenticated plaintext P ∈ B<sup>p</sup>. Throws an exception if the ciphertext does not authenticate.
 	 * @throws IllegalArgumentError if the given encryptionKey is invalid for this underlying algorithm.
 	 */
-	public async genCiphertextSymmetric(encryptionKey: ImmutableUint8Array, plaintext: ImmutableUint8Array, associatedData: string[]): Promise<SymmetricCiphertext> {
+	public async genCiphertextSymmetric(encryptionKey: ImmutableUint8Array, plaintext: ImmutableUint8Array, associatedData: ImmutableArray<string>): Promise<SymmetricCiphertext> {
 		return this.saeService.genCiphertextSymmetric(encryptionKey, plaintext, associatedData);
 	}
 
@@ -54,7 +55,7 @@ export class SymmetricService {
 	 *                                  </ul>
 	 */
 	public async getPlaintextSymmetric(encryptionKey: ImmutableUint8Array, ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array,
-									   associatedData: string[]): Promise<ImmutableUint8Array> {
+									   associatedData: ImmutableArray<string>): Promise<ImmutableUint8Array> {
 		return this.saeService.getPlaintextSymmetric(encryptionKey, ciphertext, nonce, associatedData);
 	}
 }

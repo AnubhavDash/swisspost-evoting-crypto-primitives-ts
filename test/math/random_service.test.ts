@@ -31,7 +31,7 @@ describe('Random service validations', () => {
       const randomInteger: ImmutableBigInteger = randomService.genRandomInteger(upperBound);
 
       expect(randomInteger.compareTo(upperBound) < 0).toBe(true);
-      expect(randomInteger.compareTo(ImmutableBigInteger.ZERO) >= 0).toBe(true);
+      expect(randomInteger.signum() >= 0).toBe(true);
     }
   });
 

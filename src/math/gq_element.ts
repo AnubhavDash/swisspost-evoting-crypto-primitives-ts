@@ -103,7 +103,7 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(element);
 		checkNotNull(group);
 
-		checkArgument(element.compareTo(ImmutableBigInteger.ZERO) > 0, "The element must be strictly greater than 0");
+		checkArgument(element.signum() > 0, "The element must be strictly greater than 0");
 		checkArgument(element.compareTo(group.q) < 0, "The element must be smaller than the group's order");
 
 		const y: ImmutableBigInteger = BigIntegerOperations.modExponentiate(element, ImmutableBigInteger.fromNumber(2), group.p);

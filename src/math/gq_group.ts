@@ -58,7 +58,7 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 		this.pInternal = p;
 
 		// Validate q
-		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0);
+		checkArgument(q.signum() > 0);
 		checkArgument(q.compareTo(p) < 0);
 		const computedP: ImmutableBigInteger = q.multiply(ImmutableBigInteger.fromNumber(2)).add(ImmutableBigInteger.ONE);
 		checkArgument(computedP.equals(p), "Group Gq parameter p must be equal to 2q + 1");
@@ -90,7 +90,7 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 	}
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
-		return value != null && value.compareTo(ImmutableBigInteger.ZERO) > 0 && value.compareTo(this.pInternal) < 0 &&
+		return value != null && value.signum() > 0 && value.compareTo(this.pInternal) < 0 &&
 			value.jacobi(this.pInternal) == 1;
 	}
 

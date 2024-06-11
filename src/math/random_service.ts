@@ -39,7 +39,7 @@ export class RandomService {
 	 */
 	public genRandomInteger(upperBound: ImmutableBigInteger): ImmutableBigInteger {
 		const m: ImmutableBigInteger = checkNotNull(upperBound);
-		checkArgument(upperBound.signum() > 0, "The upper bound must be a positive integer greater than 0.");
+		checkArgument(upperBound.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be a positive integer greater than 0.");
 
 		const m_minus_one: ImmutableBigInteger = upperBound.subtract(ImmutableBigInteger.ONE);
 		const length: number = this.byteLength(m_minus_one);
@@ -53,15 +53,18 @@ export class RandomService {
 	}
 
 	/**
-	 * Calculates the byte length of an integer.
+	 * Computes the length of the byte representation of an integer.
 	 *
-	 * @param x, the integer of which to calculate the byte length. Must be non-null.
-	 * @return the byte length of the given integer.
+	 * @param x the integer of which to compute the byte length. Must be non-null.
+	 * @return the length of the byte representation of the given integer.
 	 * @throws NullPointerError if the given x is null.
 	 */
 	byteLength(x: ImmutableBigInteger): number {
 		checkNotNull(x);
-		return Math.ceil(x.bitLength() / BYTE_SIZE);
+
+		const n: number = Math.ceil(x.bitLength() / BYTE_SIZE);
+
+		return Math.max(n, 1);
 	}
 
 	/**
@@ -77,13 +80,13 @@ export class RandomService {
 	/**
 	 * Generates a vector (collection) of random {@link ZqElement}s between 0 (incl.) and <code>upperBound</code> (excl.).
 	 *
-	 * @param upperBound q, the exclusive upper bound. Must be non null and strictly positive.
+	 * @param upperBound q, the exclusive upper bound. Must be non-null and strictly positive.
 	 * @param length     n, the desired length. Must be strictly positive.
 	 * @return <code>List<ZqElement></code>
 	 */
 	public genRandomVector(upperBound: ImmutableBigInteger, length: number): GroupVector<ZqElement, ZqGroup> {
 		checkNotNull(upperBound);
-		checkArgument(upperBound.signum() > 0, "The upper bound must be greater than zero");
+		checkArgument(upperBound.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be greater than zero");
 		checkArgument(length > 0, "The length must be greater than zero");
 
 		const q: ImmutableBigInteger = upperBound;
@@ -102,7 +105,7 @@ export class RandomService {
 	/**
 	 * Generates a random number between 0 (incl.) and <code>upperBound</code> (excl.).
 	 *
-	 * @param upperBound, the upper bound. Must be non null.
+	 * @param upperBound the upper bound. Must be non-null.
 	 * @return A random number.
 	 */
 	public nextInt(upperBound: number): number {

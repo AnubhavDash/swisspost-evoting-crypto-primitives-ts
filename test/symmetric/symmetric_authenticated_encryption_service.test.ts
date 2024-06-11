@@ -13,14 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ImmutableArray} from "../../src/immutable_array";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalStateError} from "../../src/error/illegal_state_error";
+import {SymmetricAuthenticatedEncryptionService} from "../../src/symmetric/symmetric_authenticated_encryption_service";
+import {SymmetricEncryptionAlgorithm} from "../../src/symmetric/symmetric_encryption_algorithm";
 import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
+import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
-import {SymmetricEncryptionAlgorithm} from "../../src/symmetric/symmetric_encryption_algorithm";
-import {SymmetricAuthenticatedEncryptionService} from "../../src/symmetric/symmetric_authenticated_encryption_service";
+import {IllegalStateError} from "../../src/error/illegal_state_error";
 
 let saeService: SymmetricAuthenticatedEncryptionService;
 
@@ -34,12 +33,12 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 	describe("genCiphertextSymmetric with", () => {
 		let encryptionKey: ImmutableUint8Array;
 		let plaintext: ImmutableUint8Array;
-		let associatedData: ImmutableArray<string>;
+		let associatedData: string[];
 
 		beforeEach(() => {
 			encryptionKey = ImmutableUint8Array.from([1]);
 			plaintext = ImmutableUint8Array.from([2]);
-			associatedData = ImmutableArray.of("abc");
+			associatedData = ["abc"];
 		});
 
 		test("null parameters throws NullPointerError", () => {
@@ -58,7 +57,7 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 		});
 
 		test("associated data containing null elements throws IllegalArgumentError", () => {
-			const associatedDataWithNull = ImmutableArray.of("abc", null);
+			const associatedDataWithNull = ["abc", null];
 			saeService.genCiphertextSymmetric(encryptionKey, plaintext, associatedDataWithNull).then(
 				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString()) },
 				(reason) => expect(reason).toEqual(new IllegalArgumentError("The associated data must not contain null objects."))
@@ -70,13 +69,13 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 		let encryptionKey: ImmutableUint8Array;
 		let nonce: ImmutableUint8Array;
 		let ciphertext: ImmutableUint8Array;
-		let associatedData: ImmutableArray<string>;
+		let associatedData: string[];
 
 		beforeEach(() => {
 			encryptionKey = ImmutableUint8Array.from([1]);
 			nonce = ImmutableUint8Array.from([2]);
 			ciphertext = ImmutableUint8Array.from([3]);
-			associatedData = ImmutableArray.of("abc");
+			associatedData = ["abc"];
 		});
 
 		test("null parameters throws NullPointerError", () => {
@@ -99,7 +98,7 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 		});
 
 		test("associated data containing null elements throws IllegalArgumentError", () => {
-			const associatedDataWithNull = ImmutableArray.of("abc", null);
+			const associatedDataWithNull = ["abc", null];
 			saeService.getPlaintextSymmetric(encryptionKey, ciphertext, nonce, associatedDataWithNull).then(
 				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.value().toString()) },
 				(reason) => expect(reason).toEqual(new IllegalArgumentError("The associated data must not contain null objects."))

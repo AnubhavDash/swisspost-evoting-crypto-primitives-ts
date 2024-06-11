@@ -263,7 +263,7 @@ describe("recursiveHashToZq", () => {
 
 				let actualHash: ZqElement;
 				if (values instanceof ImmutableArray) {
-					actualHash = hashService.recursiveHashToZq(q, ...values);
+					actualHash = hashService.recursiveHashToZq(q, ...values.elements());
 				} else {
 					actualHash = hashService.recursiveHashToZq(q, values);
 				}

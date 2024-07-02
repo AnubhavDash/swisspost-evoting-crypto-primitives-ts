@@ -49,7 +49,7 @@ export class BigIntegerOperations {
 		checkNotNull(base);
 		checkNotNull(exponent);
 		checkNotNull(modulus);
-		checkArgument(exponent.compareTo(ImmutableBigInteger.ZERO) >= 0 || base.gcd(modulus).equals(ImmutableBigInteger.ONE),
+		checkArgument(exponent.signum() >= 0 || base.gcd(modulus).equals(ImmutableBigInteger.ONE),
 			"When the exponent is negative, base and modulus must be relatively prime");
 		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
 		checkArgument(modulus.testBit(0), "The modulus must be odd");
@@ -75,7 +75,7 @@ export class BigIntegerOperations {
 		checkNotNull(exponents);
 		checkArgument(exponents.every((e) => e != null), "Elements must not contain nulls");
 		checkArgument(exponents.every(
-			(e, index) => e.compareTo(ImmutableBigInteger.ZERO) >= 0 || bases[index].gcd(modulus).equals(ImmutableBigInteger.ONE)),
+			(e, index) => e.signum() >= 0 || bases[index].gcd(modulus).equals(ImmutableBigInteger.ONE)),
 			"When the exponent is negative, base and modulus must be relatively prime"
 		);
 		const exponentsCopy: ImmutableBigInteger[] = [...exponents];

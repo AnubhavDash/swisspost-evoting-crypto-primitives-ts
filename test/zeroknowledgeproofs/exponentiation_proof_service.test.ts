@@ -13,24 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupVector} from "../../src/group_vector";
-import {ZqElement} from "../../src/math/zq_element";
 import {GqGroup} from "../../src/math/gq_group";
+import {ZqGroup} from "../../src/math/zq_group";
 import {GqElement} from "../../src/math/gq_element";
+import {ZqElement} from "../../src/math/zq_element";
+import {GroupVector} from "../../src/group_vector";
+import {HashService} from "../../src/hashing/hash_service";
 import {RandomService} from "../../src/math/random_service";
 import {GroupTestData} from "../tools/data/group_test_data";
-import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
-import {ZqGroup} from "../../src/math/zq_group";
-import {ExponentiationProofService} from "../../src/zeroknowledgeproofs/exponentiation_proof_service";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {TestHashService} from "../hashing/test_hash_service";
-import {HashService} from "../../src/hashing/hash_service";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
-import {ExponentiationProof} from "../../src/zeroknowledgeproofs/exponentiation_proof";
-import realValuesJson from './verify-exponentiation.json';
 import {ImmutableArray} from "../../src/immutable_array";
+import {TestHashService} from "../hashing/test_hash_service";
+import {GqGroupGenerator} from "../tools/gq_group_generator";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
+import {ExponentiationProof} from "../../src/zeroknowledgeproofs/exponentiation_proof";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ExponentiationProofService} from "../../src/zeroknowledgeproofs/exponentiation_proof_service";
+
+import realValuesJson from './verify-exponentiation.json';
 
 const {computePhiExponentiation} = ExponentiationProofService;
 
@@ -91,7 +92,7 @@ describe("ExponentiationProofService calling", () => {
 
 	describe("genExponentiationProof", () => {
 
-		const auxiliaryInformation = ["aux", "1"];
+		const auxiliaryInformation = ImmutableArray.of("aux", "1");
 		let n: number;
 		let bases: GroupVector<GqElement, GqGroup>;
 		let exponent: ZqElement;
@@ -119,7 +120,7 @@ describe("ExponentiationProofService calling", () => {
 
 		test("valid parameters does not throw", () => {
 			expect(() => exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, auxiliaryInformation)).not.toThrow();
-			expect(() => exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, [])).not.toThrow();
+			expect(() => exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, ImmutableArray.of())).not.toThrow();
 		});
 
 		test("incorrect hash length throws IllegalArgumentError", () => {
@@ -129,7 +130,7 @@ describe("ExponentiationProofService calling", () => {
 		});
 
 		test("aux information containing null throws IllegalArgumentError", () => {
-			const auxiliaryInformationWithNull = ["test", null];
+			const auxiliaryInformationWithNull = ImmutableArray.of("test", null);
 			expect(() => exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, auxiliaryInformationWithNull))
 				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
@@ -164,7 +165,7 @@ describe("ExponentiationProofService calling", () => {
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
 			const exponent: ZqElement = testValues.exponent;
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
-			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const auxiliaryInformation: ImmutableArray<string> = testValues.auxiliaryInformation;
 
 			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
 			const expected: ExponentiationProof = testValues.createExponentiationProof();
@@ -176,7 +177,7 @@ describe("ExponentiationProofService calling", () => {
 
 	describe("verifyExponentiation with", () => {
 
-		const auxiliaryInformation = ["aux", "2"];
+		const auxiliaryInformation = ImmutableArray.of("aux", "2");
 		let n: number;
 		let bases: GroupVector<GqElement, GqGroup>;
 		let exponentiations: GroupVector<GqElement, GqGroup>;
@@ -211,7 +212,7 @@ describe("ExponentiationProofService calling", () => {
 		});
 
 		test("aux information containing null throws IllegalArgumentError", () => {
-			const auxiliaryInformationWithNull = ["test", null];
+			const auxiliaryInformationWithNull = ImmutableArray.of("test", null);
 			expect(() => exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformationWithNull))
 				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
@@ -247,16 +248,15 @@ describe("ExponentiationProofService calling", () => {
 			const exponentiations: GroupVector<GqElement, GqGroup> = ExponentiationProofService.computePhiExponentiation(exponent, bases);
 			let proof: ExponentiationProof = exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, auxiliaryInformation);
 			expect(exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation)).toBe(true);
-			proof = exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, []);
-			expect(exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, [])).toBe(true);
+			proof = exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, ImmutableArray.of());
+			expect(exponentiationProofService.verifyExponentiation(bases, exponentiations, proof, ImmutableArray.of())).toBe(true);
 		});
 
 		test("Different AuxiliaryInformation return false", () => {
 			const testValues: TestValues = new TestValues();
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
-			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
-			auxiliaryInformation[0] = "random";
+			const auxiliaryInformation: ImmutableArray<string> = testValues.otherAuxiliaryInformation;
 			const proof: ExponentiationProof = testValues.createExponentiationProof();
 			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
 			expect(proofService.verifyExponentiation(bases, exponentiations, proof, auxiliaryInformation)).toBe(false);
@@ -266,7 +266,7 @@ describe("ExponentiationProofService calling", () => {
 			const testValues: TestValues = new TestValues();
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
-			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const auxiliaryInformation: ImmutableArray<string> = testValues.auxiliaryInformation;
 			const proof: ExponentiationProof = testValues.createExponentiationProof();
 			const e_prime: ZqElement = proof.e.add(testValues.zThree);
 			const invalidProof: ExponentiationProof = new ExponentiationProof(e_prime, proof.z);
@@ -279,7 +279,7 @@ describe("ExponentiationProofService calling", () => {
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
 			const differentExponentiations: GroupVector<GqElement, GqGroup> = GroupVector.from(exponentiations.elements.map(y => y.multiply(testValues.gNine)));
-			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const auxiliaryInformation: ImmutableArray<string> = testValues.auxiliaryInformation;
 			const proof: ExponentiationProof = testValues.createExponentiationProof();
 			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
 			expect(proofService.verifyExponentiation(bases, differentExponentiations, proof, auxiliaryInformation)).toBe(false);
@@ -290,7 +290,7 @@ describe("ExponentiationProofService calling", () => {
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
 			const differentBases: GroupVector<GqElement, GqGroup> = GroupVector.from(bases.elements.map(g => g.multiply(testValues.gFive)));
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
-			const auxiliaryInformation: string[] = testValues.auxiliaryInformation;
+			const auxiliaryInformation: ImmutableArray<string> = testValues.auxiliaryInformation;
 			const proof: ExponentiationProof = testValues.createExponentiationProof();
 			const proofService: ExponentiationProofService = testValues.createExponentiationProofService();
 			expect(proofService.verifyExponentiation(differentBases, exponentiations, proof, auxiliaryInformation)).toBe(false);
@@ -303,7 +303,7 @@ describe("ExponentiationProofService calling", () => {
 				bases: GroupVector<GqElement, GqGroup>;
 				exponentiations: GroupVector<GqElement, GqGroup>;
 				exponentiationProof: ExponentiationProof;
-				auxiliaryInformation: string[];
+				auxiliaryInformation: ImmutableArray<string>;
 				result: boolean;
 				description: string;
 			}
@@ -324,11 +324,11 @@ describe("ExponentiationProofService calling", () => {
 					const zqGroup: ZqGroup = new ZqGroup(q);
 
 					// Parse bases parameters.
-					const basesArray: GqElement[] = readValues(testParameters.input.bases).map(element => GqElement.fromValue(element, gqGroup)).elements();
+					const basesArray: GqElement[] = readValues(ImmutableArray.from(testParameters.input.bases)).map(element => GqElement.fromValue(element, gqGroup)).elements();
 					const bases: GroupVector<GqElement, GqGroup> = GroupVector.from(basesArray);
 
 					// Parse exponentiations parameters.
-					const exponentiationsArray: GqElement[] = readValues(testParameters.input.statement).map(element => GqElement.fromValue(element, gqGroup)).elements();
+					const exponentiationsArray: GqElement[] = readValues(ImmutableArray.from(testParameters.input.statement)).map(element => GqElement.fromValue(element, gqGroup)).elements();
 					const exponentiations: GroupVector<GqElement, GqGroup> = GroupVector.from(exponentiationsArray);
 
 					// Parse decryption proof parameters.
@@ -338,7 +338,7 @@ describe("ExponentiationProofService calling", () => {
 					const exponentiationProof: ExponentiationProof = new ExponentiationProof(e, z);
 
 					// Parse auxiliary information parameters.
-					const auxiliaryInformation: string[] = testParameters.input.additional_information;
+					const auxiliaryInformation: ImmutableArray<string> = ImmutableArray.from(testParameters.input.additional_information);
 
 					// Parse output parameters.
 					const result: boolean = testParameters.output.verif_result[0];
@@ -378,7 +378,7 @@ describe("ExponentiationProofService calling", () => {
 
 });
 
-function readValues(input: string[]): ImmutableArray<ImmutableBigInteger> {
+function readValues(input: ImmutableArray<string>): ImmutableArray<ImmutableBigInteger> {
 	const values: ImmutableBigInteger[] = [];
 	input.forEach(value => values.push(readValue(value)));
 	return ImmutableArray.from(values);
@@ -406,7 +406,8 @@ class TestValues {
 	private readonly basesInternal = GroupVector.of<GqElement, GqGroup>(this.gFour, this.gThree);
 	private readonly exponentInternal = this.zThree;
 	private readonly exponentiationsInternal = GroupVector.of<GqElement, GqGroup>(this.gNine, this.gFive);
-	private readonly auxiliaryInformationInternal = ["specific", "test", "values"];
+	private readonly auxiliaryInformationInternal = ImmutableArray.of("specific", "test", "values");
+	private readonly otherAuxiliaryInformationInternal = ImmutableArray.of("other", "test", "values");
 
 	// Output:
 	private readonly e = this.zTwo;
@@ -424,8 +425,12 @@ class TestValues {
 		return this.exponentiationsInternal;
 	}
 
-	get auxiliaryInformation(): string[] {
+	get auxiliaryInformation(): ImmutableArray<string> {
 		return this.auxiliaryInformationInternal;
+	}
+
+	get otherAuxiliaryInformation(): ImmutableArray<string> {
+		return this.otherAuxiliaryInformationInternal;
 	}
 
 	createExponentiationProofService(): ExponentiationProofService {

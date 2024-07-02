@@ -12,7 +12,7 @@
     "build-ts-interface": "npx tsc ./lib/index --outDir ./dist --downlevelIteration --emitDeclarationOnly --declaration --resolveJsonModule --allowSyntheticDefaultImports",
     "build": "npm run -s build-json & npm run -s build-js-wrapper & npm run -s build-ts-interface",
     "eslint": "npx eslint lib/**/*.ts test/**/*.ts",
-    "test": "node --expose-gc ./node_modules/jest/bin/jest.js --coverage --logHeapUsage"
+    "test": "node --expose-gc ./node_modules/jest/bin/jest.js --coverage --logHeapUsage --runInBand"
   },
   "devDependencies": {
     "@rollup/plugin-json": "^6.0.0",

@@ -35,7 +35,7 @@ describe("byteArrayToInteger of", () => {
 	test("byte array with leading 1 to biginteger is positive", () => {
 		const bytes: ImmutableUint8Array = ImmutableUint8Array.from([0x80]);
 		const converted: ImmutableBigInteger = byteArrayToInteger(bytes);
-		expect(converted.compareTo(ImmutableBigInteger.ZERO) > 0).toBe(true);
+		expect(converted.signum() > 0).toBe(true);
 	});
 
 	test("256 byte array representation is 256", () => {

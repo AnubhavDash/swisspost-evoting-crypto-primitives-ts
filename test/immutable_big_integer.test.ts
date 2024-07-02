@@ -165,6 +165,20 @@ test("delegate toByteArray method return same result", () => {
 	expect(expected.every((e, i) => e === actual[i])).toBe(true);
 });
 
+test("shiftLeft returns expected result", () => {
+	const two = ImmutableBigInteger.fromNumber(2);
+	const three = ImmutableBigInteger.fromNumber(3);
+	const twentyfour = ImmutableBigInteger.fromNumber(24);
+
+	const twoPow256: ImmutableBigInteger = ImmutableBigInteger.fromString("115792089237316195423570985008687907853269984665640564039457584007913129639936");
+
+
+	expect(ImmutableBigInteger.ONE.shiftLeft(1).equals(two)).toBe(true);
+	expect(two.shiftLeft(0).equals(two)).toBe(true);
+	expect(three.shiftLeft(3).equals(twentyfour)).toBe(true);
+	expect(ImmutableBigInteger.ONE.shiftLeft(256).equals(twoPow256)).toBe(true);
+});
+
 test("delegate toString method return same result", () => {
 	let mutable: BigInteger = new BigInteger("12", 10);
 	const immutable = ImmutableBigInteger.fromNumber(12);

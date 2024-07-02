@@ -77,6 +77,7 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	 * @return A GroupVector containing {@code elements}.
 	 */
 	public static of<E extends GroupVectorElement<G>, G extends MathematicalGroup<G>>(...elements: E[]): GroupVector<E, G> {
+		checkNotNull(elements);
 		checkArgument(elements.every(e => e != null), "Elements must not contain nulls");
 
 		return GroupVector.from(elements);

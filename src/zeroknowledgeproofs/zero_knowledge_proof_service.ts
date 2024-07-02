@@ -13,18 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {GqGroup} from "../math/gq_group";
+import {ZqGroup} from "../math/zq_group";
+import {GqElement} from "../math/gq_element";
+import {ZqElement} from "../math/zq_element";
+import {GroupVector} from "../group_vector";
+import {HashService} from "../hashing/hash_service";
+import {RandomService} from "../math/random_service";
+import {ImmutableArray} from "../immutable_array";
+import {ExponentiationProof} from "./exponentiation_proof";
+import {PlaintextEqualityProof} from "./plaintext_equality_proof";
 import {ExponentiationProofService} from "./exponentiation_proof_service";
 import {PlaintextEqualityProofService} from "./plaintext_equality_proof_service";
-import {RandomService} from "../math/random_service";
-import {HashService} from "../hashing/hash_service";
-import {ExponentiationProof} from "./exponentiation_proof";
-import {GroupVector} from "../group_vector";
-import {GqGroup} from "../math/gq_group";
-import {ZqElement} from "../math/zq_element";
-import {GqElement} from "../math/gq_element";
 import {ElGamalMultiRecipientCiphertext} from "../elgamal/elgamal_multi_recipient_ciphertext";
-import {ZqGroup} from "../math/zq_group";
-import {PlaintextEqualityProof} from "./plaintext_equality_proof";
 
 export class ZeroKnowledgeProofService {
 
@@ -40,13 +41,13 @@ export class ZeroKnowledgeProofService {
 	}
 
 	public genExponentiationProof(bases: GroupVector<GqElement, GqGroup>, exponent: ZqElement, exponentiations: GroupVector<GqElement, GqGroup>,
-								  auxiliaryInformation: string[]): ExponentiationProof {
+								  auxiliaryInformation: ImmutableArray<string>): ExponentiationProof {
 		return this.exponentiationProofService.genExponentiationProof(bases, exponent, exponentiations, auxiliaryInformation);
 	}
 
 	public genPlaintextEqualityProof(firstCiphertext: ElGamalMultiRecipientCiphertext, secondCiphertext: ElGamalMultiRecipientCiphertext,
 							  firstPublicKey: GqElement, secondPublicKey: GqElement, randomness: GroupVector<ZqElement, ZqGroup>,
-							  auxiliaryInformation: string[]): PlaintextEqualityProof {
+							  auxiliaryInformation: ImmutableArray<string>): PlaintextEqualityProof {
 		return this.plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
 			randomness, auxiliaryInformation);
 	}

@@ -13,22 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupVector} from "../group_vector";
-import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
 import {ZqGroup} from "../math/zq_group";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {RandomService} from "../math/random_service";
-import {HashService} from "../hashing/hash_service";
-import {ElGamalMultiRecipientCiphertext} from "../elgamal/elgamal_multi_recipient_ciphertext";
-import {byteArrayToInteger} from "../conversions";
-import {PlaintextEqualityProof} from "./plaintext_equality_proof";
-import {ImmutableArray} from "../immutable_array";
 import {Hashable} from "../hashing/hashable";
-import {vectorAddition, vectorExponentiation, vectorMultiplication, vectorScalarMultiplication} from "./vector_utils";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {GroupVectorElement} from "../group_vector_element";
+import {GqElement} from "../math/gq_element";
 import {ZqElement} from "../math/zq_element";
+import {GroupVector} from "../group_vector";
+import {HashService} from "../hashing/hash_service";
+import {RandomService} from "../math/random_service";
+import {ImmutableArray} from "../immutable_array";
+import {byteArrayToInteger} from "../conversions";
+import {GroupVectorElement} from "../group_vector_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {PlaintextEqualityProof} from "./plaintext_equality_proof";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ElGamalMultiRecipientCiphertext} from "../elgamal/elgamal_multi_recipient_ciphertext";
+import {vectorAddition, vectorExponentiation, vectorMultiplication, vectorScalarMultiplication} from "./vector_utils";
 
 
 export class PlaintextEqualityProofService {
@@ -100,7 +100,7 @@ export class PlaintextEqualityProofService {
 	 */
 	genPlaintextEqualityProof(firstCiphertext: ElGamalMultiRecipientCiphertext, secondCiphertext: ElGamalMultiRecipientCiphertext,
 							  firstPublicKey: GqElement, secondPublicKey: GqElement, randomness: GroupVector<ZqElement, ZqGroup>,
-							  auxiliaryInformation: string[]): PlaintextEqualityProof {
+							  auxiliaryInformation: ImmutableArray<string>): PlaintextEqualityProof {
 
 		checkNotNull(firstCiphertext);
 		checkNotNull(secondCiphertext);
@@ -134,7 +134,7 @@ export class PlaintextEqualityProofService {
 		const c_1: GqElement = firstCiphertext.get(0);
 		const c_0_prime: GqElement = secondCiphertext.gamma;
 		const c_1_prime: GqElement = secondCiphertext.get(0);
-		const i_aux: ImmutableArray<string> = ImmutableArray.from(auxiliaryInformation);
+		const i_aux: ImmutableArray<string> = auxiliaryInformation;
 
 		// Operation.
 		const b: GroupVector<ZqElement, ZqGroup> = this.randomService.genRandomVector(q, 2);
@@ -178,7 +178,7 @@ export class PlaintextEqualityProofService {
 	 */
 	verifyPlaintextEquality(firstCiphertext: ElGamalMultiRecipientCiphertext, secondCiphertext: ElGamalMultiRecipientCiphertext,
 							firstPublicKey: GqElement, secondPublicKey: GqElement, plaintextEqualityProof: PlaintextEqualityProof,
-							auxiliaryInformation: string[]): boolean {
+							auxiliaryInformation: ImmutableArray<string>): boolean {
 
 		checkNotNull(firstCiphertext);
 		checkNotNull(secondCiphertext);
@@ -213,7 +213,7 @@ export class PlaintextEqualityProofService {
 		const h: GqElement = firstPublicKey;
 		const h_prime: GqElement = secondPublicKey;
 		const ez: PlaintextEqualityProof = plaintextEqualityProof;
-		const i_aux: ImmutableArray<string> = ImmutableArray.from(auxiliaryInformation);
+		const i_aux: ImmutableArray<string> = auxiliaryInformation;
 		const z: GroupVector<ZqElement, ZqGroup> = ez.z;
 		const e: ZqElement = ez.e;
 

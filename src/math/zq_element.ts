@@ -102,7 +102,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 	 */
 	public exponentiate(exponent: ImmutableBigInteger): ZqElement {
 		checkNotNull(exponent);
-		checkArgument(exponent.compareTo(ImmutableBigInteger.ZERO) >= 0, "The exponent must be positive.");
+		checkArgument(exponent.signum() >= 0, "The exponent must be positive.");
 
 		const result: ImmutableBigInteger = BigIntegerOperations.modExponentiate(this.value, exponent, this.group.q);
 		return new ZqElement(result, this.group);

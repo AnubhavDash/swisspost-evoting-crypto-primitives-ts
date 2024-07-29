@@ -121,6 +121,34 @@
                         </configuration>
                     </execution>
                     <execution>
+                        <id>npm install jssha (generate-sources)</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <executable>npm</executable>
+                            <arguments>
+                                <argument>ci</argument>
+                            </arguments>
+                            <workingDirectory>${project.basedir}/vendor/ev-jssha/</workingDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>npm install utf8 (generate-sources)</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <executable>npm</executable>
+                            <arguments>
+                                <argument>ci</argument>
+                            </arguments>
+                            <workingDirectory>${project.basedir}/vendor/ev-utf8/</workingDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>npm run build (compile)</id>
                         <goals>
                             <goal>exec</goal>

@@ -38,6 +38,8 @@
 				<include>vendor/ev-argon2-wasm/dist/**</include>
 				<include>vendor/ev-argon2-wasm/package.json</include>
 				<include>vendor/ev-argon2-wasm/package-lock.json</include>
+				<include>vendor/ev-jssha/**</include>
+				<include>vendor/ev-utf8/**</include>
 			</includes>
 		</fileSet>
 	</fileSets>

@@ -11,22 +11,23 @@
 		"build": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json",
 		"test:crypto-primitives-ts": "jest --coverage --colors --logHeapUsage --testPathIgnorePatterns /vendor/ --runInBand",
 		"test:argon2": "cd vendor/ev-argon2-wasm/ && npm run test",
-		"test": "npm run test:argon2 && npm run test:crypto-primitives-ts",
+		"test:jssha": "cd vendor/ev-jssha/ && npm run test",
+		"test:utf8": "cd vendor/ev-utf8/ && npm run test",
+		"test": "npm run test:argon2 && npm run test:jssha && npm run test:utf8 && npm run test:crypto-primitives-ts",
 		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose"
 	},
 	"author": "Swiss Post",
 	"license": "Apache-2.0",
 	"dependencies": {
 		"ev-argon2-wasm": "file:vendor/ev-argon2-wasm",
-		"jssha": "^3.3.1",
-		"utf8": "^3.0.0",
+		"ev-jssha": "file:vendor/ev-jssha",
+		"ev-utf8": "file:vendor/ev-utf8",
 		"vts": "file:vendor/vts"
 	},
 	"devDependencies": {
 		"@types/estree": "^1.0.5",
 		"@types/jest": "^29.5.12",
 		"@types/node": "^20.12.11",
-		"@types/utf8": "^3.0.3",
 		"jest": "^29.7.0",
 		"js-base64": "^3.7.7",
 		"ts-jest": "^29.1.2",

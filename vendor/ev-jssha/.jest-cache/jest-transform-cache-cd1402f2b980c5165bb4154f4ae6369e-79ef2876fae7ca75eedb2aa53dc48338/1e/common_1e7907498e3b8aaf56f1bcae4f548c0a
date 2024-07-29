@@ -1,0 +1,603 @@
+1125dd2706d15fe3884bd77a4d2c8342
+"use strict";
+
+/* istanbul ignore next */
+function cov_2rjlornpu7() {
+  var path = "/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/test/src/common.ts";
+  var hash = "1f1c6699147a836a6c683ea584d774a6df0b597e";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/test/src/common.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 2,
+          column: 22
+        },
+        end: {
+          line: 4,
+          column: 1
+        }
+      },
+      "1": {
+        start: {
+          line: 3,
+          column: 4
+        },
+        end: {
+          line: 3,
+          column: 62
+        }
+      },
+      "2": {
+        start: {
+          line: 5,
+          column: 0
+        },
+        end: {
+          line: 5,
+          column: 26
+        }
+      },
+      "3": {
+        start: {
+          line: 6,
+          column: 0
+        },
+        end: {
+          line: 6,
+          column: 30
+        }
+      },
+      "4": {
+        start: {
+          line: 7,
+          column: 21
+        },
+        end: {
+          line: 7,
+          column: 64
+        }
+      },
+      "5": {
+        start: {
+          line: 11,
+          column: 4
+        },
+        end: {
+          line: 21,
+          column: 7
+        }
+      },
+      "6": {
+        start: {
+          line: 12,
+          column: 8
+        },
+        end: {
+          line: 20,
+          column: 11
+        }
+      },
+      "7": {
+        start: {
+          line: 13,
+          column: 12
+        },
+        end: {
+          line: 19,
+          column: 15
+        }
+      },
+      "8": {
+        start: {
+          line: 14,
+          column: 16
+        },
+        end: {
+          line: 18,
+          column: 19
+        }
+      },
+      "9": {
+        start: {
+          line: 15,
+          column: 34
+        },
+        end: {
+          line: 15,
+          column: 76
+        }
+      },
+      "10": {
+        start: {
+          line: 16,
+          column: 20
+        },
+        end: {
+          line: 16,
+          column: 53
+        }
+      },
+      "11": {
+        start: {
+          line: 17,
+          column: 20
+        },
+        end: {
+          line: 17,
+          column: 104
+        }
+      },
+      "12": {
+        start: {
+          line: 23,
+          column: 0
+        },
+        end: {
+          line: 23,
+          column: 36
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 2,
+            column: 56
+          },
+          end: {
+            line: 2,
+            column: 57
+          }
+        },
+        loc: {
+          start: {
+            line: 2,
+            column: 71
+          },
+          end: {
+            line: 4,
+            column: 1
+          }
+        },
+        line: 2
+      },
+      "1": {
+        name: "runHashTests",
+        decl: {
+          start: {
+            line: 8,
+            column: 9
+          },
+          end: {
+            line: 8,
+            column: 21
+          }
+        },
+        loc: {
+          start: {
+            line: 10,
+            column: 7
+          },
+          end: {
+            line: 22,
+            column: 1
+          }
+        },
+        line: 10
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 11,
+            column: 66
+          },
+          end: {
+            line: 11,
+            column: 67
+          }
+        },
+        loc: {
+          start: {
+            line: 11,
+            column: 78
+          },
+          end: {
+            line: 21,
+            column: 5
+          }
+        },
+        line: 11
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 12,
+            column: 51
+          },
+          end: {
+            line: 12,
+            column: 52
+          }
+        },
+        loc: {
+          start: {
+            line: 12,
+            column: 67
+          },
+          end: {
+            line: 20,
+            column: 9
+          }
+        },
+        line: 12
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 13,
+            column: 33
+          },
+          end: {
+            line: 13,
+            column: 34
+          }
+        },
+        loc: {
+          start: {
+            line: 13,
+            column: 51
+          },
+          end: {
+            line: 19,
+            column: 13
+          }
+        },
+        line: 13
+      },
+      "5": {
+        name: "(anonymous_5)",
+        decl: {
+          start: {
+            line: 14,
+            column: 30
+          },
+          end: {
+            line: 14,
+            column: 31
+          }
+        },
+        loc: {
+          start: {
+            line: 14,
+            column: 42
+          },
+          end: {
+            line: 18,
+            column: 17
+          }
+        },
+        line: 14
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 2,
+            column: 22
+          },
+          end: {
+            line: 4,
+            column: 1
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 2,
+            column: 23
+          },
+          end: {
+            line: 2,
+            column: 27
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 31
+          },
+          end: {
+            line: 2,
+            column: 51
+          }
+        }, {
+          start: {
+            line: 2,
+            column: 56
+          },
+          end: {
+            line: 4,
+            column: 1
+          }
+        }],
+        line: 2
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 3,
+            column: 11
+          },
+          end: {
+            line: 3,
+            column: 61
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 3,
+            column: 37
+          },
+          end: {
+            line: 3,
+            column: 40
+          }
+        }, {
+          start: {
+            line: 3,
+            column: 43
+          },
+          end: {
+            line: 3,
+            column: 61
+          }
+        }],
+        line: 3
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 3,
+            column: 12
+          },
+          end: {
+            line: 3,
+            column: 33
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 3,
+            column: 12
+          },
+          end: {
+            line: 3,
+            column: 15
+          }
+        }, {
+          start: {
+            line: 3,
+            column: 19
+          },
+          end: {
+            line: 3,
+            column: 33
+          }
+        }],
+        line: 3
+      },
+      "3": {
+        loc: {
+          start: {
+            line: 15,
+            column: 53
+          },
+          end: {
+            line: 15,
+            column: 75
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 15,
+            column: 53
+          },
+          end: {
+            line: 15,
+            column: 70
+          }
+        }, {
+          start: {
+            line: 15,
+            column: 74
+          },
+          end: {
+            line: 15,
+            column: 75
+          }
+        }],
+        line: 15
+      },
+      "4": {
+        loc: {
+          start: {
+            line: 17,
+            column: 56
+          },
+          end: {
+            line: 17,
+            column: 77
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 17,
+            column: 56
+          },
+          end: {
+            line: 17,
+            column: 72
+          }
+        }, {
+          start: {
+            line: 17,
+            column: 76
+          },
+          end: {
+            line: 17,
+            column: 77
+          }
+        }],
+        line: 17
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    b: {
+      "0": [0, 0, 0],
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/test/src/common.ts",
+      mappings: ";;;;;;AAAA,iEAAuC;AAEvC,SAAgB,YAAY,CAC1B,OAEc;AACd,8DAA8D;AAC9D,KAAU;IAEV,QAAQ,CAAC,qBAAc,OAAO,uBAAoB,EAAE;QAClD,yBAAQ,CAAC,OAAO,CAAC,CAAC,OAAO,CAAC,UAAC,IAAI;YAC7B,IAAI,CAAC,OAAO,CAAC,OAAO,CAAC,UAAC,MAAM;gBAC1B,EAAE,CAAC,IAAI,CAAC,IAAI,EAAE;oBACZ,IAAM,OAAO,GAAG,IAAI,KAAK,CAAC,OAAO,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,IAAI,CAAC,CAAC,CAAC;oBAC3D,OAAO,CAAC,MAAM,CAAC,IAAI,CAAC,KAAK,CAAC,KAAK,CAAC,CAAC;oBACjC,MAAM,CAAC,OAAO,CAAC,OAAO,CAAC,EAAE,SAAS,EAAE,MAAM,CAAC,SAAS,IAAI,CAAC,EAAE,CAAC,CAAC,CAAC,OAAO,CAAC,MAAM,CAAC,KAAK,CAAC,CAAC;gBACtF,CAAC,CAAC,CAAC;YACL,CAAC,CAAC,CAAC;QACL,CAAC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;AACL,CAAC;AAlBD,oCAkBC",
+      names: [],
+      sources: ["/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/test/src/common.ts"],
+      sourcesContent: ["import hashData from \"../hash_data.js\";\n\nexport function runHashTests(\n  variant:\n    | \"SHA3-256\"\n    | \"SHAKE256\",\n  // eslint-disable-next-line @typescript-eslint/no-explicit-any\n  jsSHA: any\n): void {\n  describe(`Test jsSHA(${variant}) Using NIST Tests`, () => {\n    hashData[variant].forEach((test) => {\n      test.outputs.forEach((output) => {\n        it(test.name, () => {\n          const hashObj = new jsSHA(variant, test.input.rounds || 1);\n          hashObj.update(test.input.value);\n          expect(hashObj.getHash({ outputLen: output.outputLen || 8 })).toEqual(output.value);\n        });\n      });\n    });\n  });\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "1f1c6699147a836a6c683ea584d774a6df0b597e"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_2rjlornpu7 = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_2rjlornpu7();
+var __importDefault =
+/* istanbul ignore next */
+(cov_2rjlornpu7().s[0]++,
+/* istanbul ignore next */
+(cov_2rjlornpu7().b[0][0]++, this) &&
+/* istanbul ignore next */
+(cov_2rjlornpu7().b[0][1]++, this.__importDefault) ||
+/* istanbul ignore next */
+(cov_2rjlornpu7().b[0][2]++, function (mod) {
+  /* istanbul ignore next */
+  cov_2rjlornpu7().f[0]++;
+  cov_2rjlornpu7().s[1]++;
+  return (
+    /* istanbul ignore next */
+    (cov_2rjlornpu7().b[2][0]++, mod) &&
+    /* istanbul ignore next */
+    (cov_2rjlornpu7().b[2][1]++, mod.__esModule) ?
+    /* istanbul ignore next */
+    (cov_2rjlornpu7().b[1][0]++, mod) :
+    /* istanbul ignore next */
+    (cov_2rjlornpu7().b[1][1]++, {
+      "default": mod
+    })
+  );
+}));
+/* istanbul ignore next */
+cov_2rjlornpu7().s[2]++;
+exports.__esModule = true;
+/* istanbul ignore next */
+cov_2rjlornpu7().s[3]++;
+exports.runHashTests = void 0;
+var hash_data_js_1 =
+/* istanbul ignore next */
+(cov_2rjlornpu7().s[4]++, __importDefault(require("../hash_data.js")));
+function runHashTests(variant,
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+jsSHA) {
+  /* istanbul ignore next */
+  cov_2rjlornpu7().f[1]++;
+  cov_2rjlornpu7().s[5]++;
+  describe("Test jsSHA(".concat(variant, ") Using NIST Tests"), function () {
+    /* istanbul ignore next */
+    cov_2rjlornpu7().f[2]++;
+    cov_2rjlornpu7().s[6]++;
+    hash_data_js_1["default"][variant].forEach(function (test) {
+      /* istanbul ignore next */
+      cov_2rjlornpu7().f[3]++;
+      cov_2rjlornpu7().s[7]++;
+      test.outputs.forEach(function (output) {
+        /* istanbul ignore next */
+        cov_2rjlornpu7().f[4]++;
+        cov_2rjlornpu7().s[8]++;
+        it(test.name, function () {
+          /* istanbul ignore next */
+          cov_2rjlornpu7().f[5]++;
+          var hashObj =
+          /* istanbul ignore next */
+          (cov_2rjlornpu7().s[9]++, new jsSHA(variant,
+          /* istanbul ignore next */
+          (cov_2rjlornpu7().b[3][0]++, test.input.rounds) ||
+          /* istanbul ignore next */
+          (cov_2rjlornpu7().b[3][1]++, 1)));
+          /* istanbul ignore next */
+          cov_2rjlornpu7().s[10]++;
+          hashObj.update(test.input.value);
+          /* istanbul ignore next */
+          cov_2rjlornpu7().s[11]++;
+          expect(hashObj.getHash({
+            outputLen:
+            /* istanbul ignore next */
+            (cov_2rjlornpu7().b[4][0]++, output.outputLen) ||
+            /* istanbul ignore next */
+            (cov_2rjlornpu7().b[4][1]++, 8)
+          })).toEqual(output.value);
+        });
+      });
+    });
+  });
+}
+/* istanbul ignore next */
+cov_2rjlornpu7().s[12]++;
+exports.runHashTests = runHashTests;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJoYXNoX2RhdGFfanNfMSIsImNvdl8ycmpsb3JucHU3IiwicyIsIl9faW1wb3J0RGVmYXVsdCIsInJlcXVpcmUiLCJydW5IYXNoVGVzdHMiLCJ2YXJpYW50IiwianNTSEEiLCJmIiwiZGVzY3JpYmUiLCJjb25jYXQiLCJmb3JFYWNoIiwidGVzdCIsIm91dHB1dHMiLCJvdXRwdXQiLCJpdCIsIm5hbWUiLCJoYXNoT2JqIiwiYiIsImlucHV0Iiwicm91bmRzIiwidXBkYXRlIiwidmFsdWUiLCJleHBlY3QiLCJnZXRIYXNoIiwib3V0cHV0TGVuIiwidG9FcXVhbCIsImV4cG9ydHMiXSwic291cmNlcyI6WyIvb3B0L2plbmtpbnMvd29ya3NwYWNlL2Utdm90aW5nL2NyeXB0by1wcmltaXRpdmVzLXRzX3JlbGVhc2UvdmVuZG9yL2V2LWpzc2hhL3Rlc3Qvc3JjL2NvbW1vbi50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgaGFzaERhdGEgZnJvbSBcIi4uL2hhc2hfZGF0YS5qc1wiO1xuXG5leHBvcnQgZnVuY3Rpb24gcnVuSGFzaFRlc3RzKFxuICB2YXJpYW50OlxuICAgIHwgXCJTSEEzLTI1NlwiXG4gICAgfCBcIlNIQUtFMjU2XCIsXG4gIC8vIGVzbGludC1kaXNhYmxlLW5leHQtbGluZSBAdHlwZXNjcmlwdC1lc2xpbnQvbm8tZXhwbGljaXQtYW55XG4gIGpzU0hBOiBhbnlcbik6IHZvaWQge1xuICBkZXNjcmliZShgVGVzdCBqc1NIQSgke3ZhcmlhbnR9KSBVc2luZyBOSVNUIFRlc3RzYCwgKCkgPT4ge1xuICAgIGhhc2hEYXRhW3ZhcmlhbnRdLmZvckVhY2goKHRlc3QpID0+IHtcbiAgICAgIHRlc3Qub3V0cHV0cy5mb3JFYWNoKChvdXRwdXQpID0+IHtcbiAgICAgICAgaXQodGVzdC5uYW1lLCAoKSA9PiB7XG4gICAgICAgICAgY29uc3QgaGFzaE9iaiA9IG5ldyBqc1NIQSh2YXJpYW50LCB0ZXN0LmlucHV0LnJvdW5kcyB8fCAxKTtcbiAgICAgICAgICBoYXNoT2JqLnVwZGF0ZSh0ZXN0LmlucHV0LnZhbHVlKTtcbiAgICAgICAgICBleHBlY3QoaGFzaE9iai5nZXRIYXNoKHsgb3V0cHV0TGVuOiBvdXRwdXQub3V0cHV0TGVuIHx8IDggfSkpLnRvRXF1YWwob3V0cHV0LnZhbHVlKTtcbiAgICAgICAgfSk7XG4gICAgICB9KTtcbiAgICB9KTtcbiAgfSk7XG59XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQSxJQUFBQSxjQUFBO0FBQUE7QUFBQSxDQUFBQyxjQUFBLEdBQUFDLENBQUEsT0FBQUMsZUFBQSxDQUFBQyxPQUFBO0FBRUEsU0FBZ0JDLFlBQVlBLENBQzFCQyxPQUVjO0FBQ2Q7QUFDQUMsS0FBVTtFQUFBO0VBQUFOLGNBQUEsR0FBQU8sQ0FBQTtFQUFBUCxjQUFBLEdBQUFDLENBQUE7RUFFVk8sUUFBUSxDQUFDLGNBQUFDLE1BQUEsQ0FBY0osT0FBTyx1QkFBb0IsRUFBRTtJQUFBO0lBQUFMLGNBQUEsR0FBQU8sQ0FBQTtJQUFBUCxjQUFBLEdBQUFDLENBQUE7SUFDbERGLGNBQUEsV0FBUSxDQUFDTSxPQUFPLENBQUMsQ0FBQ0ssT0FBTyxDQUFDLFVBQUNDLElBQUk7TUFBQTtNQUFBWCxjQUFBLEdBQUFPLENBQUE7TUFBQVAsY0FBQSxHQUFBQyxDQUFBO01BQzdCVSxJQUFJLENBQUNDLE9BQU8sQ0FBQ0YsT0FBTyxDQUFDLFVBQUNHLE1BQU07UUFBQTtRQUFBYixjQUFBLEdBQUFPLENBQUE7UUFBQVAsY0FBQSxHQUFBQyxDQUFBO1FBQzFCYSxFQUFFLENBQUNILElBQUksQ0FBQ0ksSUFBSSxFQUFFO1VBQUE7VUFBQWYsY0FBQSxHQUFBTyxDQUFBO1VBQ1osSUFBTVMsT0FBTztVQUFBO1VBQUEsQ0FBQWhCLGNBQUEsR0FBQUMsQ0FBQSxPQUFHLElBQUlLLEtBQUssQ0FBQ0QsT0FBTztVQUFFO1VBQUEsQ0FBQUwsY0FBQSxHQUFBaUIsQ0FBQSxVQUFBTixJQUFJLENBQUNPLEtBQUssQ0FBQ0MsTUFBTTtVQUFBO1VBQUEsQ0FBQW5CLGNBQUEsR0FBQWlCLENBQUEsVUFBSSxDQUFDLEVBQUM7VUFBQztVQUFBakIsY0FBQSxHQUFBQyxDQUFBO1VBQzNEZSxPQUFPLENBQUNJLE1BQU0sQ0FBQ1QsSUFBSSxDQUFDTyxLQUFLLENBQUNHLEtBQUssQ0FBQztVQUFDO1VBQUFyQixjQUFBLEdBQUFDLENBQUE7VUFDakNxQixNQUFNLENBQUNOLE9BQU8sQ0FBQ08sT0FBTyxDQUFDO1lBQUVDLFNBQVM7WUFBRTtZQUFBLENBQUF4QixjQUFBLEdBQUFpQixDQUFBLFVBQUFKLE1BQU0sQ0FBQ1csU0FBUztZQUFBO1lBQUEsQ0FBQXhCLGNBQUEsR0FBQWlCLENBQUEsVUFBSSxDQUFDO1VBQUEsQ0FBRSxDQUFDLENBQUMsQ0FBQ1EsT0FBTyxDQUFDWixNQUFNLENBQUNRLEtBQUssQ0FBQztRQUNyRixDQUFDLENBQUM7TUFDSixDQUFDLENBQUM7SUFDSixDQUFDLENBQUM7RUFDSixDQUFDLENBQUM7QUFDSjtBQUFDO0FBQUFyQixjQUFBLEdBQUFDLENBQUE7QUFsQkR5QixPQUFBLENBQUF0QixZQUFBLEdBQUFBLFlBQUEiLCJpZ25vcmVMaXN0IjpbXX0=

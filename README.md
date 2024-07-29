@@ -59,5 +59,7 @@ This software uses the Verificatum TypeScript Big Integer library, https://githu
 and made publicly available by Verificatum AB with the financial support of Swiss Post under MIT License. We want to thank Douglas Wikström for his
 kind support.
 
-Moreover, we use the hash-WASM library, a fast hash function library for browsers and Node.js (https://github.com/Daninet/hash-wasm), 
-implemented by Dani Biró and Nicholas Sherlock.
+Moreover, we use the the following libraries:
+- hash-WASM, a fast hash function library for browsers and Node.js (https://github.com/Daninet/hash-wasm), implemented by Dani Biró and Nicholas Sherlock.
+- jsSHA, an implementation of the Secure Hash Standard family (https://github.com/Caligatio/jsSHA), implemented by Brian Turek.
+- utf8, an implementation of the UTF8 standard in javascript (https://github.com/mathiasbynens/utf8.js), implemented by Mathias Bynens.

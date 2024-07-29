@@ -16,7 +16,7 @@
 import {checkArgument, checkNotNull} from "./validation/preconditions";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {ImmutableBigInteger} from "./immutable_big_integer";
-import * as UTF8 from "utf8";
+import * as UTF8 from "ev-utf8";
 import {IllegalArgumentError} from "./error/illegal_argument_error";
 
 /**

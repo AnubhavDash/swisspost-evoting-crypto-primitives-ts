@@ -20,7 +20,7 @@
 
     <groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
     <artifactId>crypto-primitives-ts</artifactId>
-    <version>1.5.0.0-b4</version>
+    <version>1.5.0.0-b5</version>
     <packaging>pom</packaging>
     <name>Crypto Primitives (Typescript library)</name>
 
@@ -118,6 +118,34 @@
                                 <argument>ci</argument>
                             </arguments>
                             <workingDirectory>${project.basedir}/vendor/ev-argon2-wasm/</workingDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>npm install jssha (generate-sources)</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <executable>npm</executable>
+                            <arguments>
+                                <argument>ci</argument>
+                            </arguments>
+                            <workingDirectory>${project.basedir}/vendor/ev-jssha/</workingDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>npm install utf8 (generate-sources)</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <executable>npm</executable>
+                            <arguments>
+                                <argument>ci</argument>
+                            </arguments>
+                            <workingDirectory>${project.basedir}/vendor/ev-utf8/</workingDirectory>
                         </configuration>
                     </execution>
                     <execution>

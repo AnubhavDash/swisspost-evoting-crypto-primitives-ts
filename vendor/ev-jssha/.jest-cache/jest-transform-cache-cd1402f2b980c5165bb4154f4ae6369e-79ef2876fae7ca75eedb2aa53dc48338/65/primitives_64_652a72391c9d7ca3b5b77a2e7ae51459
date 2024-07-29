@@ -1,0 +1,569 @@
+1d7a98d1efeedc11d6fccc2e4435d702
+"use strict";
+
+/*
+ * Note 1: All the functions in this file guarantee only that the bottom 32-bits of the returned Int_64 are correct.
+ * JavaScript is flakey when it comes to bit operations and a '1' in the highest order bit of a 32-bit number causes
+ * it to be interpreted as a negative number per two's complement.
+ *
+ * Note 2: Per the ECMAScript spec, all JavaScript operations mask the shift amount by 0x1F.  This results in weird
+ * cases like 1 << 32 == 1 and 1 << 33 === 1 << 1 === 2
+ */
+/* istanbul ignore next */
+function cov_1eljgwgp3t() {
+  var path = "/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/src/primitives_64.ts";
+  var hash = "bc4b43a47f19a7f55d6b953dbf8fa5d9d237a24e";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/src/primitives_64.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 10,
+          column: 0
+        },
+        end: {
+          line: 10,
+          column: 26
+        }
+      },
+      "1": {
+        start: {
+          line: 11,
+          column: 0
+        },
+        end: {
+          line: 11,
+          column: 80
+        }
+      },
+      "2": {
+        start: {
+          line: 15,
+          column: 28
+        },
+        end: {
+          line: 21,
+          column: 3
+        }
+      },
+      "3": {
+        start: {
+          line: 17,
+          column: 8
+        },
+        end: {
+          line: 17,
+          column: 34
+        }
+      },
+      "4": {
+        start: {
+          line: 18,
+          column: 8
+        },
+        end: {
+          line: 18,
+          column: 33
+        }
+      },
+      "5": {
+        start: {
+          line: 20,
+          column: 4
+        },
+        end: {
+          line: 20,
+          column: 18
+        }
+      },
+      "6": {
+        start: {
+          line: 22,
+          column: 0
+        },
+        end: {
+          line: 22,
+          column: 24
+        }
+      },
+      "7": {
+        start: {
+          line: 34,
+          column: 4
+        },
+        end: {
+          line: 44,
+          column: 5
+        }
+      },
+      "8": {
+        start: {
+          line: 35,
+          column: 8
+        },
+        end: {
+          line: 35,
+          column: 21
+        }
+      },
+      "9": {
+        start: {
+          line: 36,
+          column: 8
+        },
+        end: {
+          line: 36,
+          column: 112
+        }
+      },
+      "10": {
+        start: {
+          line: 38,
+          column: 9
+        },
+        end: {
+          line: 44,
+          column: 5
+        }
+      },
+      "11": {
+        start: {
+          line: 39,
+          column: 8
+        },
+        end: {
+          line: 39,
+          column: 21
+        }
+      },
+      "12": {
+        start: {
+          line: 40,
+          column: 8
+        },
+        end: {
+          line: 40,
+          column: 112
+        }
+      },
+      "13": {
+        start: {
+          line: 43,
+          column: 8
+        },
+        end: {
+          line: 43,
+          column: 17
+        }
+      },
+      "14": {
+        start: {
+          line: 46,
+          column: 0
+        },
+        end: {
+          line: 46,
+          column: 26
+        }
+      },
+      "15": {
+        start: {
+          line: 55,
+          column: 4
+        },
+        end: {
+          line: 55,
+          column: 74
+        }
+      },
+      "16": {
+        start: {
+          line: 57,
+          column: 0
+        },
+        end: {
+          line: 57,
+          column: 28
+        }
+      },
+      "17": {
+        start: {
+          line: 69,
+          column: 4
+        },
+        end: {
+          line: 69,
+          column: 155
+        }
+      },
+      "18": {
+        start: {
+          line: 71,
+          column: 0
+        },
+        end: {
+          line: 71,
+          column: 28
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 15,
+            column: 28
+          },
+          end: {
+            line: 15,
+            column: 29
+          }
+        },
+        loc: {
+          start: {
+            line: 15,
+            column: 40
+          },
+          end: {
+            line: 21,
+            column: 1
+          }
+        },
+        line: 15
+      },
+      "1": {
+        name: "Int_64",
+        decl: {
+          start: {
+            line: 16,
+            column: 13
+          },
+          end: {
+            line: 16,
+            column: 19
+          }
+        },
+        loc: {
+          start: {
+            line: 16,
+            column: 40
+          },
+          end: {
+            line: 19,
+            column: 5
+          }
+        },
+        line: 16
+      },
+      "2": {
+        name: "rotl_64",
+        decl: {
+          start: {
+            line: 32,
+            column: 9
+          },
+          end: {
+            line: 32,
+            column: 16
+          }
+        },
+        loc: {
+          start: {
+            line: 32,
+            column: 23
+          },
+          end: {
+            line: 45,
+            column: 1
+          }
+        },
+        line: 32
+      },
+      "3": {
+        name: "xor_64_2",
+        decl: {
+          start: {
+            line: 54,
+            column: 9
+          },
+          end: {
+            line: 54,
+            column: 17
+          }
+        },
+        loc: {
+          start: {
+            line: 54,
+            column: 24
+          },
+          end: {
+            line: 56,
+            column: 1
+          }
+        },
+        line: 54
+      },
+      "4": {
+        name: "xor_64_5",
+        decl: {
+          start: {
+            line: 68,
+            column: 9
+          },
+          end: {
+            line: 68,
+            column: 17
+          }
+        },
+        loc: {
+          start: {
+            line: 68,
+            column: 33
+          },
+          end: {
+            line: 70,
+            column: 1
+          }
+        },
+        line: 68
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 34,
+            column: 4
+          },
+          end: {
+            line: 44,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 34,
+            column: 4
+          },
+          end: {
+            line: 44,
+            column: 5
+          }
+        }, {
+          start: {
+            line: 38,
+            column: 9
+          },
+          end: {
+            line: 44,
+            column: 5
+          }
+        }],
+        line: 34
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 38,
+            column: 9
+          },
+          end: {
+            line: 44,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 38,
+            column: 9
+          },
+          end: {
+            line: 44,
+            column: 5
+          }
+        }, {
+          start: {
+            line: 42,
+            column: 9
+          },
+          end: {
+            line: 44,
+            column: 5
+          }
+        }],
+        line: 38
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    b: {
+      "0": [0, 0],
+      "1": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/src/primitives_64.ts",
+      mappings: ";AAAA;;;;;;;GAOG;;;AAEH;;GAEG;AACH;IAOE,gBAAY,QAAgB,EAAE,QAAgB;QAC5C,IAAI,CAAC,SAAS,GAAG,QAAQ,CAAC;QAC1B,IAAI,CAAC,QAAQ,GAAG,QAAQ,CAAC;IAC3B,CAAC;IACH,aAAC;AAAD,CAAC,AAXD,IAWC;AAXY,wBAAM;AAanB;;;;;;;;GAQG;AACH,SAAgB,OAAO,CAAC,CAAS,EAAE,CAAS;IAC1C,IAAI,GAAG,CAAC;IACR,IAAI,CAAC,GAAG,EAAE,EAAE,CAAC;QACX,GAAG,GAAG,EAAE,GAAG,CAAC,CAAC;QACb,OAAO,IAAI,MAAM,CAAC,CAAC,CAAC,CAAC,QAAQ,IAAI,CAAC,CAAC,GAAG,CAAC,CAAC,CAAC,SAAS,KAAK,GAAG,CAAC,EAAE,CAAC,CAAC,CAAC,SAAS,IAAI,CAAC,CAAC,GAAG,CAAC,CAAC,CAAC,QAAQ,KAAK,GAAG,CAAC,CAAC,CAAC;IAC1G,CAAC;SAAM,IAAI,CAAC,KAAK,CAAC,EAAE,CAAC;QACnB,GAAG,GAAG,EAAE,GAAG,CAAC,CAAC;QACb,OAAO,IAAI,MAAM,CAAC,CAAC,CAAC,CAAC,SAAS,IAAI,CAAC,CAAC,GAAG,CAAC,CAAC,CAAC,QAAQ,KAAK,GAAG,CAAC,EAAE,CAAC,CAAC,CAAC,QAAQ,IAAI,CAAC,CAAC,GAAG,CAAC,CAAC,CAAC,SAAS,KAAK,GAAG,CAAC,CAAC,CAAC;IAC1G,CAAC;SAAM,CAAC;QACN,OAAO,CAAC,CAAC;IACX,CAAC;AACH,CAAC;AAXD,0BAWC;AAED;;;;;;GAMG;AACH,SAAgB,QAAQ,CAAC,CAAS,EAAE,CAAS;IAC3C,OAAO,IAAI,MAAM,CAAC,CAAC,CAAC,SAAS,GAAG,CAAC,CAAC,SAAS,EAAE,CAAC,CAAC,QAAQ,GAAG,CAAC,CAAC,QAAQ,CAAC,CAAC;AACxE,CAAC;AAFD,4BAEC;AAED;;;;;;;;;GASG;AACH,SAAgB,QAAQ,CAAC,CAAS,EAAE,CAAS,EAAE,CAAS,EAAE,CAAS,EAAE,CAAS;IAC5E,OAAO,IAAI,MAAM,CACf,CAAC,CAAC,SAAS,GAAG,CAAC,CAAC,SAAS,GAAG,CAAC,CAAC,SAAS,GAAG,CAAC,CAAC,SAAS,GAAG,CAAC,CAAC,SAAS,EACnE,CAAC,CAAC,QAAQ,GAAG,CAAC,CAAC,QAAQ,GAAG,CAAC,CAAC,QAAQ,GAAG,CAAC,CAAC,QAAQ,GAAG,CAAC,CAAC,QAAQ,CAC/D,CAAC;AACJ,CAAC;AALD,4BAKC",
+      names: [],
+      sources: ["/opt/jenkins/workspace/e-voting/crypto-primitives-ts_release/vendor/ev-jssha/src/primitives_64.ts"],
+      sourcesContent: ["/*\n * Note 1: All the functions in this file guarantee only that the bottom 32-bits of the returned Int_64 are correct.\n * JavaScript is flakey when it comes to bit operations and a '1' in the highest order bit of a 32-bit number causes\n * it to be interpreted as a negative number per two's complement.\n *\n * Note 2: Per the ECMAScript spec, all JavaScript operations mask the shift amount by 0x1F.  This results in weird\n * cases like 1 << 32 == 1 and 1 << 33 === 1 << 1 === 2\n */\n\n/**\n * Int_64 is an object for 2 32-bit numbers emulating a 64-bit number.\n */\nexport class Int_64 {\n  /**\n   * @param msint_32 The most significant 32-bits of a 64-bit number.\n   * @param lsint_32 The least significant 32-bits of a 64-bit number.\n   */\n  readonly highOrder: number;\n  readonly lowOrder: number;\n  constructor(msint_32: number, lsint_32: number) {\n    this.highOrder = msint_32;\n    this.lowOrder = lsint_32;\n  }\n}\n\n/**\n * The 64-bit implementation of circular rotate left.\n *\n * This does not work for n >= 64 or n == 32 but those are never done.\n *\n * @param x The 64-bit integer argument.\n * @param n The number of bits to shift.\n * @returns `x` shifted left circularly by `n` bits.\n */\nexport function rotl_64(x: Int_64, n: number): Int_64 {\n  let tmp;\n  if (n > 32) {\n    tmp = 64 - n;\n    return new Int_64((x.lowOrder << n) | (x.highOrder >>> tmp), (x.highOrder << n) | (x.lowOrder >>> tmp));\n  } else if (0 !== n) {\n    tmp = 32 - n;\n    return new Int_64((x.highOrder << n) | (x.lowOrder >>> tmp), (x.lowOrder << n) | (x.highOrder >>> tmp));\n  } else {\n    return x;\n  }\n}\n\n/**\n * XORs two given arguments.\n *\n * @param a The first argument to be XORed.\n * @param b The second argument to be XORed.\n * @returns The The XOR `a` and `b`\n */\nexport function xor_64_2(a: Int_64, b: Int_64): Int_64 {\n  return new Int_64(a.highOrder ^ b.highOrder, a.lowOrder ^ b.lowOrder);\n}\n\n/**\n * XORs five given arguments.\n *\n * @param a The first argument to be XORed.\n * @param b The second argument to be XORed.\n * @param c The third argument to be XORed.\n * @param d The fourth argument to be XORed.\n * @param e The fifth argument to be XORed.\n * @returns The XOR of `a`, `b`, `c`, `d`, and `e`.\n */\nexport function xor_64_5(a: Int_64, b: Int_64, c: Int_64, d: Int_64, e: Int_64): Int_64 {\n  return new Int_64(\n    a.highOrder ^ b.highOrder ^ c.highOrder ^ d.highOrder ^ e.highOrder,\n    a.lowOrder ^ b.lowOrder ^ c.lowOrder ^ d.lowOrder ^ e.lowOrder\n  );\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "bc4b43a47f19a7f55d6b953dbf8fa5d9d237a24e"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_1eljgwgp3t = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_1eljgwgp3t();
+cov_1eljgwgp3t().s[0]++;
+exports.__esModule = true;
+/* istanbul ignore next */
+cov_1eljgwgp3t().s[1]++;
+exports.xor_64_5 = exports.xor_64_2 = exports.rotl_64 = exports.Int_64 = void 0;
+/**
+ * Int_64 is an object for 2 32-bit numbers emulating a 64-bit number.
+ */
+var Int_64 =
+/* istanbul ignore next */
+( /** @class */cov_1eljgwgp3t().s[2]++, function () {
+  /* istanbul ignore next */
+  cov_1eljgwgp3t().f[0]++;
+  function Int_64(msint_32, lsint_32) {
+    /* istanbul ignore next */
+    cov_1eljgwgp3t().f[1]++;
+    cov_1eljgwgp3t().s[3]++;
+    this.highOrder = msint_32;
+    /* istanbul ignore next */
+    cov_1eljgwgp3t().s[4]++;
+    this.lowOrder = lsint_32;
+  }
+  /* istanbul ignore next */
+  cov_1eljgwgp3t().s[5]++;
+  return Int_64;
+}());
+/* istanbul ignore next */
+cov_1eljgwgp3t().s[6]++;
+exports.Int_64 = Int_64;
+/**
+ * The 64-bit implementation of circular rotate left.
+ *
+ * This does not work for n >= 64 or n == 32 but those are never done.
+ *
+ * @param x The 64-bit integer argument.
+ * @param n The number of bits to shift.
+ * @returns `x` shifted left circularly by `n` bits.
+ */
+function rotl_64(x, n) {
+  /* istanbul ignore next */
+  cov_1eljgwgp3t().f[2]++;
+  var tmp;
+  /* istanbul ignore next */
+  cov_1eljgwgp3t().s[7]++;
+  if (n > 32) {
+    /* istanbul ignore next */
+    cov_1eljgwgp3t().b[0][0]++;
+    cov_1eljgwgp3t().s[8]++;
+    tmp = 64 - n;
+    /* istanbul ignore next */
+    cov_1eljgwgp3t().s[9]++;
+    return new Int_64(x.lowOrder << n | x.highOrder >>> tmp, x.highOrder << n | x.lowOrder >>> tmp);
+  } else {
+    /* istanbul ignore next */
+    cov_1eljgwgp3t().b[0][1]++;
+    cov_1eljgwgp3t().s[10]++;
+    if (0 !== n) {
+      /* istanbul ignore next */
+      cov_1eljgwgp3t().b[1][0]++;
+      cov_1eljgwgp3t().s[11]++;
+      tmp = 32 - n;
+      /* istanbul ignore next */
+      cov_1eljgwgp3t().s[12]++;
+      return new Int_64(x.highOrder << n | x.lowOrder >>> tmp, x.lowOrder << n | x.highOrder >>> tmp);
+    } else {
+      /* istanbul ignore next */
+      cov_1eljgwgp3t().b[1][1]++;
+      cov_1eljgwgp3t().s[13]++;
+      return x;
+    }
+  }
+}
+/* istanbul ignore next */
+cov_1eljgwgp3t().s[14]++;
+exports.rotl_64 = rotl_64;
+/**
+ * XORs two given arguments.
+ *
+ * @param a The first argument to be XORed.
+ * @param b The second argument to be XORed.
+ * @returns The The XOR `a` and `b`
+ */
+function xor_64_2(a, b) {
+  /* istanbul ignore next */
+  cov_1eljgwgp3t().f[3]++;
+  cov_1eljgwgp3t().s[15]++;
+  return new Int_64(a.highOrder ^ b.highOrder, a.lowOrder ^ b.lowOrder);
+}
+/* istanbul ignore next */
+cov_1eljgwgp3t().s[16]++;
+exports.xor_64_2 = xor_64_2;
+/**
+ * XORs five given arguments.
+ *
+ * @param a The first argument to be XORed.
+ * @param b The second argument to be XORed.
+ * @param c The third argument to be XORed.
+ * @param d The fourth argument to be XORed.
+ * @param e The fifth argument to be XORed.
+ * @returns The XOR of `a`, `b`, `c`, `d`, and `e`.
+ */
+function xor_64_5(a, b, c, d, e) {
+  /* istanbul ignore next */
+  cov_1eljgwgp3t().f[4]++;
+  cov_1eljgwgp3t().s[17]++;
+  return new Int_64(a.highOrder ^ b.highOrder ^ c.highOrder ^ d.highOrder ^ e.highOrder, a.lowOrder ^ b.lowOrder ^ c.lowOrder ^ d.lowOrder ^ e.lowOrder);
+}
+/* istanbul ignore next */
+cov_1eljgwgp3t().s[18]++;
+exports.xor_64_5 = xor_64_5;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMWVsamd3Z3AzdCIsInBhdGgiLCJoYXNoIiwiZ2xvYmFsIiwiRnVuY3Rpb24iLCJnY3YiLCJjb3ZlcmFnZURhdGEiLCJzdGF0ZW1lbnRNYXAiLCJzdGFydCIsImxpbmUiLCJjb2x1bW4iLCJlbmQiLCJmbk1hcCIsIm5hbWUiLCJkZWNsIiwibG9jIiwiYnJhbmNoTWFwIiwidHlwZSIsImxvY2F0aW9ucyIsInMiLCJmIiwiYiIsImlucHV0U291cmNlTWFwIiwiZmlsZSIsIm1hcHBpbmdzIiwibmFtZXMiLCJzb3VyY2VzIiwic291cmNlc0NvbnRlbnQiLCJ2ZXJzaW9uIiwiX2NvdmVyYWdlU2NoZW1hIiwiY292ZXJhZ2UiLCJhY3R1YWxDb3ZlcmFnZSIsIkludF82NCIsIm1zaW50XzMyIiwibHNpbnRfMzIiLCJoaWdoT3JkZXIiLCJsb3dPcmRlciIsImV4cG9ydHMiLCJyb3RsXzY0IiwieCIsIm4iLCJ0bXAiLCJ4b3JfNjRfMiIsImEiLCJ4b3JfNjRfNSIsImMiLCJkIiwiZSJdLCJzb3VyY2VzIjpbIi9vcHQvamVua2lucy93b3Jrc3BhY2UvZS12b3RpbmcvY3J5cHRvLXByaW1pdGl2ZXMtdHNfcmVsZWFzZS92ZW5kb3IvZXYtanNzaGEvc3JjL3ByaW1pdGl2ZXNfNjQudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIE5vdGUgMTogQWxsIHRoZSBmdW5jdGlvbnMgaW4gdGhpcyBmaWxlIGd1YXJhbnRlZSBvbmx5IHRoYXQgdGhlIGJvdHRvbSAzMi1iaXRzIG9mIHRoZSByZXR1cm5lZCBJbnRfNjQgYXJlIGNvcnJlY3QuXG4gKiBKYXZhU2NyaXB0IGlzIGZsYWtleSB3aGVuIGl0IGNvbWVzIHRvIGJpdCBvcGVyYXRpb25zIGFuZCBhICcxJyBpbiB0aGUgaGlnaGVzdCBvcmRlciBiaXQgb2YgYSAzMi1iaXQgbnVtYmVyIGNhdXNlc1xuICogaXQgdG8gYmUgaW50ZXJwcmV0ZWQgYXMgYSBuZWdhdGl2ZSBudW1iZXIgcGVyIHR3bydzIGNvbXBsZW1lbnQuXG4gKlxuICogTm90ZSAyOiBQZXIgdGhlIEVDTUFTY3JpcHQgc3BlYywgYWxsIEphdmFTY3JpcHQgb3BlcmF0aW9ucyBtYXNrIHRoZSBzaGlmdCBhbW91bnQgYnkgMHgxRi4gIFRoaXMgcmVzdWx0cyBpbiB3ZWlyZFxuICogY2FzZXMgbGlrZSAxIDw8IDMyID09IDEgYW5kIDEgPDwgMzMgPT09IDEgPDwgMSA9PT0gMlxuICovXG5cbi8qKlxuICogSW50XzY0IGlzIGFuIG9iamVjdCBmb3IgMiAzMi1iaXQgbnVtYmVycyBlbXVsYXRpbmcgYSA2NC1iaXQgbnVtYmVyLlxuICovXG5leHBvcnQgY2xhc3MgSW50XzY0IHtcbiAgLyoqXG4gICAqIEBwYXJhbSBtc2ludF8zMiBUaGUgbW9zdCBzaWduaWZpY2FudCAzMi1iaXRzIG9mIGEgNjQtYml0IG51bWJlci5cbiAgICogQHBhcmFtIGxzaW50XzMyIFRoZSBsZWFzdCBzaWduaWZpY2FudCAzMi1iaXRzIG9mIGEgNjQtYml0IG51bWJlci5cbiAgICovXG4gIHJlYWRvbmx5IGhpZ2hPcmRlcjogbnVtYmVyO1xuICByZWFkb25seSBsb3dPcmRlcjogbnVtYmVyO1xuICBjb25zdHJ1Y3Rvcihtc2ludF8zMjogbnVtYmVyLCBsc2ludF8zMjogbnVtYmVyKSB7XG4gICAgdGhpcy5oaWdoT3JkZXIgPSBtc2ludF8zMjtcbiAgICB0aGlzLmxvd09yZGVyID0gbHNpbnRfMzI7XG4gIH1cbn1cblxuLyoqXG4gKiBUaGUgNjQtYml0IGltcGxlbWVudGF0aW9uIG9mIGNpcmN1bGFyIHJvdGF0ZSBsZWZ0LlxuICpcbiAqIFRoaXMgZG9lcyBub3Qgd29yayBmb3IgbiA+PSA2NCBvciBuID09IDMyIGJ1dCB0aG9zZSBhcmUgbmV2ZXIgZG9uZS5cbiAqXG4gKiBAcGFyYW0geCBUaGUgNjQtYml0IGludGVnZXIgYXJndW1lbnQuXG4gKiBAcGFyYW0gbiBUaGUgbnVtYmVyIG9mIGJpdHMgdG8gc2hpZnQuXG4gKiBAcmV0dXJucyBgeGAgc2hpZnRlZCBsZWZ0IGNpcmN1bGFybHkgYnkgYG5gIGJpdHMuXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiByb3RsXzY0KHg6IEludF82NCwgbjogbnVtYmVyKTogSW50XzY0IHtcbiAgbGV0IHRtcDtcbiAgaWYgKG4gPiAzMikge1xuICAgIHRtcCA9IDY0IC0gbjtcbiAgICByZXR1cm4gbmV3IEludF82NCgoeC5sb3dPcmRlciA8PCBuKSB8ICh4LmhpZ2hPcmRlciA+Pj4gdG1wKSwgKHguaGlnaE9yZGVyIDw8IG4pIHwgKHgubG93T3JkZXIgPj4+IHRtcCkpO1xuICB9IGVsc2UgaWYgKDAgIT09IG4pIHtcbiAgICB0bXAgPSAzMiAtIG47XG4gICAgcmV0dXJuIG5ldyBJbnRfNjQoKHguaGlnaE9yZGVyIDw8IG4pIHwgKHgubG93T3JkZXIgPj4+IHRtcCksICh4Lmxvd09yZGVyIDw8IG4pIHwgKHguaGlnaE9yZGVyID4+PiB0bXApKTtcbiAgfSBlbHNlIHtcbiAgICByZXR1cm4geDtcbiAgfVxufVxuXG4vKipcbiAqIFhPUnMgdHdvIGdpdmVuIGFyZ3VtZW50cy5cbiAqXG4gKiBAcGFyYW0gYSBUaGUgZmlyc3QgYXJndW1lbnQgdG8gYmUgWE9SZWQuXG4gKiBAcGFyYW0gYiBUaGUgc2Vjb25kIGFyZ3VtZW50IHRvIGJlIFhPUmVkLlxuICogQHJldHVybnMgVGhlIFRoZSBYT1IgYGFgIGFuZCBgYmBcbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHhvcl82NF8yKGE6IEludF82NCwgYjogSW50XzY0KTogSW50XzY0IHtcbiAgcmV0dXJuIG5ldyBJbnRfNjQoYS5oaWdoT3JkZXIgXiBiLmhpZ2hPcmRlciwgYS5sb3dPcmRlciBeIGIubG93T3JkZXIpO1xufVxuXG4vKipcbiAqIFhPUnMgZml2ZSBnaXZlbiBhcmd1bWVudHMuXG4gKlxuICogQHBhcmFtIGEgVGhlIGZpcnN0IGFyZ3VtZW50IHRvIGJlIFhPUmVkLlxuICogQHBhcmFtIGIgVGhlIHNlY29uZCBhcmd1bWVudCB0byBiZSBYT1JlZC5cbiAqIEBwYXJhbSBjIFRoZSB0aGlyZCBhcmd1bWVudCB0byBiZSBYT1JlZC5cbiAqIEBwYXJhbSBkIFRoZSBmb3VydGggYXJndW1lbnQgdG8gYmUgWE9SZWQuXG4gKiBAcGFyYW0gZSBUaGUgZmlmdGggYXJndW1lbnQgdG8gYmUgWE9SZWQuXG4gKiBAcmV0dXJucyBUaGUgWE9SIG9mIGBhYCwgYGJgLCBgY2AsIGBkYCwgYW5kIGBlYC5cbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHhvcl82NF81KGE6IEludF82NCwgYjogSW50XzY0LCBjOiBJbnRfNjQsIGQ6IEludF82NCwgZTogSW50XzY0KTogSW50XzY0IHtcbiAgcmV0dXJuIG5ldyBJbnRfNjQoXG4gICAgYS5oaWdoT3JkZXIgXiBiLmhpZ2hPcmRlciBeIGMuaGlnaE9yZGVyIF4gZC5oaWdoT3JkZXIgXiBlLmhpZ2hPcmRlcixcbiAgICBhLmxvd09yZGVyIF4gYi5sb3dPcmRlciBeIGMubG93T3JkZXIgXiBkLmxvd09yZGVyIF4gZS5sb3dPcmRlclxuICApO1xufVxuIl0sIm1hcHBpbmdzIjoiOztBQUFBOzs7Ozs7OztBQUFBO0FBQUEsU0FBQUEsZUFBQTtFQUFBLElBQUFDLElBQUE7RUFBQSxJQUFBQyxJQUFBO0VBQUEsSUFBQUMsTUFBQSxPQUFBQyxRQUFBO0VBQUEsSUFBQUMsR0FBQTtFQUFBLElBQUFDLFlBQUE7SUFBQUwsSUFBQTtJQUFBTSxZQUFBO01BQUE7UUFBQUMsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7TUFBQTtRQUFBRixLQUFBO1VBQUFDLElBQUE7VUFBQUMsTUFBQTtRQUFBO1FBQUFDLEdBQUE7VUFBQUYsSUFBQTtVQUFBQyxNQUFBO1FBQUE7TUFBQTtNQUFBO1FBQUFGLEtBQUE7VUFBQUMsSUFBQTtVQUFBQyxNQUFBO1FBQUE7UUFBQUMsR0FBQTtVQUFBRixJQUFBO1VBQUFDLE1BQUE7UUFBQTtNQUFBO01BQUE7UUFBQUYsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7TUFBQTtRQUFBRixLQUFBO1VBQUFDLElBQUE7VUFBQUMsTUFBQTtRQUFBO1FBQUFDLEdBQUE7VUFBQUYsSUFBQTtVQUFBQyxNQUFBO1FBQUE7TUFBQTtNQUFBO1FBQUFGLEtBQUE7VUFBQUMsSUFBQTtVQUFBQyxNQUFBO1FBQUE7UUFBQUMsR0FBQTtVQUFBRixJQUFBO1VBQUFDLE1BQUE7UUFBQTtNQUFBO01BQUE7UUFBQUYsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7TUFBQTtRQUFBRixLQUFBO1VBQUFDLElBQUE7VUFBQUMsTUFBQTtRQUFBO1FBQUFDLEdBQUE7VUFBQUYsSUFBQTtVQUFBQyxNQUFBO1FBQUE7TUFBQTtNQUFBO1FBQUFGLEtBQUE7VUFBQUMsSUFBQTtVQUFBQyxNQUFBO1FBQUE7UUFBQUMsR0FBQTtVQUFBRixJQUFBO1VBQUFDLE1BQUE7UUFBQTtNQUFBO01BQUE7UUFBQUYsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7TUFBQTtRQUFBRixLQUFBO1VBQUFDLElBQUE7VUFBQUMsTUFBQTtRQUFBO1FBQUFDLEdBQUE7VUFBQUYsSUFBQTtVQUFBQyxNQUFBO1FBQUE7TUFBQTtNQUFBO1FBQUFGLEtBQUE7VUFBQUMsSUFBQTtVQUFBQyxNQUFBO1FBQUE7UUFBQUMsR0FBQTtVQUFBRixJQUFBO1VBQUFDLE1BQUE7UUFBQTtNQUFBO01BQUE7UUFBQUYsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7TUFBQTtRQUFBRixLQUFBO1VBQUFDLElBQUE7VUFBQUMsTUFBQTtRQUFBO1FBQUFDLEdBQUE7VUFBQUYsSUFBQTtVQUFBQyxNQUFBO1FBQUE7TUFBQTtNQUFBO1FBQUFGLEtBQUE7VUFBQUMsSUFBQTtVQUFBQyxNQUFBO1FBQUE7UUFBQUMsR0FBQTtVQUFBRixJQUFBO1VBQUFDLE1BQUE7UUFBQTtNQUFBO01BQUE7UUFBQUYsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7TUFBQTtRQUFBRixLQUFBO1VBQUFDLElBQUE7VUFBQUMsTUFBQTtRQUFBO1FBQUFDLEdBQUE7VUFBQUYsSUFBQTtVQUFBQyxNQUFBO1FBQUE7TUFBQTtNQUFBO1FBQUFGLEtBQUE7VUFBQUMsSUFBQTtVQUFBQyxNQUFBO1FBQUE7UUFBQUMsR0FBQTtVQUFBRixJQUFBO1VBQUFDLE1BQUE7UUFBQTtNQUFBO01BQUE7UUFBQUYsS0FBQTtVQUFBQyxJQUFBO1VBQUFDLE1BQUE7UUFBQTtRQUFBQyxHQUFBO1VBQUFGLElBQUE7VUFBQUMsTUFBQTtRQUFBO01BQUE7SUFBQTtJQUFBRSxLQUFBO01BQUE7UUFBQUMsSUFBQTtRQUFBQyxJQUFBO1VBQUFOLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFLLEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQUQsSUFBQTtNQUFBO01BQUE7UUFBQUksSUFBQTtRQUFBQyxJQUFBO1VBQUFOLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFLLEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQUQsSUFBQTtNQUFBO01BQUE7UUFBQUksSUFBQTtRQUFBQyxJQUFBO1VBQUFOLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFLLEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQUQsSUFBQTtNQUFBO01BQUE7UUFBQUksSUFBQTtRQUFBQyxJQUFBO1VBQUFOLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFLLEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQUQsSUFBQTtNQUFBO01BQUE7UUFBQUksSUFBQTtRQUFBQyxJQUFBO1VBQUFOLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFLLEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQUQsSUFBQTtNQUFBO0lBQUE7SUFBQU8sU0FBQTtNQUFBO1FBQUFELEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQU8sSUFBQTtRQUFBQyxTQUFBO1VBQUFWLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1VBQUFGLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFELElBQUE7TUFBQTtNQUFBO1FBQUFNLEdBQUE7VUFBQVAsS0FBQTtZQUFBQyxJQUFBO1lBQUFDLE1BQUE7VUFBQTtVQUFBQyxHQUFBO1lBQUFGLElBQUE7WUFBQUMsTUFBQTtVQUFBO1FBQUE7UUFBQU8sSUFBQTtRQUFBQyxTQUFBO1VBQUFWLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1VBQUFGLEtBQUE7WUFBQUMsSUFBQTtZQUFBQyxNQUFBO1VBQUE7VUFBQUMsR0FBQTtZQUFBRixJQUFBO1lBQUFDLE1BQUE7VUFBQTtRQUFBO1FBQUFELElBQUE7TUFBQTtJQUFBO0lBQUFVLENBQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtJQUFBO0lBQUFDLENBQUE7TUFBQTtNQUFBO01BQUE7TUFBQTtNQUFBO0lBQUE7SUFBQUMsQ0FBQTtNQUFBO01BQUE7SUFBQTtJQUFBQyxjQUFBO01BQUFDLElBQUE7TUFBQUMsUUFBQTtNQUFBQyxLQUFBO01BQUFDLE9BQUE7TUFBQUMsY0FBQTtNQUFBQyxPQUFBO0lBQUE7SUFBQUMsZUFBQTtJQUFBM0IsSUFBQTtFQUFBO0VBQUEsSUFBQTRCLFFBQUEsR0FBQTNCLE1BQUEsQ0FBQUUsR0FBQSxNQUFBRixNQUFBLENBQUFFLEdBQUE7RUFBQSxLQUFBeUIsUUFBQSxDQUFBN0IsSUFBQSxLQUFBNkIsUUFBQSxDQUFBN0IsSUFBQSxFQUFBQyxJQUFBLEtBQUFBLElBQUE7SUFBQTRCLFFBQUEsQ0FBQTdCLElBQUEsSUFBQUssWUFBQTtFQUFBO0VBQUEsSUFBQXlCLGNBQUEsR0FBQUQsUUFBQSxDQUFBN0IsSUFBQTtFQUFBO0lBbUJFO0lBQUFELGNBQUEsWUFBQUEsQ0FBQTtNQUFBLE9BQUErQixjQUFBO0lBQUE7RUFBQTtFQUFBLE9BQUFBLGNBQUE7QUFBQTtBQUFBL0IsY0FBQTtBQUFBQSxjQUFBLEdBQUFtQixDQUFBOzs7OztBQVZGOzs7QUFHQSxJQUFBYSxNQUFBO0FBQUE7QUFBQSxlQUFBaEMsY0FBQSxHQUFBbUIsQ0FBQTtFQUFBO0VBQUFuQixjQUFBLEdBQUFvQixDQUFBO0VBT0UsU0FBQVksT0FBWUMsUUFBZ0IsRUFBRUMsUUFBZ0I7SUFBQTtJQUFBbEMsY0FBQSxHQUFBb0IsQ0FBQTtJQUFBcEIsY0FBQSxHQUFBbUIsQ0FBQTtJQUM1QyxJQUFJLENBQUNnQixTQUFTLEdBQUdGLFFBQVE7SUFBQztJQUFBakMsY0FBQSxHQUFBbUIsQ0FBQTtJQUMxQixJQUFJLENBQUNpQixRQUFRLEdBQUdGLFFBQVE7RUFDMUI7RUFBQztFQUFBbEMsY0FBQSxHQUFBbUIsQ0FBQTtFQUNILE9BQUFhLE1BQUM7QUFBRCxDQUFDLENBWEQ7QUFXQztBQUFBaEMsY0FBQSxHQUFBbUIsQ0FBQTtBQVhZa0IsT0FBQSxDQUFBTCxNQUFBLEdBQUFBLE1BQUE7QUFhYjs7Ozs7Ozs7O0FBU0EsU0FBZ0JNLE9BQU9BLENBQUNDLENBQVMsRUFBRUMsQ0FBUztFQUFBO0VBQUF4QyxjQUFBLEdBQUFvQixDQUFBO0VBQzFDLElBQUlxQixHQUFHO0VBQUM7RUFBQXpDLGNBQUEsR0FBQW1CLENBQUE7RUFDUixJQUFJcUIsQ0FBQyxHQUFHLEVBQUUsRUFBRTtJQUFBO0lBQUF4QyxjQUFBLEdBQUFxQixDQUFBO0lBQUFyQixjQUFBLEdBQUFtQixDQUFBO0lBQ1ZzQixHQUFHLEdBQUcsRUFBRSxHQUFHRCxDQUFDO0lBQUM7SUFBQXhDLGNBQUEsR0FBQW1CLENBQUE7SUFDYixPQUFPLElBQUlhLE1BQU0sQ0FBRU8sQ0FBQyxDQUFDSCxRQUFRLElBQUlJLENBQUMsR0FBS0QsQ0FBQyxDQUFDSixTQUFTLEtBQUtNLEdBQUksRUFBR0YsQ0FBQyxDQUFDSixTQUFTLElBQUlLLENBQUMsR0FBS0QsQ0FBQyxDQUFDSCxRQUFRLEtBQUtLLEdBQUksQ0FBQztFQUN6RyxDQUFDLE1BQU07SUFBQTtJQUFBekMsY0FBQSxHQUFBcUIsQ0FBQTtJQUFBckIsY0FBQSxHQUFBbUIsQ0FBQTtJQUFBLElBQUksQ0FBQyxLQUFLcUIsQ0FBQyxFQUFFO01BQUE7TUFBQXhDLGNBQUEsR0FBQXFCLENBQUE7TUFBQXJCLGNBQUEsR0FBQW1CLENBQUE7TUFDbEJzQixHQUFHLEdBQUcsRUFBRSxHQUFHRCxDQUFDO01BQUM7TUFBQXhDLGNBQUEsR0FBQW1CLENBQUE7TUFDYixPQUFPLElBQUlhLE1BQU0sQ0FBRU8sQ0FBQyxDQUFDSixTQUFTLElBQUlLLENBQUMsR0FBS0QsQ0FBQyxDQUFDSCxRQUFRLEtBQUtLLEdBQUksRUFBR0YsQ0FBQyxDQUFDSCxRQUFRLElBQUlJLENBQUMsR0FBS0QsQ0FBQyxDQUFDSixTQUFTLEtBQUtNLEdBQUksQ0FBQztJQUN6RyxDQUFDLE1BQU07TUFBQTtNQUFBekMsY0FBQSxHQUFBcUIsQ0FBQTtNQUFBckIsY0FBQSxHQUFBbUIsQ0FBQTtNQUNMLE9BQU9vQixDQUFDO0lBQ1Y7RUFBQTtBQUNGO0FBQUM7QUFBQXZDLGNBQUEsR0FBQW1CLENBQUE7QUFYRGtCLE9BQUEsQ0FBQUMsT0FBQSxHQUFBQSxPQUFBO0FBYUE7Ozs7Ozs7QUFPQSxTQUFnQkksUUFBUUEsQ0FBQ0MsQ0FBUyxFQUFFdEIsQ0FBUztFQUFBO0VBQUFyQixjQUFBLEdBQUFvQixDQUFBO0VBQUFwQixjQUFBLEdBQUFtQixDQUFBO0VBQzNDLE9BQU8sSUFBSWEsTUFBTSxDQUFDVyxDQUFDLENBQUNSLFNBQVMsR0FBR2QsQ0FBQyxDQUFDYyxTQUFTLEVBQUVRLENBQUMsQ0FBQ1AsUUFBUSxHQUFHZixDQUFDLENBQUNlLFFBQVEsQ0FBQztBQUN2RTtBQUFDO0FBQUFwQyxjQUFBLEdBQUFtQixDQUFBO0FBRkRrQixPQUFBLENBQUFLLFFBQUEsR0FBQUEsUUFBQTtBQUlBOzs7Ozs7Ozs7O0FBVUEsU0FBZ0JFLFFBQVFBLENBQUNELENBQVMsRUFBRXRCLENBQVMsRUFBRXdCLENBQVMsRUFBRUMsQ0FBUyxFQUFFQyxDQUFTO0VBQUE7RUFBQS9DLGNBQUEsR0FBQW9CLENBQUE7RUFBQXBCLGNBQUEsR0FBQW1CLENBQUE7RUFDNUUsT0FBTyxJQUFJYSxNQUFNLENBQ2ZXLENBQUMsQ0FBQ1IsU0FBUyxHQUFHZCxDQUFDLENBQUNjLFNBQVMsR0FBR1UsQ0FBQyxDQUFDVixTQUFTLEdBQUdXLENBQUMsQ0FBQ1gsU0FBUyxHQUFHWSxDQUFDLENBQUNaLFNBQVMsRUFDbkVRLENBQUMsQ0FBQ1AsUUFBUSxHQUFHZixDQUFDLENBQUNlLFFBQVEsR0FBR1MsQ0FBQyxDQUFDVCxRQUFRLEdBQUdVLENBQUMsQ0FBQ1YsUUFBUSxHQUFHVyxDQUFDLENBQUNYLFFBQVEsQ0FDL0Q7QUFDSDtBQUFDO0FBQUFwQyxjQUFBLEdBQUFtQixDQUFBO0FBTERrQixPQUFBLENBQUFPLFFBQUEsR0FBQUEsUUFBQSIsImlnbm9yZUxpc3QiOltdfQ==

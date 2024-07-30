@@ -31,15 +31,53 @@
 			<includes>
 				<include>lib/**</include>
 				<include>src/**</include>
-				<include>vendor/vts/**</include>
 				<include>package.json</include>
 				<include>package-lock.json</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<fileMode>0644</fileMode>
+			<directoryMode>0755</directoryMode>
+			<directory>${project.basedir}</directory>
+			<outputDirectory>.</outputDirectory>
+			<includes>
+				<include>vendor/vts/**</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<fileMode>0644</fileMode>
+			<directoryMode>0755</directoryMode>
+			<directory>${project.basedir}</directory>
+			<outputDirectory>.</outputDirectory>
+			<includes>
 				<include>vendor/ev-argon2-wasm/wasm/**</include>
 				<include>vendor/ev-argon2-wasm/dist/**</include>
 				<include>vendor/ev-argon2-wasm/package.json</include>
 				<include>vendor/ev-argon2-wasm/package-lock.json</include>
-				<include>vendor/ev-jssha/**</include>
-				<include>vendor/ev-utf8/**</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<fileMode>0644</fileMode>
+			<directoryMode>0755</directoryMode>
+			<directory>${project.basedir}</directory>
+			<outputDirectory>.</outputDirectory>
+			<includes>
+				<include>vendor/ev-jssha/dist/**</include>
+				<include>vendor/ev-jssha/src/**</include>
+				<include>vendor/ev-jssha/package.json</include>
+				<include>vendor/ev-jssha/package-lock.json</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<fileMode>0644</fileMode>
+			<directoryMode>0755</directoryMode>
+			<directory>${project.basedir}</directory>
+			<outputDirectory>.</outputDirectory>
+			<includes>
+				<include>vendor/ev-utf8/index.d.ts</include>
+				<include>vendor/ev-utf8/utf8.js</include>
+				<include>vendor/ev-utf8/package.json</include>
+				<include>vendor/ev-utf8/package-lock.json</include>
 			</includes>
 		</fileSet>
 	</fileSets>

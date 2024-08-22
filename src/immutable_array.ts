@@ -56,6 +56,13 @@ export class ImmutableArray<T> {
 	}
 
 	/**
+	 * Delegates the indexOf function to the backing array. This does not modify the array.
+	 */
+	public indexOf(searchElement: T, fromIndex?: number): number {
+		return this.elementsInternal.indexOf(searchElement, fromIndex);
+	}
+
+	/**
 	 * Returns a shallow copy of the backing array.
 	 */
 	public elements(): T[] {
@@ -88,6 +95,20 @@ export class ImmutableArray<T> {
 	 */
 	public every(predicate: (value: T, index: number, array: T[]) => boolean, thisArg?: any): boolean {
 		return this.elementsInternal.every(predicate, thisArg);
+	}
+
+	/**
+	 * Delegates the includes function to the backing array. This does not modify the array.
+	 */
+	public includes(value: T, fromIndex?: number): boolean {
+		return this.elementsInternal.includes(value, fromIndex);
+	}
+
+	/**
+	 * Delegates the join function to the backing array. This does not modify the array.
+	 */
+	public join(separator?: string): string {
+		return this.elementsInternal.join(separator);
 	}
 
 	/**

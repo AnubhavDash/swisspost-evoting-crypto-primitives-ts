@@ -82,7 +82,6 @@ test("forEach on immutable array iterates over all elements without modifying th
 	expect(array[1]).toEqual(b + c);
 });
 
-
 test("every on immutable array checks all elements and does not modify the array", () => {
 	const a: number = 12;
 	const b: number = 34;
@@ -101,6 +100,54 @@ test("every on immutable array checks all elements and does not modify the array
 	expect(immutableArray.get(1)).toBe(b);
 	expect(array[0]).toEqual(a + c);
 	expect(array[1]).toEqual(b + c);
+});
+
+test("includes on immutable array finds certain value among its entries and does not modify the array", () => {
+	const a: number = 12;
+	const b: number = 34;
+	const c: number = 5;
+	const array: number[] = [a, b];
+	const immutableArray = ImmutableArray.from(array);
+	array.push(c);
+
+	expect(immutableArray.includes(a)).toBe(true);
+	expect(immutableArray.includes(b)).toBe(true);
+	expect(immutableArray.includes(a, 1)).toBe(false);
+	expect(immutableArray.includes(c)).toBe(false);
+	expect(immutableArray.length).toBe(2);
+	expect(immutableArray.get(0)).toBe(a);
+	expect(immutableArray.get(1)).toBe(b);
+});
+
+test("join on immutable array concatenates all the values and does not modify the array", () => {
+	const a: number = 12;
+	const b: number = 34;
+	const c: number = 5;
+	const array: number[] = [a, b];
+	const immutableArray = ImmutableArray.from(array);
+
+	expect(immutableArray.join()).toBe(array.join());
+	expect(immutableArray.join("")).toBe(array.join(""));
+	expect(immutableArray.join(",")).toBe(array.join(","));
+	array.push(c);
+	expect(immutableArray.join()).not.toBe(array.join());
+	expect(immutableArray.join()).toBe([a, b].join());
+	expect(immutableArray.length).toBe(2);
+	expect(immutableArray.get(0)).toBe(a);
+	expect(immutableArray.get(1)).toBe(b);
+});
+
+test("indexOf on immutable array returns the value index and does not modify the array", () => {
+	const a: number = 12;
+	const b: number = 34;
+	const c: number = 5;
+	const array: number[] = [a, b];
+	const immutableArray = ImmutableArray.from(array);
+	array.push(c);
+
+	expect(immutableArray.indexOf(a)).toBe(0);
+	expect(immutableArray.indexOf(b)).toBe(1);
+	expect(immutableArray.indexOf(c)).toBe(-1);
 });
 
 test("iterator on immutable array iterates over all elements without modifying the array", () => {

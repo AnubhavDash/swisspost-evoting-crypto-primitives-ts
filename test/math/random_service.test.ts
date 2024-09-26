@@ -20,6 +20,7 @@ import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
 import {ZqGroup} from "../../src/math/zq_group";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {BASE16_ALPHABET} from "../../src/math/base16-alphabet";
 
 
 const randomService: RandomService = new RandomService();
@@ -72,6 +73,19 @@ describe('Random service validations', () => {
     expect(() => randomService.nextInt(null)).toThrow(NullPointerError);
     expect(() => randomService.nextInt(0)).toThrow(IllegalArgumentError);
     expect(() => randomService.nextInt(-1)).toThrow(IllegalArgumentError);
+  });
+
+  test("genRandomString test", () => {
+    for (let index = 0; index < 1000; index++) {
+      const randomString: string = randomService.genRandomString(10, BASE16_ALPHABET);
+      expect(randomString.length === 10 ).toBe(true);
+      randomString.split("").forEach(char => expect(BASE16_ALPHABET.includes(char)).toBe(true));
+    }
+  });
+
+  test("genRandomString with invalid inputs", () => {
+    expect(() => randomService.genRandomString(-1, BASE16_ALPHABET)).toThrow(IllegalArgumentError);
+    expect(() => randomService.genRandomString(10, null)).toThrow(NullPointerError);
   });
 
 });

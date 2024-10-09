@@ -20,7 +20,7 @@
 
     <groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
     <artifactId>crypto-primitives-ts</artifactId>
-    <version>1.5.0.0-b10</version>
+    <version>1.4.4.0-b0</version>
     <packaging>pom</packaging>
     <name>Crypto Primitives (Typescript library)</name>
 
@@ -28,15 +28,15 @@
         <skipTests>false</skipTests>
         <jacoco.skip>true</jacoco.skip>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec-maven-plugin.version>3.4.1</exec-maven-plugin.version>
-        <maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
+        <exec-maven-plugin.version>3.3.0</exec-maven-plugin.version>
+        <maven-clean-plugin.version>3.3.2</maven-clean-plugin.version>
         <reproducible-build-maven-plugin.version>0.15.2</reproducible-build-maven-plugin.version>
-        <maven-enforcer-plugin.requiredMavenVersion>[3.9.7]</maven-enforcer-plugin.requiredMavenVersion>
+        <maven-enforcer-plugin.requiredMavenVersion>[3.9.9]</maven-enforcer-plugin.requiredMavenVersion>
 
         <!-- Plugins versions -->
-        <maven-deploy-plugin.version>3.1.3</maven-deploy-plugin.version>
+        <maven-deploy-plugin.version>3.1.1</maven-deploy-plugin.version>
         <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
-        <maven-release-plugin.version>3.1.1</maven-release-plugin.version>
+        <maven-release-plugin.version>3.0.1</maven-release-plugin.version>
         <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
         <maven-dependency-check.version>10.0.4</maven-dependency-check.version>
 
@@ -77,10 +77,13 @@
                             <directory>coverage</directory>
                         </fileset>
                         <fileset>
-                            <directory>vendor/ev-argon2-wasm/coverage</directory>
+                            <directory>lib</directory>
                         </fileset>
                         <fileset>
-                            <directory>lib</directory>
+                            <directory>node_modules</directory>
+                        </fileset>
+                        <fileset>
+                            <directory>vendor/ev-argon2-wasm/coverage</directory>
                         </fileset>
                         <fileset>
                             <directory>vendor/ev-argon2-wasm/.jest-cache</directory>
@@ -118,34 +121,6 @@
                                 <argument>ci</argument>
                             </arguments>
                             <workingDirectory>${project.basedir}/vendor/ev-argon2-wasm/</workingDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>npm install jssha (generate-sources)</id>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <phase>generate-sources</phase>
-                        <configuration>
-                            <executable>npm</executable>
-                            <arguments>
-                                <argument>ci</argument>
-                            </arguments>
-                            <workingDirectory>${project.basedir}/vendor/ev-jssha/</workingDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>npm install utf8 (generate-sources)</id>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <phase>generate-sources</phase>
-                        <configuration>
-                            <executable>npm</executable>
-                            <arguments>
-                                <argument>ci</argument>
-                            </arguments>
-                            <workingDirectory>${project.basedir}/vendor/ev-utf8/</workingDirectory>
                         </configuration>
                     </execution>
                     <execution>

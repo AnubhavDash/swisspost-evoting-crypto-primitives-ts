@@ -14,7 +14,7 @@ We do not require all algorithms in TypeScript.
 Currently, the TypeScript library contains the following algorithms.
 
 * ElGamal Encryption Scheme
-* Plaintext Equality and Exponentation Zero-Knowledge Proofs
+* Plaintext Equality and Exponentiation Zero-Knowledge Proofs
 * Fixed-length and variable-length hash functions
 * Probabilistic primality tests
 * Authenticated symmetric encryption methods

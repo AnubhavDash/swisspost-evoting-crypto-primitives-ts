@@ -23,6 +23,7 @@ import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {cutToBitLength} from "../arrays";
 import {byteArrayToInteger} from "../conversions";
 import {BYTE_SIZE} from "../constants";
+import {ImmutableArray} from "../immutable_array";
 
 export class RandomService {
 	private readonly randomInternal: SecureRandomGenerator;
@@ -39,7 +40,7 @@ export class RandomService {
 	 */
 	public genRandomInteger(upperBound: ImmutableBigInteger): ImmutableBigInteger {
 		const m: ImmutableBigInteger = checkNotNull(upperBound);
-		checkArgument(upperBound.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be a positive integer greater than 0.");
+		checkArgument(upperBound.signum() > 0, "The upper bound must be a positive integer greater than 0.");
 
 		const m_minus_one: ImmutableBigInteger = upperBound.subtract(ImmutableBigInteger.ONE);
 		const length: number = this.byteLength(m_minus_one);
@@ -86,7 +87,7 @@ export class RandomService {
 	 */
 	public genRandomVector(upperBound: ImmutableBigInteger, length: number): GroupVector<ZqElement, ZqGroup> {
 		checkNotNull(upperBound);
-		checkArgument(upperBound.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be greater than zero");
+		checkArgument(upperBound.signum() > 0, "The upper bound must be greater than zero");
 		checkArgument(length > 0, "The length must be greater than zero");
 
 		const q: ImmutableBigInteger = upperBound;
@@ -114,6 +115,31 @@ export class RandomService {
 
 		const randomInteger = this.genRandomInteger(ImmutableBigInteger.fromNumber(upperBound));
 		return randomInteger.intValue()
+	}
+
+	/**
+	 * Generates a random string of the given alphabet of the specified length.
+	 *
+	 * @param length the desired length of string. Must be positive.
+	 * @param alphabet the alphabet from which to choose the string. Must be non-null.
+	 *
+	 * @return a random string.
+	 * @throws IllegalArgumentException if length is not positive.
+	 * @throws NullPointerException     if alphabet is null.
+	 */
+	public genRandomString(length: number, alphabet: ImmutableArray<string>): string {
+		checkArgument(length >= 0, `The desired length of string must be greater than or equal to 0. [length: ${length}]`);
+
+		// Input
+		const l: number = length;
+		const A: ImmutableArray<string>	 = checkNotNull(alphabet);
+		const k: ImmutableBigInteger  = ImmutableBigInteger.fromNumber(A.length);
+
+		// Operation
+		return Array.from({ length: l }, () => {
+			const m: ImmutableBigInteger = this.genRandomInteger(k);
+			return A.get(m.intValue());
+		}).join('');
 	}
 
 }

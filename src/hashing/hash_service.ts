@@ -73,7 +73,7 @@ export class HashService {
             if (w instanceof ImmutableUint8Array) {
                 return this.messageDigest.digest(concat(HashService.BYTE_ARRAY_PREFIX, w));
             } else if (w instanceof ImmutableBigInteger) {
-                checkArgument(w.compareTo(ImmutableBigInteger.ZERO) >= 0);
+                checkArgument(w.signum() >= 0);
                 return this.messageDigest.digest(concat(HashService.BIG_INTEGER_PREFIX, integerToByteArray(w)));
             } else if (typeof w === "string") {
                 return this.messageDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)));
@@ -137,7 +137,7 @@ export class HashService {
         const v: Hashable[] = values;
 
         checkArgument(k > 0, "Cannot hash no values.");
-        checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive.")
+        checkArgument(q.signum() > 0, "The upper bound must be strictly positive.")
         checkArgument(q.bitLength() >= 512, "The exclusive upper bound must have a bit length of at least 512.");
 
         let h_prime: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength() + 256, q, "RecursiveHash", ...v));
@@ -176,7 +176,7 @@ export class HashService {
             if (w instanceof ImmutableUint8Array) {
                 return cutToBitLength(this.shakeDigest.digest(concat(HashService.BYTE_ARRAY_PREFIX, w), L), l);
             } else if (w instanceof ImmutableBigInteger) {
-                checkArgument(w.compareTo(ImmutableBigInteger.ZERO) >= 0);
+                checkArgument(w.signum() >= 0);
                 return cutToBitLength(this.shakeDigest.digest(concat(HashService.BIG_INTEGER_PREFIX, integerToByteArray(w)), L), l);
             } else if (typeof w === "string") {
                 return cutToBitLength(this.shakeDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)), L), l);

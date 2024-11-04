@@ -22,11 +22,13 @@ import RandomSource = verificatum.base.RandomSource;
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {cutToBitLength} from "./arrays";
 import {byteArrayToInteger} from "./conversions";
+import {checkArgument} from "./validation/preconditions";
 
 export class ImmutableBigInteger {
 
     static ZERO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ZERO);
     static ONE: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ONE);
+    static TWO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.TWO);
     private readonly bigIntegerInternal: BigInteger;
 
     private constructor(value: BigInteger) {
@@ -221,6 +223,15 @@ export class ImmutableBigInteger {
      */
     public toByteArray(): number[] {
         return [...this.bigIntegerInternal.toByteArray()];
+    }
+
+    /**
+     * Performs a shiftLeft operation by the given number of bits.
+     * @param n the number of bits to shift to the left. Must be greater than or equal to zero.
+     */
+    public shiftLeft(n: number): ImmutableBigInteger {
+        checkArgument(n >= 0, "The shift number n must be greater than or equal to zero.");
+        return new ImmutableBigInteger(this.bigIntegerInternal.shiftLeft(n));
     }
 
     /**

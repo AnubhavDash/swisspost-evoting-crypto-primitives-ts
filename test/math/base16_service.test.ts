@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import {Base16Service} from "../../src/math/base16_service";
+import {ImmutableArray} from "../../src/immutable_array";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 
@@ -57,11 +58,11 @@ describe('Base16Decode with', () => {
     expect(result).toEqual(input);
   });
 
-  function getInvalidStrings(): string[] {
-    return ["ABC!", "?sss", "FO OO", "A", "aa", "AAA", "0G"];
+  function getInvalidStrings(): ImmutableArray<string> {
+    return ImmutableArray.of("ABC!", "?sss", "FO OO", "A", "aa", "AAA", "0G");
   }
 
-  test.each(getInvalidStrings())("invalid strings %s throws an IllegalArgumentError", invalidString => {
+  test.each(getInvalidStrings().elements())("invalid strings %s throws an IllegalArgumentError", invalidString => {
     expect(() => base16Service.base16Decode(invalidString))
       .toThrow(new IllegalArgumentError("The given string is not a valid Base16 string."));
   });

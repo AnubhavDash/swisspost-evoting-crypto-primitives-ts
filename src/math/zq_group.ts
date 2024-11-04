@@ -53,7 +53,7 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 	}
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
-		return value != null && value.compareTo(ImmutableBigInteger.ZERO) >= 0 && value.compareTo(this.qInternal) < 0;
+		return value != null && value.signum() >= 0 && value.compareTo(this.qInternal) < 0;
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {

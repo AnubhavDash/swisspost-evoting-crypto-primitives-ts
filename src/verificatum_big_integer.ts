@@ -200,6 +200,10 @@ export class VerificatumBigInteger {
 		return this.value.sign;
 	}
 
+	shiftLeft(offset: number): VerificatumBigInteger {
+		return new VerificatumBigInteger(this.value.shiftLeft(offset));
+	}
+
 	subtract(other: VerificatumBigInteger): VerificatumBigInteger {
 		return new VerificatumBigInteger(this.value.sub(other.value));
 	}

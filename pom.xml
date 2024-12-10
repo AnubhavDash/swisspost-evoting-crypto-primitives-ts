@@ -42,7 +42,6 @@
 
         <!--  Sonar  -->
         <sonar.scm.disabled>true</sonar.scm.disabled>
-        <sonar.host.url>https://sonar.tools.pnet.ch</sonar.host.url>
         <sonar.skipDesign>true</sonar.skipDesign>
         <sonar.coverage.jacoco.xmlReportPaths>${project.basedir}/target/site/jacoco/jacoco.xml
         </sonar.coverage.jacoco.xmlReportPaths>

@@ -25,15 +25,15 @@ import {ImmutableBigInteger} from "../immutable_big_integer";
  * <p> Instances of this class are immutable.</p>
  */
 export class ZqGroup implements MathematicalGroup<ZqGroup> {
-	private readonly qInternal: ImmutableBigInteger;
-	private readonly identityInternal: ZqElement;
+	readonly q: ImmutableBigInteger;
+	readonly identity: ZqElement;
 
 	public constructor(q: ImmutableBigInteger) {
 		checkNotNull(q);
 		checkArgument(q.compareTo(ImmutableBigInteger.fromNumber(2)) >= 0);
 
-		this.qInternal = q;
-		this.identityInternal = ZqElement.create(ImmutableBigInteger.ZERO, this);
+		this.q = q;
+		this.identity = ZqElement.create(ImmutableBigInteger.ZERO, this);
 	}
 
 	/**
@@ -44,16 +44,8 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 		return new ZqGroup(gqGroup.q);
 	}
 
-	get q(): ImmutableBigInteger {
-		return this.qInternal;
-	}
-
-	get identity(): ZqElement {
-		return this.identityInternal;
-	}
-
 	public isGroupMember(value: ImmutableBigInteger): boolean {
-		return value != null && value.signum() >= 0 && value.compareTo(this.qInternal) < 0;
+		return value != null && value.signum() >= 0 && value.compareTo(this.q) < 0;
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {
@@ -67,6 +59,6 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this.qInternal.equals(o.qInternal);
+		return this.q.equals(o.q);
 	}
 }

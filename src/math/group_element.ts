@@ -26,25 +26,12 @@ import {ImmutableBigInteger} from "../immutable_big_integer";
  */
 export abstract class GroupElement<G extends MathematicalGroup<G>> implements GroupVectorElement<G> {
 
-	protected readonly valueInternal: ImmutableBigInteger;
-	protected readonly groupInternal: G;
+	readonly value: ImmutableBigInteger;
+	readonly group: G;
 
 	protected constructor(value: ImmutableBigInteger, group: G) {
-		this.valueInternal = value;
-		this.groupInternal = group;
-	}
-
-	/**
-	 * Returns the element value.
-	 *
-	 * @return element value.
-	 */
-	get value(): ImmutableBigInteger {
-		return this.valueInternal;
-	}
-
-	get group(): G {
-		return this.groupInternal;
+		this.value = value;
+		this.group = group;
 	}
 
 	get size(): number {
@@ -52,7 +39,7 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> implements Gr
 	}
 
 	public toHashableForm(): ImmutableBigInteger {
-		return this.valueInternal;
+		return this.value;
 	}
 
 	public equals(o: GroupElement<G>): boolean {
@@ -63,7 +50,7 @@ export abstract class GroupElement<G extends MathematicalGroup<G>> implements Gr
 			return false;
 		}
 
-		return this.valueInternal.equals(o.valueInternal) && this.group.equals(o.group);
+		return this.value.equals(o.value) && this.group.equals(o.group);
 	}
 
 }

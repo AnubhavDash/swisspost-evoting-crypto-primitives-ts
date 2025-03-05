@@ -20,10 +20,10 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
  */
 export class ImmutableUint8Array {
 
-	private readonly arrayInternal: Uint8Array;
+	private readonly array: Uint8Array;
 
 	private constructor(array: Uint8Array) {
-		this.arrayInternal = array;
+		this.array = array;
 	}
 
 	/**
@@ -41,7 +41,7 @@ export class ImmutableUint8Array {
 	}
 
 	get length() {
-		return this.arrayInternal.length;
+		return this.array.length;
 	}
 
 
@@ -51,14 +51,14 @@ export class ImmutableUint8Array {
 	 * @param index the index at which to retrieve an element of the array.
 	 */
 	public get(index: number) {
-		return this.arrayInternal[index];
+		return this.array[index];
 	}
 
 	/**
 	 * Use with caution, using this by-passes the immutability of this class.
 	 */
 	public value() {
-		return Uint8Array.from(this.arrayInternal);
+		return Uint8Array.from(this.array);
 	}
 
 	/**
@@ -66,7 +66,7 @@ export class ImmutableUint8Array {
 	 * Use with caution, using this by-passes the immutability of this class.
 	 */
 	public toArray(): Array<number> {
-		return Array.from(this.arrayInternal);
+		return Array.from(this.array);
 	}
 
 }

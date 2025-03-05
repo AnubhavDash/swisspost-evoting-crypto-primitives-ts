@@ -24,10 +24,10 @@ import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
 
 export class SymmetricAuthenticatedEncryptionService {
-	private readonly algorithmInternal: SymmetricEncryptionAlgorithm;
+	private readonly algorithm: SymmetricEncryptionAlgorithm;
 
 	constructor(algorithm: SymmetricEncryptionAlgorithm) {
-		this.algorithmInternal = algorithm
+		this.algorithm = algorithm
 	}
 
 	async genCiphertextSymmetric(encryptionKey: ImmutableUint8Array, plaintext: ImmutableUint8Array, associatedData: ImmutableArray<string>): Promise<SymmetricCiphertext> {
@@ -41,7 +41,7 @@ export class SymmetricAuthenticatedEncryptionService {
 		const K: ImmutableUint8Array = encryptionKey;
 		const P: ImmutableUint8Array = plaintext;
 
-		const nonce: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(this.algorithmInternal.nonceLength);
+		const nonce: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(this.algorithm.nonceLength);
 		const associated: ImmutableUint8Array = concat(...associatedData
 			.map(associated_i => stringToByteArray(associated_i))
 			.map(associated_i_bytes => concat(ImmutableUint8Array.from([associated_i_bytes.length]), associated_i_bytes)));

@@ -22,7 +22,7 @@ import {checkNotNull} from "../validation/preconditions";
  */
 export class MessageDigest {
 
-	private readonly algorithmInternal = "SHA3-256";
+	private readonly algorithm = "SHA3-256";
 
 	constructor() {
 		if (!jsSHA) {
@@ -38,7 +38,7 @@ export class MessageDigest {
 	 */
 	public digest(data: ImmutableUint8Array): ImmutableUint8Array {
 		checkNotNull(data);
-		let hash = new jsSHA(this.algorithmInternal);
+		let hash = new jsSHA(this.algorithm);
 
 		hash.update(data.value());
 

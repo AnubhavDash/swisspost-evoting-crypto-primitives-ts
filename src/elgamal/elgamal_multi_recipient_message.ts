@@ -22,27 +22,27 @@ import {GroupVectorElement} from "../group_vector_element";
 
 export class ElGamalMultiRecipientMessage implements GroupVectorElement<GqGroup> {
 
-	private readonly messageElementsInternal: GroupVector<GqElement, GqGroup>;
+	private readonly messageElements: GroupVector<GqElement, GqGroup>;
 
 	constructor(messageElements: GqElement[]) {
-		this.messageElementsInternal = GroupVector.from(messageElements);
-		checkArgument(this.messageElementsInternal.elementSize > 0, "An ElGamal message must not be empty.")
+		this.messageElements = GroupVector.from(messageElements);
+		checkArgument(this.messageElements.elementSize > 0, "An ElGamal message must not be empty.")
 	}
 
 	get group(): GqGroup {
-		return this.messageElementsInternal.group;
+		return this.messageElements.group;
 	}
 
 	get size(): number {
-		return this.messageElementsInternal.elements.length;
+		return this.messageElements.elements.length;
 	}
 
 	get(i: number): GqElement {
-		return this.messageElementsInternal.get(i);
+		return this.messageElements.get(i);
 	}
 
 	stream(): GqElement[] {
-		return this.messageElementsInternal.elements;
+		return this.messageElements.elements;
 	}
 
 	toHashableForm(): Hashable {
@@ -56,7 +56,7 @@ export class ElGamalMultiRecipientMessage implements GroupVectorElement<GqGroup>
 		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this.messageElementsInternal.equals(o.messageElementsInternal);
+		return this.messageElements.equals(o.messageElements);
 	}
 
 

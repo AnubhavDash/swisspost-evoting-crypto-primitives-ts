@@ -111,7 +111,7 @@ function getHashType(type: IArgon2OptionsExtended['hashType']): number {
   }
 }
 
-async function argon2Internal(options: IArgon2OptionsExtended): Promise<string | Uint8Array> {
+async function argon2(options: IArgon2OptionsExtended): Promise<string | Uint8Array> {
   const { parallelism, iterations, hashLength } = options;
   const password = getUInt8Buffer(options.password);
   const salt = getUInt8Buffer(options.salt);
@@ -252,7 +252,7 @@ type Argon2ReturnType<T> =
 export async function argon2i<T extends IArgon2Options>(options: T): Promise<Argon2ReturnType<T>> {
   validateOptions(options);
 
-  return argon2Internal({
+  return argon2({
     ...options,
     hashType: 'i',
   }) as any;
@@ -265,7 +265,7 @@ export async function argon2i<T extends IArgon2Options>(options: T): Promise<Arg
 export async function argon2id<T extends IArgon2Options>(options: T): Promise<Argon2ReturnType<T>> {
   validateOptions(options);
 
-  return argon2Internal({
+  return argon2({
     ...options,
     hashType: 'id',
   }) as any;
@@ -278,7 +278,7 @@ export async function argon2id<T extends IArgon2Options>(options: T): Promise<Ar
 export async function argon2d<T extends IArgon2Options>(options: T): Promise<Argon2ReturnType<T>> {
   validateOptions(options);
 
-  return argon2Internal({
+  return argon2({
     ...options,
     hashType: 'd',
   }) as any;
@@ -345,6 +345,6 @@ export async function argon2Verify(options: Argon2VerifyOptions): Promise<boolea
   validateOptions(params);
 
   const hashStart = options.hash.lastIndexOf('$') + 1;
-  const result = await argon2Internal(params) as string;
+  const result = await argon2(params) as string;
   return result.substring(hashStart) === options.hash.substring(hashStart);
 }

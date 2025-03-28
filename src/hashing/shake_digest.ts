@@ -23,7 +23,7 @@ import {BYTE_SIZE} from "../constants";
  */
 export class ShakeDigest {
 
-	private readonly algorithmInternal = "SHAKE256";
+	private readonly algorithm = "SHAKE256";
 
 	constructor() {
 		if (!jsSHA) {
@@ -42,7 +42,7 @@ export class ShakeDigest {
 		checkNotNull(data);
 		checkNotNull(outputLength);
 		checkArgument(outputLength > 0, "The output length must be strictly positive");
-		let hash = new jsSHA(this.algorithmInternal);
+		let hash = new jsSHA(this.algorithm);
 
 		hash.update(data.value());
 

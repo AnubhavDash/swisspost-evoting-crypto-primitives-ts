@@ -23,19 +23,11 @@ import {checkNotNull} from "../validation/preconditions";
  * <p>Instances of this class are immutable.</p>
  */
 export class Argon2Hash {
-	private readonly tagInternal: ImmutableUint8Array;
-	private readonly saltInternal: ImmutableUint8Array;
+	readonly tag: ImmutableUint8Array;
+	readonly salt: ImmutableUint8Array;
 
 	constructor(tag: ImmutableUint8Array, salt: ImmutableUint8Array) {
-		this.tagInternal = checkNotNull(tag);
-		this.saltInternal = checkNotNull(salt);
-	}
-
-	get tag(): ImmutableUint8Array {
-		return this.tagInternal;
-	}
-
-	get salt(): ImmutableUint8Array {
-		return this.saltInternal;
+		this.tag = checkNotNull(tag);
+		this.salt = checkNotNull(salt);
 	}
 }

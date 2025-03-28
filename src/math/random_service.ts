@@ -26,10 +26,10 @@ import {BYTE_SIZE} from "../constants";
 import {ImmutableArray} from "../immutable_array";
 
 export class RandomService {
-	private readonly randomInternal: SecureRandomGenerator;
+	private readonly random: SecureRandomGenerator;
 
 	constructor(random?: SecureRandomGenerator) {
-		this.randomInternal = random || new SecureRandomGenerator();
+		this.random = random || new SecureRandomGenerator();
 	}
 
 	/**
@@ -75,7 +75,7 @@ export class RandomService {
 	 * @return An array of <code>byteLength</code> random bytes.
 	 */
 	randomBytes(byteLength: number): ImmutableUint8Array {
-		return ImmutableUint8Array.from(this.randomInternal.getBytes(byteLength));
+		return ImmutableUint8Array.from(this.random.getBytes(byteLength));
 	}
 
 	/**

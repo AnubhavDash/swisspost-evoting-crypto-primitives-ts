@@ -23,11 +23,19 @@ import {checkNotNull} from "../validation/preconditions";
  * <p>Instances of this class are immutable.</p>
  */
 export class SymmetricCiphertext {
-	readonly ciphertext: ImmutableUint8Array;
-	readonly nonce: ImmutableUint8Array;
+	private readonly ciphertextInternal: ImmutableUint8Array;
+	private readonly nonceInternal: ImmutableUint8Array;
 
 	constructor(ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array) {
-		this.ciphertext = checkNotNull(ciphertext);
-		this.nonce = checkNotNull(nonce);
+		this.ciphertextInternal = checkNotNull(ciphertext);
+		this.nonceInternal = checkNotNull(nonce);
+	}
+
+	get ciphertext(): ImmutableUint8Array {
+		return this.ciphertextInternal;
+	}
+
+	get nonce(): ImmutableUint8Array {
+		return this.nonceInternal;
 	}
 }

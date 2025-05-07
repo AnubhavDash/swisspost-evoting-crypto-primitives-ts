@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {Base64} from "js-base64";
-import {ImmutableArray} from "../../src/immutable_array";
-import {SymmetricService} from "../../src/symmetric/symmetric_service";
 import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
-import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
-
 import getPlaintextRealValues from './get-plaintext-symmetric.json';
+import {Base64} from "js-base64";
+import {SymmetricService} from "../../src/symmetric/symmetric_service";
+import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 
 let symmetricService: SymmetricService;
 
@@ -27,14 +25,14 @@ beforeAll(() => {
 	symmetricService = new SymmetricService();
 });
 
-describe("SymmetricService calling", () => {
+describe("", () => {
 	describe('getPlaintextSymmetric with real values gives expected output', () => {
 
 		interface JsonFileArgument {
 			encryption_key: ImmutableUint8Array;
 			ciphertext: ImmutableUint8Array;
 			nonce: ImmutableUint8Array;
-			associated_data: ImmutableArray<string>;
+			associated_data: string[];
 			plaintext: ImmutableUint8Array;
 			description: string;
 		}
@@ -47,7 +45,7 @@ describe("SymmetricService calling", () => {
 				const encryptionKey: ImmutableUint8Array = readValue(testParameters.input.encryption_key);
 				const ciphertext: ImmutableUint8Array = readValue(testParameters.input.ciphertext);
 				const nonce: ImmutableUint8Array = readValue(testParameters.input.nonce);
-				const associatedData: ImmutableArray<string> = ImmutableArray.from(testParameters.input.associated_data);
+				const associatedData: string[] = testParameters.input.associated_data;
 
 				const plaintext: ImmutableUint8Array = readValue(testParameters.output.plaintext);
 
@@ -83,7 +81,7 @@ describe("SymmetricService calling", () => {
 	test("genCiphertextSymmetric and then getPlaintextSymmetric returns initial plaintext", async () => {
 		const key = SecureRandomGenerator.genRandomBytes(256 / 8); // 32 bytes
 		const plainText = SecureRandomGenerator.genRandomBytes(44);
-		const associatedData = ImmutableArray.of("a", "b", "c");
+		const associatedData = ["a", "b", "c"];
 
 		const encText = await symmetricService.genCiphertextSymmetric(key, plainText, associatedData);
 		const decText = await symmetricService.getPlaintextSymmetric(key, encText.ciphertext, encText.nonce, associatedData);

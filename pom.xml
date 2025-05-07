@@ -45,7 +45,8 @@
         <sonar.skipDesign>true</sonar.skipDesign>
         <sonar.javascript.lcov.reportPaths>${project.basedir}/coverage/lcov.info</sonar.javascript.lcov.reportPaths>
         <sonar.coverage.exclusions>**/test/**/*,**/tests/**/*</sonar.coverage.exclusions>
-        <sonar.sources>src,test</sonar.sources>
+        <sonar.sources>src</sonar.sources>
+        <sonar.tests>test</sonar.tests>
         <sonar.typescript.tsconfigPath>tsconfig.json</sonar.typescript.tsconfigPath>
         <sonar-maven-plugin.version>5.1.0.4751</sonar-maven-plugin.version>
     </properties>

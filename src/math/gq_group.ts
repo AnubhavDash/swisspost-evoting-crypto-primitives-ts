@@ -28,10 +28,10 @@ import {ImmutableBigInteger} from "../immutable_big_integer";
  * <p>Instances of this class are immutable.
  */
 export class GqGroup implements MathematicalGroup<GqGroup> {
-	readonly p: ImmutableBigInteger;
-	readonly q: ImmutableBigInteger;
-	readonly generator: GqElement;
-	readonly identity: GqElement;
+	private readonly pInternal: ImmutableBigInteger;
+	private readonly qInternal: ImmutableBigInteger;
+	private readonly generatorInternal: GqElement;
+	private readonly identityInternal: GqElement;
 
 	/**
 	 * @param p The modulus.
@@ -55,27 +55,43 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 		checkNotNull(g, "Group Gq parameter g should not be null");
 
 		// Validate p
-		this.p = p;
+		this.pInternal = p;
 
 		// Validate q
-		checkArgument(q.signum() > 0);
+		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0);
 		checkArgument(q.compareTo(p) < 0);
 		const computedP: ImmutableBigInteger = q.multiply(ImmutableBigInteger.fromNumber(2)).add(ImmutableBigInteger.ONE);
 		checkArgument(computedP.equals(p), "Group Gq parameter p must be equal to 2q + 1");
-		this.q = q;
+		this.qInternal = q;
 
 		// Validate g
 		checkArgument(g.compareTo(ImmutableBigInteger.ONE) > 0);
 		checkArgument(g.compareTo(p) < 0);
 		checkArgument(this.isGroupMember(g), `Group Gq generator g ${g} must be a member of the group`);
-		this.generator = GqElement.fromValue(g, this);
+		this.generatorInternal = GqElement.fromValue(g, this);
 
-		this.identity = GqElement.fromValue(ImmutableBigInteger.ONE, this);
+		this.identityInternal = GqElement.fromValue(ImmutableBigInteger.ONE, this);
+	}
+
+	get p(): ImmutableBigInteger {
+		return this.pInternal;
+	}
+
+	get q(): ImmutableBigInteger {
+		return this.qInternal;
+	}
+
+	get generator(): GqElement {
+		return this.generatorInternal;
+	}
+
+	get identity(): GqElement {
+		return this.identityInternal;
 	}
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
-		return value != null && value.signum() > 0 && value.compareTo(this.p) < 0 &&
-			value.jacobi(this.p) == 1;
+		return value != null && value.compareTo(ImmutableBigInteger.ZERO) > 0 && value.compareTo(this.pInternal) < 0 &&
+			value.jacobi(this.pInternal) == 1;
 	}
 
 	public equals(o: GqGroup): boolean {
@@ -86,7 +102,7 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 			return false;
 		}
 
-		return this.p.equals(o.p) && this.q.equals(o.q) && this.generator.value.equals(o.generator.value);
+		return this.pInternal.equals(o.pInternal) && this.qInternal.equals(o.qInternal) && this.generatorInternal.value.equals(o.generatorInternal.value);
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {

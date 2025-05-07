@@ -34,22 +34,34 @@ import {GroupVectorElement} from "../group_vector_element";
  */
 export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGroup> {
 
-	readonly gamma: GqElement;
-	readonly phis: GroupVector<GqElement, GqGroup>;
-	readonly group: GqGroup;
+	private readonly gammaInternal: GqElement;
+	private readonly phisInternal: GroupVector<GqElement, GqGroup>;
+	private readonly groupInternal: GqGroup;
 
 	// Private constructor without input validation. Used only to internally construct new ciphertext whose elements have already been validated.
 	private constructor(gamma: GqElement, phis: GroupVector<GqElement, GqGroup>) {
-		this.gamma = gamma;
-		this.phis = phis;
-		this.group = gamma.group;
+		this.gammaInternal = gamma;
+		this.phisInternal = phis;
+		this.groupInternal = gamma.group;
+	}
+
+	get gamma(): GqElement {
+		return this.gammaInternal;
+	}
+
+	get phis(): GroupVector<GqElement, GqGroup> {
+		return this.phisInternal;
+	}
+
+	get group(): GqGroup {
+		return this.groupInternal;
 	}
 
 	/**
 	 * @return the number of phis in the ciphertext.
 	 */
 	get size(): number {
-		return this.phis.elements.length;
+		return this.phisInternal.elements.length;
 	}
 
 	/**
@@ -152,11 +164,11 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 	 * @return the ith phi element.
 	 */
 	get(i: number): GqElement {
-		return this.phis.get(i);
+		return this.phisInternal.get(i);
 	}
 
 	stream(): GqElement[] {
-		return [this.gamma, ...this.phis.elements];
+		return [this.gammaInternal, ...this.phisInternal.elements];
 	}
 
 	toHashableForm(): Hashable {
@@ -171,9 +183,9 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 			return false;
 		}
 
-		return this.gamma.equals(o.gamma)
-			&& this.phis.group.equals(o.phis.group)
-			&& this.phis.elements.every((el, index) => el.equals(o.phis.get(index)));
+		return this.gammaInternal.equals(o.gammaInternal)
+			&& this.phisInternal.group.equals(o.phisInternal.group)
+			&& this.phisInternal.elements.every((el, index) => el.equals(o.phisInternal.get(index)));
 	}
 
 

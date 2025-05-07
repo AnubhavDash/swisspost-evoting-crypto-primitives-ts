@@ -32,7 +32,7 @@ import {GroupVectorElement} from "../group_vector_element";
  */
 export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGroup> {
 
-	private readonly publicKeyElements: GroupVector<GqElement, GqGroup>;
+	private readonly publicKeyElementsInternal: GroupVector<GqElement, GqGroup>;
 
 	/**
 	 * Creates an {@link ElGamalMultiRecipientPublicKey} object.
@@ -46,28 +46,28 @@ export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGrou
 	 *                    </ul>
 	 */
 	constructor(keyElements: GqElement[]) {
-		this.publicKeyElements = GroupVector.from(keyElements);
-		checkArgument(this.publicKeyElements.elementSize > 0, "An ElGamal public key must not be empty.")
+		this.publicKeyElementsInternal = GroupVector.from(keyElements);
+		checkArgument(this.publicKeyElementsInternal.elementSize > 0, "An ElGamal public key must not be empty.")
 	}
 
 	get group(): GqGroup {
-		return this.publicKeyElements.group;
+		return this.publicKeyElementsInternal.group;
 	}
 
 	get size(): number {
-		return this.publicKeyElements.elements.length;
+		return this.publicKeyElementsInternal.elements.length;
 	}
 
 	get(i: number): GqElement {
-		return this.publicKeyElements.get(i);
+		return this.publicKeyElementsInternal.get(i);
 	}
 
 	stream(): GqElement[] {
-		return this.publicKeyElements.elements;
+		return this.publicKeyElementsInternal.elements;
 	}
 
 	toHashableForm(): Hashable {
-		return this.publicKeyElements.toHashableForm();
+		return this.publicKeyElementsInternal.toHashableForm();
 	}
 
 	equals(o: ElGamalMultiRecipientPublicKey): boolean {
@@ -77,7 +77,7 @@ export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGrou
 		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this.publicKeyElements.equals(o.publicKeyElements);
+		return this.publicKeyElementsInternal.equals(o.publicKeyElementsInternal);
 	}
 
 }

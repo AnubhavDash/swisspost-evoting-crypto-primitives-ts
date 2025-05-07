@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import jsSHA from "ev-jssha";
+import jsSHA from "jssha";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkNotNull} from "../validation/preconditions";
 
@@ -22,7 +22,8 @@ import {checkNotNull} from "../validation/preconditions";
  */
 export class MessageDigest {
 
-	private readonly algorithm = "SHA3-256";
+	private readonly formatInternal = "UINT8ARRAY";
+	private readonly algorithmInternal = "SHA3-256";
 
 	constructor() {
 		if (!jsSHA) {
@@ -38,11 +39,11 @@ export class MessageDigest {
 	 */
 	public digest(data: ImmutableUint8Array): ImmutableUint8Array {
 		checkNotNull(data);
-		let hash = new jsSHA(this.algorithm);
+		let hash = new jsSHA(this.algorithmInternal, this.formatInternal);
 
 		hash.update(data.value());
 
-		return ImmutableUint8Array.from(hash.getHash());
+		return ImmutableUint8Array.from(hash.getHash(this.formatInternal));
 	}
 
 }

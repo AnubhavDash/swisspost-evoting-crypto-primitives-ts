@@ -22,17 +22,15 @@ import RandomSource = verificatum.base.RandomSource;
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {cutToBitLength} from "./arrays";
 import {byteArrayToInteger} from "./conversions";
-import {checkArgument} from "./validation/preconditions";
 
 export class ImmutableBigInteger {
 
     static ZERO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ZERO);
     static ONE: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ONE);
-    static TWO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.TWO);
-    private readonly bigInteger: BigInteger;
+    private readonly bigIntegerInternal: BigInteger;
 
     private constructor(value: BigInteger) {
-        this.bigInteger = value;
+        this.bigIntegerInternal = value;
     }
 
     // Public constructors
@@ -43,7 +41,7 @@ export class ImmutableBigInteger {
      * @param value the ImmutableBigInteger from which to construct an ImmutableBigInteger.
      */
     static copy(value: ImmutableBigInteger): ImmutableBigInteger {
-        return new this(value.bigInteger);
+        return new this(value.bigIntegerInternal);
     }
 
     /**
@@ -85,63 +83,63 @@ export class ImmutableBigInteger {
      * Delegates the add function to the backing {@link BigInteger}.
      */
     public add(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.add(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.add(val.bigIntegerInternal));
     }
 
     /**
      * Delegates the bitLength function to the backing {@link BigInteger}.
      */
     public bitLength(): number {
-        return this.bigInteger.bitLength();
+        return this.bigIntegerInternal.bitLength();
     }
 
     /**
      * Delegates the compareTo function to the backing {@link BigInteger}.
      */
     public compareTo(val: ImmutableBigInteger): number {
-        return this.bigInteger.compareTo(val.bigInteger);
+        return this.bigIntegerInternal.compareTo(val.bigIntegerInternal);
     }
 
     /**
      * Delegates the equals function to the backing {@link BigInteger}.
      */
     public equals(val: ImmutableBigInteger): boolean {
-        return this.bigInteger.equals(val.bigInteger);
+        return this.bigIntegerInternal.equals(val.bigIntegerInternal);
     }
 
     /**
      * Delegates the gcd function to the backing {@link BigInteger}.
      */
     public gcd(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.gcd(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.gcd(val.bigIntegerInternal));
     }
 
     /**
      * Delegates the intValue function to the backing {@link BigInteger}.
      */
     public intValue(): number {
-        return this.bigInteger.intValue();
+        return this.bigIntegerInternal.intValue();
     }
 
     /**
      * Computes the Jacobi symbol
      */
     public jacobi(other: ImmutableBigInteger): number {
-        return this.bigInteger.jacobi(other.bigInteger);
+        return this.bigIntegerInternal.jacobi(other.bigIntegerInternal);
     }
 
     /**
      * Delegates the mod function to the backing {@link BigInteger}.
      */
     public mod(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.mod(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.mod(val.bigIntegerInternal));
     }
 
     /**
      * Delegates the modInverse function to the backing {@link BigInteger}.
      */
     public modInverse(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.modInverse(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.modInverse(val.bigIntegerInternal));
     }
 
     /**
@@ -162,7 +160,7 @@ export class ImmutableBigInteger {
             e = exponent;
         }
 
-        return new ImmutableBigInteger(b.bigInteger.modPow(e.bigInteger, modulus.bigInteger));
+        return new ImmutableBigInteger(b.bigIntegerInternal.modPow(e.bigIntegerInternal, modulus.bigIntegerInternal));
     }
 
     /**
@@ -180,58 +178,49 @@ export class ImmutableBigInteger {
      * Delegates the multiply function to the backing {@link BigInteger}.
      */
     public multiply(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.multiply(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.multiply(val.bigIntegerInternal));
     }
 
     /**
      * Delegates the divide function to the backing {@link BigInteger}.
      */
     public divide(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.divide(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.divide(val.bigIntegerInternal));
     }
 
     /**
      * Delegates the negate function to the backing {@link BigInteger}.
      */
     public negate(): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.negate());
+        return new ImmutableBigInteger(this.bigIntegerInternal.negate());
     }
 
     /**
      * Delegates the signum function to the backing {@link BigInteger}.
      */
     public signum(): number {
-        return this.bigInteger.signum();
+        return this.bigIntegerInternal.signum();
     }
 
     /**
      * Delegates the subtract function to the backing {@link BigInteger}.
      */
     public subtract(val: ImmutableBigInteger): ImmutableBigInteger {
-        return new ImmutableBigInteger(this.bigInteger.subtract(val.bigInteger));
+        return new ImmutableBigInteger(this.bigIntegerInternal.subtract(val.bigIntegerInternal));
     }
 
     /**
      * Delegates the testBit function to the backing {@link BigInteger}.
      */
     public testBit(n: number): boolean {
-        return this.bigInteger.testBit(n);
+        return this.bigIntegerInternal.testBit(n);
     }
 
     /**
      * Delegates the toByteArray function to the backing {@link BigInteger}.
      */
     public toByteArray(): number[] {
-        return [...this.bigInteger.toByteArray()];
-    }
-
-    /**
-     * Performs a shiftLeft operation by the given number of bits.
-     * @param n the number of bits to shift to the left. Must be greater than or equal to zero.
-     */
-    public shiftLeft(n: number): ImmutableBigInteger {
-        checkArgument(n >= 0, "The shift number n must be greater than or equal to zero.");
-        return new ImmutableBigInteger(this.bigInteger.shiftLeft(n));
+        return [...this.bigIntegerInternal.toByteArray()];
     }
 
     /**
@@ -243,14 +232,14 @@ export class ImmutableBigInteger {
         if (r == null || r < 2 || r > 36) {
             radix = 10;
         }
-        return this.bigInteger.toString(radix);
+        return this.bigIntegerInternal.toString(radix);
     }
 
     /**
      * Returns a {@link BigInteger} from the backing {@link BigInteger}.
      */
     public toBigInteger(): BigInteger {
-        return new BigInteger(this.bigInteger.toString(16));
+        return new BigInteger(this.bigIntegerInternal.toString(16));
     }
 
 }

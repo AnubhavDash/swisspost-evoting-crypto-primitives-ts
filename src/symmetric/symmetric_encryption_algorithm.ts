@@ -17,12 +17,20 @@
 import {CipherGCMTypes} from "crypto";
 
 export class SymmetricEncryptionAlgorithm {
-	readonly algorithmName: CipherGCMTypes;
-	readonly nonceLength: number;
+	private readonly algorithmNameInternal: CipherGCMTypes;
+	private readonly nonceLengthInternal: number;
 
 	private constructor(algorithmName: CipherGCMTypes, nonceLength: number) {
-		this.algorithmName = algorithmName;
-		this.nonceLength = nonceLength;
+		this.algorithmNameInternal = algorithmName;
+		this.nonceLengthInternal = nonceLength;
+	}
+
+	get algorithmName(): CipherGCMTypes {
+		return this.algorithmNameInternal;
+	}
+
+	get nonceLength(): number {
+		return this.nonceLengthInternal;
 	}
 
 	public static AES256_GCM_NOPADDING(): SymmetricEncryptionAlgorithm {

@@ -13,24 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqGroup} from "../../src/math/gq_group";
-import {ZqGroup} from "../../src/math/zq_group";
-import {GqElement} from "../../src/math/gq_element";
 import {ZqElement} from "../../src/math/zq_element";
-import {HashService} from "../../src/hashing/hash_service";
-import {SchnorrProof} from "../../src/zeroknowledgeproofs/schnorr_proof";
+import {GqGroup} from "../../src/math/gq_group";
+import {GqElement} from "../../src/math/gq_element";
 import {RandomService} from "../../src/math/random_service";
 import {GroupTestData} from "../tools/data/group_test_data";
-import {ImmutableArray} from "../../src/immutable_array";
-import {TestHashService} from "../hashing/test_hash_service";
-import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ZqGroup} from "../../src/math/zq_group";
 import {SchnorrProofService} from "../../src/zeroknowledgeproofs/schnorr_proof_service";
+import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-
+import {TestHashService} from "../hashing/test_hash_service";
+import {HashService} from "../../src/hashing/hash_service";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import realValuesJson from './verify-schnorr.json';
+import {GqGroupGenerator} from "../tools/gq_group_generator";
+import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
+import {SchnorrProof} from "../../src/zeroknowledgeproofs/schnorr_proof";
 
 const group = GroupTestData.getGroup();
 const randomService = new RandomService();
@@ -84,13 +82,13 @@ describe("SchnorrProofService calling", () => {
 
 		let witness: ZqElement;
 		let statement: GqElement;
-		let auxiliaryInformation: ImmutableArray<string>;
+		let auxiliaryInformation: string[];
 
 		beforeEach(() => {
 			const testValues = new TestValues();
 			witness = new ZqGroupGenerator(testValues.zqGroup).genRandomZqElementMember();
 			statement = new GqGroupGenerator(testValues.gqGroup).genMember().group.generator.exponentiate(witness);
-			auxiliaryInformation = ImmutableArray.of("asdfsdfglkm", "sdfsd0sdfksédf");
+			auxiliaryInformation = ["asdfsdfglkm", "sdfsd0sdfksédf"];
 		});
 
 		test("valid parameters does not throw", () => {
@@ -106,7 +104,7 @@ describe("SchnorrProofService calling", () => {
 		});
 
 		test("aux information containing null throws IllegalArgumentError", () => {
-			const auxiliaryInformationWithNull = ImmutableArray.of("test", null);
+			const auxiliaryInformationWithNull = ["test", null];
 			expect(() => schnorrProofService.genSchnorrProof(witness, statement, auxiliaryInformationWithNull))
 				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
@@ -130,7 +128,7 @@ describe("SchnorrProofService calling", () => {
 		let schnorrProof: SchnorrProof;
 		let witness: ZqElement;
 		let statement: GqElement;
-		const auxiliaryInformation = ImmutableArray.of("aux", "4");
+		const auxiliaryInformation = ["aux", "4"];
 
 		beforeEach(() => {
 			const testValues = new TestValues();
@@ -158,7 +156,7 @@ describe("SchnorrProofService calling", () => {
 		});
 
 		test("aux information containing null throws IllegalArgumentError", () => {
-			const auxiliaryInformationWithNull = ImmutableArray.of("test", null);
+			const auxiliaryInformationWithNull = ["test", null];
 			expect(() => schnorrProofService.genSchnorrProof(witness, statement, auxiliaryInformationWithNull))
 				.toThrow(new IllegalArgumentError("The auxiliary information must not contain null objects."));
 		});
@@ -168,7 +166,7 @@ describe("SchnorrProofService calling", () => {
 			interface JsonFileArgument {
 				schnorrProof: SchnorrProof;
 				statement: GqElement,
-				auxiliaryInformation: ImmutableArray<string>;
+				auxiliaryInformation: string[];
 				result: boolean;
 				description: string;
 			}
@@ -200,7 +198,7 @@ describe("SchnorrProofService calling", () => {
 					const schnorrProof: SchnorrProof = new SchnorrProof(e, z);
 
 					// Parse auxiliary information parameters.
-					const auxiliaryInformation: ImmutableArray<string> = ImmutableArray.from(testParameters.input.additional_information);
+					const auxiliaryInformation: string[] = testParameters.input.additional_information;
 
 					// Parse output parameters
 					const result: boolean = testParameters.output.result;

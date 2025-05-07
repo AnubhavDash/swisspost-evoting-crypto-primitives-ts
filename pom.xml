@@ -43,11 +43,11 @@
         <!--  Sonar  -->
         <sonar.scm.disabled>true</sonar.scm.disabled>
         <sonar.skipDesign>true</sonar.skipDesign>
-        <sonar.coverage.jacoco.xmlReportPaths>${project.basedir}/target/site/jacoco/jacoco.xml
-        </sonar.coverage.jacoco.xmlReportPaths>
         <sonar.javascript.lcov.reportPaths>${project.basedir}/coverage/lcov.info</sonar.javascript.lcov.reportPaths>
         <sonar.coverage.exclusions>**/test/**/*,**/tests/**/*</sonar.coverage.exclusions>
+        <sonar.sources>src,test</sonar.sources>
         <sonar.typescript.tsconfigPath>tsconfig.json</sonar.typescript.tsconfigPath>
+        <sonar-maven-plugin.version>5.1.0.4751</sonar-maven-plugin.version>
     </properties>
 
     <build>
@@ -190,6 +190,11 @@
                 <configuration>
                     <preparationGoals>clean install</preparationGoals>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>${sonar-maven-plugin.version}</version>
             </plugin>
 
             <plugin>

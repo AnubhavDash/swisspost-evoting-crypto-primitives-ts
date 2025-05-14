@@ -31,8 +31,8 @@ export class SchnorrProofService {
 
   private static readonly SCHNORR_PROOF = "SchnorrProof";
 
-  private randomServiceInternal: RandomService;
-  private hashServiceInternal: HashService;
+  private readonly randomServiceInternal: RandomService;
+  private readonly hashServiceInternal: HashService;
 
   public constructor(randomService: RandomService, hashService: HashService) {
     this.randomServiceInternal = checkNotNull(randomService);

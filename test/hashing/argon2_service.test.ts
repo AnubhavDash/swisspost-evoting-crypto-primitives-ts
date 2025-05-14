@@ -13,18 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
-import {Argon2Service} from "../../src/hashing/argon2_service";
-import {Base64} from "js-base64";
-import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import genArgon2idJson from './gen-argon2id.json';
 import getArgon2idJson from './get-argon2id.json';
 import {Argon2Profile} from "../../src/hashing/argon2_profile";
+import {Argon2Service} from "../../src/hashing/argon2_service";
+import {Base64Service} from "../../src/math/base64_service";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 
 jest.mock("../../src/generator/secure_random_generator.ts")
 
-let argon2Service: Argon2Service
+let argon2Service: Argon2Service;
+const base64Service = new Base64Service();
 const genRandomBytesMock = jest.fn();
 
 beforeAll(() => {
@@ -41,14 +42,14 @@ describe("genArgon2id with", () => {
 			const context = x.context;
 			argon2Service = new Argon2Service(getArgon2Profile(context.m, context.p, context.i));
 
-			const salt = ImmutableUint8Array.from(Base64.toUint8Array(x.mocked.s));
+			const salt = ImmutableUint8Array.from(base64Service.base64Decode(x.mocked.s));
 			genRandomBytesMock.mockReturnValue(salt);
 
-			const inputKeyingMaterial = ImmutableUint8Array.from(Base64.toUint8Array(x.input.k));
+			const inputKeyingMaterial = ImmutableUint8Array.from(base64Service.base64Decode(x.input.k));
 			const actualHash = await argon2Service.genArgon2id(inputKeyingMaterial);
 
-			const expectedHash = Base64.toUint8Array(x.output.t);
-			const expectedSalt = Base64.toUint8Array(x.output.s);
+			const expectedHash = base64Service.base64Decode(x.output.t);
+			const expectedSalt = base64Service.base64Decode(x.output.s);
 
 			expect(actualHash.tag.value()).toEqual(expectedHash);
 			expect(actualHash.salt.value()).toEqual(expectedSalt);
@@ -64,11 +65,11 @@ describe("getArgon2id with", () => {
 			const context = x.context;
 			argon2Service = new Argon2Service(getArgon2Profile(context.m, context.p, context.i));
 
-			const inputKeyingMaterial = ImmutableUint8Array.from(Base64.toUint8Array(x.input.k));
-			const salt = ImmutableUint8Array.from(Base64.toUint8Array(x.input.s));
+			const inputKeyingMaterial = ImmutableUint8Array.from(base64Service.base64Decode(x.input.k));
+			const salt = ImmutableUint8Array.from(base64Service.base64Decode(x.input.s));
 			const actualHash = await argon2Service.getArgon2id(inputKeyingMaterial, salt);
 
-			const expectedHash = Base64.toUint8Array(x.output.t);
+			const expectedHash = base64Service.base64Decode(x.output.t);
 
 			expect(actualHash.value()).toEqual(expectedHash);
 		}

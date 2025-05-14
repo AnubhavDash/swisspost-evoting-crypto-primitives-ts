@@ -13,8 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MathematicalGroup} from "./math/mathematical_group";
 import {Hashable} from "./hashing/hashable";
+import {MathematicalGroup} from "./math/mathematical_group";
 
 /**
  * Elements of a GroupVector or GroupMatrix.

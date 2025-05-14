@@ -16,19 +16,19 @@
 /**
  * Wraps a {@link BigInteger} to provide immutability.
  */
-import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
-import {verificatum} from 'vts';
 import RandomSource = verificatum.base.RandomSource;
-import {ImmutableUint8Array} from "./immutable_uint8Array";
+import {verificatum} from 'vts';
+import {checkArgument} from "./validation/preconditions";
 import {cutToBitLength} from "./arrays";
 import {byteArrayToInteger} from "./conversions";
-import {checkArgument} from "./validation/preconditions";
+import {ImmutableUint8Array} from "./immutable_uint8Array";
+import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
 
 export class ImmutableBigInteger {
 
-    static ZERO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ZERO);
-    static ONE: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ONE);
-    static TWO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.TWO);
+    static readonly ZERO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ZERO);
+    static readonly ONE: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ONE);
+    static readonly TWO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.TWO);
     private readonly bigInteger: BigInteger;
 
     private constructor(value: BigInteger) {

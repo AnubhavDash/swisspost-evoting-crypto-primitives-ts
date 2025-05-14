@@ -13,8 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {IllegalArgumentError} from "../error/illegal_argument_error";
 import {NullPointerError} from "../error/null_pointer_error";
+import {IllegalArgumentError} from "../error/illegal_argument_error";
 
 
 export function checkArgument(b: boolean, message?: string): void {

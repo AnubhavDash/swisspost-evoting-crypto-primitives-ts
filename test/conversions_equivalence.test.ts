@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
-import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {integerToByteArray} from "../src/conversions";
+import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
+import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
 
 const secureRandomGenerator = new SecureRandomGenerator();
 

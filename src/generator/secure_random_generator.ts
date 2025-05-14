@@ -14,9 +14,10 @@
  * limitations under the License.
  */
 import * as crypto from "crypto";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {size_t, verificatum} from "vts";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+
 import RandomSource = verificatum.base.RandomSource;
 
 export class SecureRandomGenerator extends RandomSource {
@@ -38,17 +39,17 @@ export class SecureRandomGenerator extends RandomSource {
     checkArgument(size > 0, "The size must a be a positive number greater than 0.");
 
     // User agent WebAPI Crypto
-    if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
+    if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
       return ImmutableUint8Array.from(window.crypto.getRandomValues(new Uint8Array(size)));
     }
 
     // Web Workers WebAPI Crypto
-    if (typeof self !== "undefined" && self.crypto && self.crypto.getRandomValues) {
+    if (typeof self !== "undefined" && self.crypto?.getRandomValues) {
       return ImmutableUint8Array.from(self.crypto.getRandomValues(new Uint8Array(size)));
     }
 
     // NodeJS Crypto module fallback
-    if (crypto && crypto.randomBytes) {
+    if (crypto?.randomBytes) {
       return ImmutableUint8Array.from(crypto.randomBytes(size));
     }
 

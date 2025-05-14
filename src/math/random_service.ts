@@ -13,17 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ZqGroup} from "./zq_group";
+import {BYTE_SIZE} from "../constants";
 import {ZqElement} from "./zq_element";
 import {GroupVector} from "../group_vector";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {SecureRandomGenerator} from "../generator/secure_random_generator";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {cutToBitLength} from "../arrays";
-import {byteArrayToInteger} from "../conversions";
-import {BYTE_SIZE} from "../constants";
 import {ImmutableArray} from "../immutable_array";
+import {byteArrayToInteger} from "../conversions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
+import {SecureRandomGenerator} from "../generator/secure_random_generator";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class RandomService {
 	private readonly random: SecureRandomGenerator;

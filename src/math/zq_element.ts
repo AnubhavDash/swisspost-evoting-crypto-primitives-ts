@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupElement} from "./group_element";
 import {ZqGroup} from "./zq_group";
+import {GroupElement} from "./group_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableBigInteger} from "../immutable_big_integer";
 
 
 /**
@@ -50,7 +50,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 		} else {
 			val = value;
 		}
-		checkArgument(group.isGroupMember(val), `Cannot create a GroupElement with value ${val} as it is not an element of group ${group}`);
+		checkArgument(group.isGroupMember(val), `Cannot create a GroupElement with value ${val} as it is not an element of group ${group.toString()}`);
 
 		return new ZqElement(val, group);
 	}

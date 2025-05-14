@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class BigIntegerOperations {
 
-	private static MODULUS_CHECK_MESSAGE: string = "The modulus must be greater than 1";
+	private static readonly MODULUS_CHECK_MESSAGE: string = "The modulus must be greater than 1";
 
 	/**
 	 * Multiplies two {@link BigInteger}s and take the modulus.

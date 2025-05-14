@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkNotNull} from "../validation/preconditions";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
 
 /**
  * An argon2 hash composed of a tag and a salt.

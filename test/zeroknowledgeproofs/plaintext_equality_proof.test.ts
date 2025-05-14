@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupTestData} from "../tools/data/group_test_data";
-import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
 import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
-import {PlaintextEqualityProof} from "../../src/zeroknowledgeproofs/plaintext_equality_proof";
+import {GroupTestData} from "../tools/data/group_test_data";
 import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {PlaintextEqualityProof} from "../../src/zeroknowledgeproofs/plaintext_equality_proof";
 
 const group = GroupTestData.getGroup();
 const otherGroup = GroupTestData.getDifferentGqGroup(group);

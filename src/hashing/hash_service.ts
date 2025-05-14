@@ -13,21 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MessageDigest} from "./message_digest";
-import {Hashable} from "./hashable";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableArray} from "../immutable_array";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {concat, cutToBitLength} from "../arrays";
-import {byteArrayToInteger, integerToByteArray, stringToByteArray} from "../conversions";
-import {IllegalArgumentError} from "../error/illegal_argument_error";
-import {ZqElement} from "../math/zq_element";
-import {ZqGroup} from "../math/zq_group";
-import {ShakeDigest} from "./shake_digest";
-import {BYTE_SIZE} from "../constants";
 import {GqGroup} from "../math/gq_group";
+import {ZqGroup} from "../math/zq_group";
+import {Hashable} from "./hashable";
+import {BYTE_SIZE} from "../constants";
 import {GqElement} from "../math/gq_element";
+import {ZqElement} from "../math/zq_element";
+import {ShakeDigest} from "./shake_digest";
+import {MessageDigest} from "./message_digest";
+import {ImmutableArray} from "../immutable_array";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
+import {IllegalArgumentError} from "../error/illegal_argument_error";
+import {concat, cutToBitLength} from "../arrays";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {byteArrayToInteger, integerToByteArray, stringToByteArray} from "../conversions";
 
 export class HashService {
 

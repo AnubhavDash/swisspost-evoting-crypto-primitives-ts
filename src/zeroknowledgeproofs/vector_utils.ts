@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupVector} from "../group_vector";
-import {ZqElement} from "../math/zq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {GqGroup} from "../math/gq_group";
 import {ZqGroup} from "../math/zq_group";
 import {GqElement} from "../math/gq_element";
-import {GqGroup} from "../math/gq_group";
+import {ZqElement} from "../math/zq_element";
+import {GroupVector} from "../group_vector";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 /**
  * Adds the first vector to the second one element-wise.

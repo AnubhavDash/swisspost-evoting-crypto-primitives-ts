@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-import {GqElement} from "./gq_element";
-import {GqGroup} from "./gq_group";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {Primes} from "./primes";
+import {GqGroup} from "./gq_group";
+import {GqElement} from "./gq_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 import {UnsupportedOperationError} from "../error/unsupported_operation_error";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 // @ts-ignore
 // PrimeGqElement's fromValue method needs a number instead of ImmutableBigInteger

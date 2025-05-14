@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 import jsSHA from "ev-jssha";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkNotNull} from "../validation/preconditions";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
 
 /**
  * Provides functionality of a message digest algorithm. The SHA3 algorithm is used as the hashing algorithm.

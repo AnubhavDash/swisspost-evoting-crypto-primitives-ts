@@ -14,8 +14,12 @@
  * limitations under the License.
  */
 export class IllegalArgumentError extends Error {
-	constructor(m?: string) {
+	constructor(m?: string, options?: { cause?: unknown }) {
 		super(m);
+
+		if (options?.cause) {
+			(this as any).cause = options.cause; // Cast needed for older TypeScript versions
+		}
 
 		// Set the prototype explicitly.
 		Object.setPrototypeOf(this, IllegalArgumentError.prototype);

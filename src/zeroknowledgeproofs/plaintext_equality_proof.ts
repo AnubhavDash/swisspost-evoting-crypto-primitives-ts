@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupVector} from "src/group_vector";
-import {ZqElement} from "src/math/zq_element";
 import {ZqGroup} from "../math/zq_group";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableArray} from "../immutable_array";
 import {Hashable} from "../hashing/hashable";
+import {ZqElement} from "src/math/zq_element";
+import {GroupVector} from "src/group_vector";
+import {ImmutableArray} from "../immutable_array";
 import {GroupVectorElement} from "../group_vector_element";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class PlaintextEqualityProof implements GroupVectorElement<ZqGroup> {
 

@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../../src/math/gq_group";
-import {ImmutableArray} from "../../../src/immutable_array";
 import {RandomService} from "../../../src/math/random_service";
+import {ImmutableArray} from "../../../src/immutable_array";
 import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 const random: RandomService = new RandomService();

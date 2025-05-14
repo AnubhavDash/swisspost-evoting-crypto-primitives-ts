@@ -13,26 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {HashService} from "../../src/hashing/hash_service";
-import {Base64} from 'js-base64';
-import recursiveHashOfLengthJson from './recursive-hash-of-length.json';
-import recursiveHashSHA256Json from './recursive-hash-sha3-256.json';
-import recursiveHashZqJson from './recursive-hash-to-zq.json';
+import {concat} from "../../src/arrays";
+import {GqGroup} from "../../src/math/gq_group";
+import {ZqGroup} from "../../src/math/zq_group";
 import {Hashable} from "../../src/hashing/hashable";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+import {GqElement} from "../../src/math/gq_element";
+import {ZqElement} from "../../src/math/zq_element";
+import {HashService} from "../../src/hashing/hash_service";
+import {Base64Service} from "../../src/math/base64_service";
+import {RandomService} from "../../src/math/random_service";
 import {MessageDigest} from "../../src/hashing/message_digest";
 import {ImmutableArray} from "../../src/immutable_array";
-import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
-import {concat} from "../../src/arrays";
-import {RandomService} from "../../src/math/random_service";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
-import {ZqElement} from "../../src/math/zq_element";
-import {ZqGroup} from "../../src/math/zq_group";
 import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 import {integerToByteArray, stringToByteArray} from "../../src/conversions";
-import {GqElement} from "../../src/math/gq_element";
-import {GqGroup} from "../../src/math/gq_group";
+
+import recursiveHashZqJson from './recursive-hash-to-zq.json';
+import recursiveHashSHA256Json from './recursive-hash-sha3-256.json';
+import recursiveHashOfLengthJson from './recursive-hash-of-length.json';
 
 const TEST_INPUT_LENGTH = 5;
 
@@ -40,12 +41,14 @@ let secureRandom: SecureRandomGenerator;
 let randomService: RandomService;
 let hashService: HashService;
 let messageDigest: MessageDigest;
+let base64Service: Base64Service;
 
 beforeAll(() => {
 	secureRandom = new SecureRandomGenerator();
 	randomService = new RandomService();
 	hashService = new HashService();
 	messageDigest = new MessageDigest();
+	base64Service = new Base64Service();
 });
 
 
@@ -57,7 +60,7 @@ describe("recursiveHash", () => {
 			test(x.description, () => {
 				const values: Hashable = readInput(x.input.values);
 
-				const expectedHash: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.output.hash));
+				const expectedHash: ImmutableUint8Array = ImmutableUint8Array.from(base64Service.base64Decode(x.output.hash));
 
 				const actualHash: ImmutableUint8Array = hashService.recursiveHash(values);
 
@@ -354,7 +357,7 @@ function readInput(input: any): Hashable {
 function readValue(input: any): Hashable {
 	switch (input.type) {
 		case "bytes":
-			return ImmutableUint8Array.from(Base64.toUint8Array(input.value));
+			return ImmutableUint8Array.from(base64Service.base64Decode(input.value));
 		case "string":
 			return input.value;
 		case "integer":

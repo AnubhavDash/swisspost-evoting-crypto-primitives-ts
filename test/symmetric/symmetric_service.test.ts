@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {Base64} from "js-base64";
+import {Base64Service} from "../../src/math/base64_service";
 import {ImmutableArray} from "../../src/immutable_array";
 import {SymmetricService} from "../../src/symmetric/symmetric_service";
 import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
@@ -21,6 +21,7 @@ import {SecureRandomGenerator} from "../../src/generator/secure_random_generator
 
 import getPlaintextRealValues from './get-plaintext-symmetric.json';
 
+const base64Service = new Base64Service();
 let symmetricService: SymmetricService;
 
 beforeAll(() => {
@@ -93,5 +94,6 @@ describe("SymmetricService calling", () => {
 })
 
 function readValue(value: string): ImmutableUint8Array {
-	return ImmutableUint8Array.from(Base64.toUint8Array(value));
+	const decodedValue = base64Service.base64Decode(value);
+	return ImmutableUint8Array.from(decodedValue);
 }

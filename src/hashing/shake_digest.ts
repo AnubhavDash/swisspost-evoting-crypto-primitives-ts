@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 import jsSHA from "ev-jssha";
+import {BYTE_SIZE} from "../constants";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {BYTE_SIZE} from "../constants";
 
 /**
  * Provides functionality of a message digest algorithm. The SHAKE256 algorithm is used as the hashing algorithm.

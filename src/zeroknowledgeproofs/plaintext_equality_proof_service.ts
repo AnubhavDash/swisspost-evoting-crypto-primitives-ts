@@ -35,8 +35,8 @@ export class PlaintextEqualityProofService {
 
 	private static readonly PLAINTEXT_EQUALITY_PROOF = "PlaintextEqualityProof";
 
-	private randomService: RandomService;
-	private hashService: HashService;
+	private readonly randomService: RandomService;
+	private readonly hashService: HashService;
 
 	public constructor(randomService: RandomService, hashService: HashService) {
 		this.randomService = checkNotNull(randomService);

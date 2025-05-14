@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {checkArgument, checkNotNull} from "../../src/validation/preconditions";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {NullPointerError} from "../../src/error/null_pointer_error";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {checkArgument, checkNotNull} from "../../src/validation/preconditions";
 
 
 describe('Check argument precondition', () => {

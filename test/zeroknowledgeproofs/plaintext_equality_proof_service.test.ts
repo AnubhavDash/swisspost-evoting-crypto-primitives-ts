@@ -36,6 +36,9 @@ import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_re
 import {ElGamalMultiRecipientCiphertext} from "../../src/elgamal/elgamal_multi_recipient_ciphertext";
 
 import realValuesJson from './verify-plaintext-equality.json';
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
+import {byteArrayToInteger} from "../../src/conversions";
+import {Base64Service} from "../../src/math/base64_service";
 
 const {computePhiPlaintextEquality} = PlaintextEqualityProofService;
 
@@ -46,8 +49,8 @@ const otherGqGroupGenerator = new GqGroupGenerator(otherGroup);
 const zqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(group));
 const otherZqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(otherGroup));
 const elGamalGenerator = new ElGamalGenerator(group);
-
 const randomService = new RandomService();
+const base64Service = new Base64Service();
 const plaintextEqualityProofService = new PlaintextEqualityProofService(randomService, TestHashService.create(group.q));
 
 describe("PlaintextEqualityProofService calling", () => {
@@ -528,7 +531,7 @@ describe("PlaintextEqualityProofService calling", () => {
 					const auxiliaryInformation: ImmutableArray<string> = ImmutableArray.from(testParameters.input.i_aux);
 
 					// Parse output parameters.
-					const result: boolean = testParameters.output;
+					const result: boolean = JSON.parse(testParameters.output.output);
 
 					args.push({
 						firstCiphertext: firstCiphertext,
@@ -563,7 +566,7 @@ describe("PlaintextEqualityProofService calling", () => {
 				const actual: boolean = plaintextEqualityProofService.verifyPlaintextEquality(firstCiphertext, secondCiphertext, firstPublicKey,
 					secondPublicKey, plaintextEqualityProof, auxiliaryInformation);
 
-				expect(result === actual);
+				expect(result === actual).toBeTruthy();
 			});
 		});
 	});
@@ -577,5 +580,7 @@ function readValues(input: ImmutableArray<string>): ImmutableArray<ImmutableBigI
 }
 
 function readValue(value: string): ImmutableBigInteger {
-	return ImmutableBigInteger.fromString(value.substring(2), 16);
+	const decodedValue = base64Service.base64Decode(value);
+	const immutableUint8Array = ImmutableUint8Array.from(decodedValue);
+	return byteArrayToInteger(immutableUint8Array);
 }

@@ -15,11 +15,11 @@
  */
 import {GqGroup} from "../../src/math/gq_group";
 import {GqElement} from "../../src/math/gq_element";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
+import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
 
 let generator: GqGroupGenerator;
 

@@ -72,7 +72,7 @@ export class SymmetricAuthenticatedEncryptionService {
 
 	async authenticatedEncryption(encryptionKey: ImmutableUint8Array, nonce: ImmutableUint8Array, plaintext: ImmutableUint8Array,
 								  associatedData: ImmutableUint8Array): Promise<ImmutableUint8Array> {
-		if (typeof window !== "undefined" && window.crypto && window.crypto.subtle && window.crypto.subtle.encrypt) {
+		if (typeof window !== "undefined" && window?.crypto?.subtle?.encrypt) {
 			const key = await window.crypto.subtle.importKey("raw", encryptionKey.value(), {name: "AES-GCM", length: 256}, false, ["encrypt"]);
 			const ciphertext = await window.crypto.subtle.encrypt({
 					name: "AES-GCM",
@@ -86,7 +86,7 @@ export class SymmetricAuthenticatedEncryptionService {
 			return ImmutableUint8Array.from(new Uint8Array(ciphertext));
 		}
 
-		if (crypto && crypto.createCipheriv) {
+		if (crypto?.createCipheriv) {
 			const cipher = crypto.createCipheriv("aes-256-gcm", encryptionKey.value(), nonce.value(), {
 				authTagLength: 16
 			});
@@ -101,7 +101,7 @@ export class SymmetricAuthenticatedEncryptionService {
 
 	async authenticatedDecryption(encryptionKey: ImmutableUint8Array, nonce: ImmutableUint8Array, ciphertextWithAuthTag: ImmutableUint8Array,
 								  associatedData: ImmutableUint8Array): Promise<ImmutableUint8Array> {
-		if (typeof self !== "undefined" && self.crypto && self.crypto.subtle && self.crypto.subtle.decrypt) {
+		if (typeof self !== "undefined" && self?.crypto?.subtle?.decrypt) {
 			const key = await self.crypto.subtle.importKey("raw", encryptionKey.value(), {name: "AES-GCM", length: 256}, false, ["decrypt"]);
 			const plaintext = await self.crypto.subtle.decrypt({
 					name: "AES-GCM",
@@ -115,7 +115,7 @@ export class SymmetricAuthenticatedEncryptionService {
 			return ImmutableUint8Array.from(new Uint8Array(plaintext));
 		}
 
-		if (crypto && crypto.createDecipheriv) {
+		if (crypto?.createDecipheriv) {
 			let decipher = crypto.createDecipheriv("aes-256-gcm", encryptionKey.value(), nonce.value(), {
 				authTagLength: 16
 			});

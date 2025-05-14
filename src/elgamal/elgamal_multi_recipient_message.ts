@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
+import {Hashable} from "../hashing/hashable";
+import {GqElement} from "../math/gq_element";
 import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
-import {Hashable} from "../hashing/hashable";
 import {GroupVectorElement} from "../group_vector_element";
 
 export class ElGamalMultiRecipientMessage implements GroupVectorElement<GqGroup> {

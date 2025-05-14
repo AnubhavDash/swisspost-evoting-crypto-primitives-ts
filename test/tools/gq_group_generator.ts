@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../src/math/gq_group";
-import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 import {GqElement} from "../../src/math/gq_element";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
-import {GroupVector} from "../../src/group_vector";
-import {verificatum} from "vts";
 import RandomSource = verificatum.base.RandomSource;
+import {verificatum} from "vts";
+import {GroupVector} from "../../src/group_vector";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 
 export class GqGroupGenerator {
 	private readonly groupInternal: GqGroup;

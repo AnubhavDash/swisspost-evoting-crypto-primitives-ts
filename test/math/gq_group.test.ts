@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../src/math/gq_group";
-import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {GqElement} from "../../src/math/gq_element";
+import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 
 let p: ImmutableBigInteger;

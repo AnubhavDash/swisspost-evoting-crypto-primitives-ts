@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {checkNotNull} from "../validation/preconditions";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
 
 /**
  * A symmetric ciphertext composed of a ciphertext and nonce.

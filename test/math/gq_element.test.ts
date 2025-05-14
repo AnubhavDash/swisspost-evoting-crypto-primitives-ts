@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../src/math/gq_group";
-import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {GqElement} from "../../src/math/gq_element";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ZqGroup} from "../../src/math/zq_group";
+import {GqElement} from "../../src/math/gq_element";
 import {ZqElement} from "../../src/math/zq_element";
+import {GqGroupGenerator} from "../tools/gq_group_generator";
+import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 
 let g: ImmutableBigInteger;

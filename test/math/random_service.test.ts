@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {RandomService} from "../../src/math/random_service";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
-import {ZqGroup} from "../../src/math/zq_group";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {RandomService} from "../../src/math/random_service";
 import {BASE16_ALPHABET} from "../../src/math/base16-alphabet";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 
 const randomService: RandomService = new RandomService();

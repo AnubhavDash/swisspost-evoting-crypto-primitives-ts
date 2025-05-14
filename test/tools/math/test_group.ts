@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MathematicalGroup} from "../../../src/math/mathematical_group";
 import {GroupElement} from "../../../src/math/group_element";
-import {UnsupportedOperationError} from "../../../src/error/unsupported_operation_error";
+import {MathematicalGroup} from "../../../src/math/mathematical_group";
 import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
+import {UnsupportedOperationError} from "../../../src/error/unsupported_operation_error";
 
 
 export class TestGroup implements MathematicalGroup<TestGroup> {

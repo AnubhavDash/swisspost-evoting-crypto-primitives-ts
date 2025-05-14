@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {BigIntegerOperations} from "../../src/math/big_integer_operations";
 import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {BigIntegerOperations} from "../../src/math/big_integer_operations";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 const MINUS_ONE: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
 const ZERO: ImmutableBigInteger = ImmutableBigInteger.ZERO;

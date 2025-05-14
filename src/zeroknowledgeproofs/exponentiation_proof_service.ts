@@ -32,8 +32,8 @@ export class ExponentiationProofService {
 
 	private static readonly EXPONENTIATION_PROOF = "ExponentiationProof";
 
-	private randomServiceInternal: RandomService;
-	private hashServiceInternal: HashService;
+	private readonly randomServiceInternal: RandomService;
+	private readonly hashServiceInternal: HashService;
 
 	public constructor(randomService: RandomService, hashService: HashService) {
 		this.randomServiceInternal = checkNotNull(randomService);
@@ -150,7 +150,7 @@ export class ExponentiationProofService {
 	 *                                  <ul>
 	 *                                      <li>the auxiliary information contains null elements</li>
 	 *                                      <li>the bases are empty</li>
-	 *                                      <li>the exponentations do not have the same size as the bases</li>
+	 *                                      <li>the exponentiations do not have the same size as the bases</li>
 	 *                                      <li>the bases and the exponentiations do not have the same group</li>
 	 *                                      <li>the exponentiation proof does not have the same group order as the bases and the exponentiations</li>
 	 *                                      <li>the group order q's bit length is smaller than the hash service's hash length</li>

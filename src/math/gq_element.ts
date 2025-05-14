@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 import {GqGroup} from "./gq_group";
-import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableBigInteger} from "../immutable_big_integer";
 import {GroupElement} from "./group_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {BigIntegerOperations} from "./big_integer_operations";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 
 /**
@@ -86,7 +86,7 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(group);
 		checkArgument(
 			group.isGroupMember(value),
-			`Cannot create a GqElement with value ${value} as it is not an element of group ${group}`
+			`Cannot create a GqElement with value ${value} as it is not an element of group ${group.toString()}`
 		);
 
 		return new GqElement(value, group);
@@ -108,6 +108,10 @@ export class GqElement extends GroupElement<GqGroup> {
 
 		const y: ImmutableBigInteger = BigIntegerOperations.modExponentiate(element, ImmutableBigInteger.fromNumber(2), group.p);
 		return new GqElement(y, group);
+	}
+
+	public toString(): string {
+		return "GqElement [value=" + this.value + "," + this.group.toString() + "]";
 	}
 }
 

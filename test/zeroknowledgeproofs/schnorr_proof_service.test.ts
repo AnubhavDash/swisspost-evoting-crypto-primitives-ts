@@ -19,14 +19,17 @@ import {GqElement} from "../../src/math/gq_element";
 import {ZqElement} from "../../src/math/zq_element";
 import {HashService} from "../../src/hashing/hash_service";
 import {SchnorrProof} from "../../src/zeroknowledgeproofs/schnorr_proof";
-import {RandomService} from "../../src/math/random_service";
+import {Base64Service} from "../../src/math/base64_service";
 import {GroupTestData} from "../tools/data/group_test_data";
+import {RandomService} from "../../src/math/random_service";
 import {ImmutableArray} from "../../src/immutable_array";
 import {TestHashService} from "../hashing/test_hash_service";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
+import {byteArrayToInteger} from "../../src/conversions";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {SchnorrProofService} from "../../src/zeroknowledgeproofs/schnorr_proof_service";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
@@ -34,6 +37,7 @@ import realValuesJson from './verify-schnorr.json';
 
 const group = GroupTestData.getGroup();
 const randomService = new RandomService();
+const base64Service = new Base64Service();
 const hashService = TestHashService.create(group.q);
 const schnorrProofService = new SchnorrProofService(randomService, hashService);
 const gqGroupGenerator = new GqGroupGenerator(group);
@@ -203,7 +207,7 @@ describe("SchnorrProofService calling", () => {
 					const auxiliaryInformation: ImmutableArray<string> = ImmutableArray.from(testParameters.input.additional_information);
 
 					// Parse output parameters
-					const result: boolean = testParameters.output.result;
+					const result: boolean = JSON.parse(testParameters.output.result);
 
 					args.push({
 						schnorrProof: schnorrProof,
@@ -238,7 +242,9 @@ describe("SchnorrProofService calling", () => {
 });
 
 function readValue(value: string): ImmutableBigInteger {
-	return ImmutableBigInteger.fromString(value.substring(2), 16);
+	const decodedValue = base64Service.base64Decode(value);
+	const immutableUint8Array = ImmutableUint8Array.from(decodedValue);
+	return byteArrayToInteger(immutableUint8Array);
 }
 
 class TestValues {

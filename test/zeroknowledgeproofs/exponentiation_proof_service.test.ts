@@ -19,6 +19,7 @@ import {GqElement} from "../../src/math/gq_element";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
 import {HashService} from "../../src/hashing/hash_service";
+import {Base64Service} from "../../src/math/base64_service";
 import {RandomService} from "../../src/math/random_service";
 import {GroupTestData} from "../tools/data/group_test_data";
 import {ImmutableArray} from "../../src/immutable_array";
@@ -26,8 +27,10 @@ import {TestHashService} from "../hashing/test_hash_service";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
+import {byteArrayToInteger} from "../../src/conversions";
 import {ExponentiationProof} from "../../src/zeroknowledgeproofs/exponentiation_proof";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ExponentiationProofService} from "../../src/zeroknowledgeproofs/exponentiation_proof_service";
 
@@ -42,6 +45,7 @@ const otherGqGroupGenerator = new GqGroupGenerator(otherGroup);
 const zqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(group));
 const otherZqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(otherGroup));
 const randomService = new RandomService();
+const base64Service = new Base64Service();
 const hashService = TestHashService.create(group.q);
 const exponentiationProofService = new ExponentiationProofService(randomService, hashService);
 
@@ -274,7 +278,7 @@ describe("ExponentiationProofService calling", () => {
 			expect(proofService.verifyExponentiation(bases, exponentiations, invalidProof, auxiliaryInformation)).toBe(false);
 		});
 
-		test("Different exponentations return false", () => {
+		test("Different exponentiations return false", () => {
 			const testValues: TestValues = new TestValues();
 			const bases: GroupVector<GqElement, GqGroup> = testValues.bases;
 			const exponentiations: GroupVector<GqElement, GqGroup> = testValues.exponentiations;
@@ -341,7 +345,7 @@ describe("ExponentiationProofService calling", () => {
 					const auxiliaryInformation: ImmutableArray<string> = ImmutableArray.from(testParameters.input.additional_information);
 
 					// Parse output parameters.
-					const result: boolean = testParameters.output.verif_result[0];
+					const result: boolean = JSON.parse(testParameters.output.verif_result);
 
 					args.push({
 						bases: bases,
@@ -365,12 +369,12 @@ describe("ExponentiationProofService calling", () => {
 																	   // @ts-ignore description is used by test definition
 																	   description
 																   }) => {
-				const exponentationProofService: ExponentiationProofService = new ExponentiationProofService(randomService, new HashService());
+				const exponentiationProofService: ExponentiationProofService = new ExponentiationProofService(randomService, new HashService());
 
-				const actual: boolean = exponentationProofService.verifyExponentiation(bases, exponentiations, exponentiationProof,
+				const actual: boolean = exponentiationProofService.verifyExponentiation(bases, exponentiations, exponentiationProof,
 					auxiliaryInformation);
 
-				expect(result === actual);
+				expect(result === actual).toBeTruthy();
 			});
 		});
 
@@ -385,7 +389,9 @@ function readValues(input: ImmutableArray<string>): ImmutableArray<ImmutableBigI
 }
 
 function readValue(value: string): ImmutableBigInteger {
-	return ImmutableBigInteger.fromString(value.substring(2), 16);
+	const decodedValue = base64Service.base64Decode(value);
+	const immutableUint8Array = ImmutableUint8Array.from(decodedValue);
+	return byteArrayToInteger(immutableUint8Array);
 }
 
 class TestValues {

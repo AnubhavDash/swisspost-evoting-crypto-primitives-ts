@@ -15,8 +15,8 @@
  */
 import {ZqGroup} from "../../../src/math/zq_group";
 import {ZqElement} from "../../../src/math/zq_element";
-import {RandomService} from "../../../src/math/random_service";
 import {GroupVector} from "../../../src/group_vector";
+import {RandomService} from "../../../src/math/random_service";
 import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 export class ZqGroupGenerator {

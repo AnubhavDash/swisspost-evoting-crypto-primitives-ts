@@ -13,12 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {concat, cutToBitLength} from "../src/arrays";
+import {Base64Service} from "../src/math/base64_service";
+import {NullPointerError} from "../src/error/null_pointer_error";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
-import {NullPointerError} from "../src/error/null_pointer_error";
+import {concat, cutToBitLength} from "../src/arrays";
+
 import cutToBitLengthJson from "./cut-to-bit-length.json"
-import {Base64} from "js-base64";
+
+const base64Service = new Base64Service();
 
 describe("concatenation of", () => {
 	test("0 array gives empty array", () => {
@@ -84,8 +87,8 @@ describe('cutToBitLength of', () => {
 
 		parameters.forEach((x: any) => {
 			const requiredLength = x.input.bit_length;
-			const byteArray: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.input.value));
-			const result: ImmutableUint8Array = ImmutableUint8Array.from(Base64.toUint8Array(x.output.result));
+			const byteArray: ImmutableUint8Array = ImmutableUint8Array.from(base64Service.base64Decode(x.input.value));
+			const result: ImmutableUint8Array = ImmutableUint8Array.from(base64Service.base64Decode(x.output.result));
 
 			expect(cutToBitLength(byteArray, requiredLength)).toEqual(result);
 		})

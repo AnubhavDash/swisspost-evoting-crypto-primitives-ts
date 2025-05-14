@@ -13,17 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {TestGroup} from "./tools/math/test_group";
-import {TestGroupElement} from "./tools/test_group_element";
-import {GroupVector} from "../src/group_vector";
-import {IllegalArgumentError} from "../src/error/illegal_argument_error";
-import {IllegalStateError} from "../src/error/illegal_state_error";
-import {RandomService} from "../src/math/random_service";
-import {TestValuedElement} from "./tools/math/test_valued_element";
-import {ImmutableBigInteger} from "../src/immutable_big_integer";
-import {ZqGroup} from "../src/math/zq_group";
-import {ZqElement} from "../src/math/zq_element";
 import {GqGroup} from "../src/math/gq_group";
+import {ZqGroup} from "../src/math/zq_group";
+import {TestGroup} from "./tools/math/test_group";
+import {ZqElement} from "../src/math/zq_element";
+import {GroupVector} from "../src/group_vector";
+import {RandomService} from "../src/math/random_service";
+import {TestGroupElement} from "./tools/test_group_element";
+import {TestValuedElement} from "./tools/math/test_valued_element";
+import {IllegalStateError} from "../src/error/illegal_state_error";
+import {ImmutableBigInteger} from "../src/immutable_big_integer";
+import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 
 describe("GroupVector method validations", () => {
   test("of with valid parameters", () => {

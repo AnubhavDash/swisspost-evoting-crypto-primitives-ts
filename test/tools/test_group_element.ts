@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupVectorElement} from "../../src/group_vector_element";
-import {TestGroup} from "./math/test_group";
 import {Hashable} from "../../src/hashing/hashable";
+import {TestGroup} from "./math/test_group";
+import {GroupVectorElement} from "../../src/group_vector_element";
 
 export class TestGroupElement implements GroupVectorElement<TestGroup> {
 	private readonly groupInternal: TestGroup;

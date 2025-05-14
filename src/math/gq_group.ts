@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MathematicalGroup} from "./mathematical_group";
 import {GqElement} from "./gq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {MathematicalGroup} from "./mathematical_group";
 import {ImmutableBigInteger} from "../immutable_big_integer";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 
 /**
@@ -91,6 +91,10 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {
 		return this.q.equals(other.q);
+	}
+
+	public toString(): string {
+		return "Group Gq [p = " + this.p.toString() + ", q = " + this.q.toString() + ", g = " + this.generator?.value?.toString() + "]";
 	}
 
 }

@@ -18,7 +18,7 @@ import {checkArgument} from "../validation/preconditions";
 
 export class Primes {
 
-	private static MAX_INTEGER: number = 2147483647;
+	private static readonly MAX_INTEGER: number = 2147483647;
 
 	/**
 	 * Checks if the given number is a prime number. This is efficient for small primes only.

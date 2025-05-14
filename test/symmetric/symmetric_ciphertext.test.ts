@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-import {SymmetricCiphertext} from "../../src/symmetric/symmetric_ciphertext";
-import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
+import {SymmetricCiphertext} from "../../src/symmetric/symmetric_ciphertext";
 
 describe('Building a SymmetricCiphertext', () => {
 	test("with null parameters throws a NullPointerError", () => {

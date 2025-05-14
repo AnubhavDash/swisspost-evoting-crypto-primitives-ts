@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MathematicalGroup} from "./mathematical_group";
-import {ZqElement} from "./zq_element";
 import {GqGroup} from "./gq_group";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ZqElement} from "./zq_element";
+import {MathematicalGroup} from "./mathematical_group";
 import {ImmutableBigInteger} from "../immutable_big_integer";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 /**
  * Group of integers modulo q.
@@ -60,5 +60,9 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 			return false;
 		}
 		return this.q.equals(o.q);
+	}
+
+	public toString(): string {
+		return "ZqGroup{" + "q=" + this.q.toString() + '}';
 	}
 }

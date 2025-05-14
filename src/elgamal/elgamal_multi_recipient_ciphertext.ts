@@ -13,16 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
-import {GroupVector} from "../group_vector";
-import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
-import {ZqElement} from "../math/zq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
 import {Hashable} from "../hashing/hashable";
+import {GqElement} from "../math/gq_element";
+import {ZqElement} from "../math/zq_element";
+import {GroupVector} from "../group_vector";
 import {ImmutableArray} from "../immutable_array";
 import {GroupVectorElement} from "../group_vector_element";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
+import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
 
 /**
  * An ElGamal multi-recipient ciphertext composed of a gamma and a list of phi (γ, 𝜙₀,..., 𝜙ₗ₋₁). The gamma is the left-hand side of a standard

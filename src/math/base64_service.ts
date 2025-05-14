@@ -13,8 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {BASE64_ALPHABET} from "./base64-alphabet";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class Base64Service {
 

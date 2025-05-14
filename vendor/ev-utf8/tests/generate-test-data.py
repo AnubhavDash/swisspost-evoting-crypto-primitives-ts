@@ -5,21 +5,21 @@ import json
 
 # https://mathiasbynens.be/notes/javascript-encoding#surrogate-formulae
 # http://stackoverflow.com/a/13436167/96656
-def unisymbol(codePoint):
-	if codePoint >= 0x0000 and codePoint <= 0xFFFF:
-		return unichr(codePoint)
-	elif codePoint >= 0x010000 and codePoint <= 0x10FFFF:
-		highSurrogate = int((codePoint - 0x10000) / 0x400) + 0xD800
-		lowSurrogate = int((codePoint - 0x10000) % 0x400) + 0xDC00
-		return unichr(highSurrogate) + unichr(lowSurrogate)
+def unisymbol(code_point):
+	if code_point >= 0x0000 and codePoint <= 0xFFFF:
+		return unichr(code_point)
+	elif code_point >= 0x010000 and code_point <= 0x10FFFF:
+		high_surrogate = int((code_point - 0x10000) / 0x400) + 0xD800
+		low_surrogate = int((code_point - 0x10000) % 0x400) + 0xDC00
+		return unichr(high_surrogate) + unichr(low_surrogate)
 	else:
 		return 'Error'
 
-def hexify(codePoint):
-	return 'U+' + hex(codePoint)[2:].upper().zfill(6)
+def hexify(code_point):
+	return 'U+' + hex(code_point)[2:].upper().zfill(6)
 
-def writeFile(filename, contents):
-	print filename
+def write_file(filename, contents):
+	print(filename)
 	with open(filename, 'w') as f:
 		f.write(contents.strip() + '\n')
 
@@ -47,4 +47,4 @@ jsonData = re.sub(
 	jsonData
 )
 
-writeFile('data.json', jsonData)
+write_file('data.json', jsonData)

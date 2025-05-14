@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {GqGroup} from "../../src/math/gq_group";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {PrimeGqElement} from "../../src/math/prime_gq_element";
-import {GqElement} from "../../src/math/gq_element";
 import {ZqGroup} from "../../src/math/zq_group";
+import {GqElement} from "../../src/math/gq_element";
 import {ZqElement} from "../../src/math/zq_element";
+import {PrimeGqElement} from "../../src/math/prime_gq_element";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {UnsupportedOperationError} from "../../src/error/unsupported_operation_error";
 
 let g: ImmutableBigInteger;

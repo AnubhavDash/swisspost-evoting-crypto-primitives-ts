@@ -13,19 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {vectorAddition, vectorExponentiation, vectorMultiplication, vectorScalarMultiplication} from "../../src/zeroknowledgeproofs/vector_utils";
-import {ZqGroup} from "../../src/math/zq_group";
-import {GroupVector} from "../../src/group_vector";
-import {ZqElement} from "../../src/math/zq_element";
-import {GroupTestData} from "../tools/data/group_test_data";
-import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
-import {RandomService} from "../../src/math/random_service";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {GqGroup} from "../../src/math/gq_group";
+import {ZqGroup} from "../../src/math/zq_group";
 import {GqElement} from "../../src/math/gq_element";
+import {ZqElement} from "../../src/math/zq_element";
+import {GroupVector} from "../../src/group_vector";
+import {GroupTestData} from "../tools/data/group_test_data";
+import {RandomService} from "../../src/math/random_service";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {vectorAddition, vectorExponentiation, vectorMultiplication, vectorScalarMultiplication} from "../../src/zeroknowledgeproofs/vector_utils";
 
 const group = GroupTestData.getGroup();
 const otherGroup = GroupTestData.getDifferentGqGroup(group);
@@ -206,7 +206,7 @@ describe("vector exponentiate with", () => {
 		expect(() => vectorExponentiation(vector, null)).toThrow(NullPointerError);
 	});
 
-	describe("specific values gives expected vector exponentation", () => {
+	describe("specific values gives expected vector exponentiation", () => {
 		interface Argument {
 			vector: GroupVector<GqElement, GqGroup>;
 			exponent: ZqElement;

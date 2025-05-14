@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.4.5
+
+Release 1.4.5 is a minor maintenance patch containing the following changes:
+
+* Updated dependencies and third-party libraries.
+
 ## Release 1.4.4
 
 Release 1.4.4 is a minor maintenance patch containing the following changes:

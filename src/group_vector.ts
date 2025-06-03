@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GroupVectorElement} from "./group_vector_element";
-import {MathematicalGroup} from "./math/mathematical_group";
-import {checkArgument, checkNotNull} from "./validation/preconditions";
-import {IllegalStateError} from "./error/illegal_state_error";
-import {ImmutableArray} from "./immutable_array";
 import {Hashable} from "./hashing/hashable";
+import {ImmutableArray} from "./immutable_array";
+import {MathematicalGroup} from "./math/mathematical_group";
+import {IllegalStateError} from "./error/illegal_state_error";
+import {GroupVectorElement} from "./group_vector_element";
+import {checkArgument, checkNotNull} from "./validation/preconditions";
 
 /**
  * Represents a vector of {@link GroupElement} belonging to the same {@link MathematicalGroup} and having the same size.
@@ -31,8 +31,8 @@ import {Hashable} from "./hashing/hashable";
 export class GroupVector<E extends GroupVectorElement<G>, G extends MathematicalGroup<G>> implements GroupVectorElement<G> {
 
 	private readonly elementsInternal: E[];
-	private groupInternal: G;
-	private elementSizeInternal: number;
+	private readonly groupInternal: G;
+	private readonly elementSizeInternal: number;
 
 	private constructor(elements: E[]) {
 		this.elementsInternal = elements;
@@ -77,6 +77,7 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 	 * @return A GroupVector containing {@code elements}.
 	 */
 	public static of<E extends GroupVectorElement<G>, G extends MathematicalGroup<G>>(...elements: E[]): GroupVector<E, G> {
+		checkNotNull(elements);
 		checkArgument(elements.every(e => e != null), "Elements must not contain nulls");
 
 		return GroupVector.from(elements);

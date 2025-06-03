@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ZqElement} from "../math/zq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableArray} from "../immutable_array";
-import {Hashable} from "../hashing/hashable";
-import {GroupVectorElement} from "../group_vector_element";
 import {ZqGroup} from "../math/zq_group";
+import {Hashable} from "../hashing/hashable";
+import {ZqElement} from "../math/zq_element";
+import {ImmutableArray} from "../immutable_array";
+import {GroupVectorElement} from "../group_vector_element";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 /**
  * A schnorr proof (e, z) composed of a hash value e and a proof element z.

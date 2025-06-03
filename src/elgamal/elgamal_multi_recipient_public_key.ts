@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqElement} from "../math/gq_element";
 import {GqGroup} from "../math/gq_group";
+import {Hashable} from "src/hashing/hashable";
+import {GqElement} from "../math/gq_element";
 import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
-import {Hashable} from "src/hashing/hashable";
 import {GroupVectorElement} from "../group_vector_element";
 
 /**
@@ -32,7 +32,7 @@ import {GroupVectorElement} from "../group_vector_element";
  */
 export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGroup> {
 
-	private readonly publicKeyElementsInternal: GroupVector<GqElement, GqGroup>;
+	private readonly publicKeyElements: GroupVector<GqElement, GqGroup>;
 
 	/**
 	 * Creates an {@link ElGamalMultiRecipientPublicKey} object.
@@ -46,28 +46,28 @@ export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGrou
 	 *                    </ul>
 	 */
 	constructor(keyElements: GqElement[]) {
-		this.publicKeyElementsInternal = GroupVector.from(keyElements);
-		checkArgument(this.publicKeyElementsInternal.elementSize > 0, "An ElGamal public key must not be empty.")
+		this.publicKeyElements = GroupVector.from(keyElements);
+		checkArgument(this.publicKeyElements.elementSize > 0, "An ElGamal public key must not be empty.")
 	}
 
 	get group(): GqGroup {
-		return this.publicKeyElementsInternal.group;
+		return this.publicKeyElements.group;
 	}
 
 	get size(): number {
-		return this.publicKeyElementsInternal.elements.length;
+		return this.publicKeyElements.elements.length;
 	}
 
 	get(i: number): GqElement {
-		return this.publicKeyElementsInternal.get(i);
+		return this.publicKeyElements.get(i);
 	}
 
 	stream(): GqElement[] {
-		return this.publicKeyElementsInternal.elements;
+		return this.publicKeyElements.elements;
 	}
 
 	toHashableForm(): Hashable {
-		return this.publicKeyElementsInternal.toHashableForm();
+		return this.publicKeyElements.toHashableForm();
 	}
 
 	equals(o: ElGamalMultiRecipientPublicKey): boolean {
@@ -77,7 +77,7 @@ export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGrou
 		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this.publicKeyElementsInternal.equals(o.publicKeyElementsInternal);
+		return this.publicKeyElements.equals(o.publicKeyElements);
 	}
 
 }

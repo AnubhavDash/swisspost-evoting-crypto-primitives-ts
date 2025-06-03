@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,20 +17,12 @@
 import {CipherGCMTypes} from "crypto";
 
 export class SymmetricEncryptionAlgorithm {
-	private readonly algorithmNameInternal: CipherGCMTypes;
-	private readonly nonceLengthInternal: number;
+	readonly algorithmName: CipherGCMTypes;
+	readonly nonceLength: number;
 
 	private constructor(algorithmName: CipherGCMTypes, nonceLength: number) {
-		this.algorithmNameInternal = algorithmName;
-		this.nonceLengthInternal = nonceLength;
-	}
-
-	get algorithmName(): CipherGCMTypes {
-		return this.algorithmNameInternal;
-	}
-
-	get nonceLength(): number {
-		return this.nonceLengthInternal;
+		this.algorithmName = algorithmName;
+		this.nonceLength = nonceLength;
 	}
 
 	public static AES256_GCM_NOPADDING(): SymmetricEncryptionAlgorithm {

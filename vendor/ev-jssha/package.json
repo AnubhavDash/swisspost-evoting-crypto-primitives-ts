@@ -1,0 +1,112 @@
+{
+  "name": "ev-jssha",
+  "version": "3.3.1",
+  "description": "ev-jsSHA implements a selection of the Secure Hash Standard (SHA) family (SHA3-256, SHAKE256)",
+  "main": "./dist/sha.js",
+  "exports": {
+    ".": {
+      "types": "./dist/sha.d.ts",
+      "import": "./dist/sha.mjs",
+      "require": "./dist/sha.js"
+    },
+    "./sha3": {
+      "types": "./dist/sha3.d.ts",
+      "import": "./dist/sha3.mjs",
+      "require": "./dist/sha3.js"
+    },
+    "./dist/sha3": {
+      "types": "./dist/sha3.d.ts",
+      "import": "./dist/sha3.mjs",
+      "require": "./dist/sha3.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "module": "./dist/sha.mjs",
+  "types": "./dist/sha.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Caligatio/jsSHA.git"
+  },
+  "keywords": [
+    "SHA3-256",
+    "SHAKE-256",
+    "SHAKE256",
+    "SHA-3",
+    "SHA3",
+    "SHAKE",
+    "hash",
+    "cryptography"
+  ],
+  "license": "BSD-3-Clause",
+  "author": "Brian Turek <brian.turek@gmail.com>",
+  "bugs": {
+    "url": "https://github.com/Caligatio/jsSHA/issues"
+  },
+  "engines": {
+    "node": "*"
+  },
+  "homepage": "https://github.com/Caligatio/jsSHA",
+  "devDependencies": {
+    "@rollup/plugin-terser": "^0.4.3",
+    "@rollup/plugin-typescript": "^11.1.2",
+    "@types/jest": "^29.5.5",
+    "@typescript-eslint/eslint-plugin": "^6.2.1",
+    "@typescript-eslint/parser": "^6.2.1",
+    "eslint": "^8.46.0",
+    "jest": "^29.7.0",
+    "karma": "^6.4.2",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-firefox-launcher": "^2.1.2",
+    "lint-staged": "^13.2.3",
+    "prettier": "^3.0.1",
+    "rollup": "^3.27.2",
+    "rollup-plugin-dts": "^5.3.1",
+    "ts-jest": "^29.1.5",
+    "ts-node": "^10.9.1",
+    "typescript": "<5.5"
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "node --expose-gc ./node_modules/jest/bin/jest.js --coverage --logHeapUsage --runInBand",
+    "test_dist": "mocha test/dist/ && karma start karma.conf.js --file-variant sha && karma start karma.conf.js --file-variant sha1 && karma start karma.conf.js --file-variant sha256 && karma start karma.conf.js --file-variant sha512 && karma start karma.conf.js --file-variant sha3"
+  },
+  "mocha": {
+    "require": [
+      "ts-node/register"
+    ],
+    "timeout": 10000
+  },
+  "nyc": {
+    "require": [
+      "ts-node/register"
+    ],
+    "exclude": [
+      "dist",
+      "*.js",
+      "coverage",
+      "test",
+      "rollup.config.mjs"
+    ],
+    "reporter": [
+      "text",
+      "html"
+    ],
+    "all": true
+  },
+  "prettier": {
+    "printWidth": 120,
+    "proseWrap": "always",
+    "overrides": [
+      {
+        "files": "*.md",
+        "options": {
+          "printWidth": 80
+        }
+      }
+    ]
+  },
+  "lint-staged": {
+    "*.{js,ts}": "eslint --cache --fix",
+    "*.{js,ts,css,md,html,json}": "prettier --write"
+  }
+}

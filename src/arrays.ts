@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {BYTE_SIZE} from "./constants";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {checkArgument, checkNotNull} from "./validation/preconditions";
-import {BYTE_SIZE} from "./constants";
 
 export function concat(...arrays: ImmutableUint8Array[]): ImmutableUint8Array {
 	checkArgument(arrays.every(e => e != null), "Arrays must not contain nulls")

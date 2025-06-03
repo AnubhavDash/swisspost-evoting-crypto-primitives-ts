@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -56,6 +56,13 @@ export class ImmutableArray<T> {
 	}
 
 	/**
+	 * Delegates the indexOf function to the backing array. This does not modify the array.
+	 */
+	public indexOf(searchElement: T, fromIndex?: number): number {
+		return this.elementsInternal.indexOf(searchElement, fromIndex);
+	}
+
+	/**
 	 * Returns a shallow copy of the backing array.
 	 */
 	public elements(): T[] {
@@ -65,8 +72,8 @@ export class ImmutableArray<T> {
 	/**
 	 * Delegates the map function to the backing array. This does not modify the array.
 	 */
-	public map<U>(callbackfn: (value: T, index: number, array: T[]) => U, thisArg?: any): ImmutableArray<U> {
-		return ImmutableArray.from(this.elementsInternal.map(callbackfn, thisArg));
+	public map<U>(callbackFn: (value: T, index: number, array: T[]) => U, thisArg?: any): ImmutableArray<U> {
+		return ImmutableArray.from(this.elementsInternal.map(callbackFn, thisArg));
 	}
 
 	/**
@@ -76,4 +83,49 @@ export class ImmutableArray<T> {
 		return ImmutableArray.from(this.elementsInternal.filter(predicate, thisArg));
 	}
 
+	/**
+	 * Delegates the forEach function to the backing array. This does not modify the array.
+	 */
+	public forEach(callbackFn: (value: T, index: number, array: T[]) => void, thisArg?: any): void {
+		this.elementsInternal.forEach(callbackFn, thisArg);
+	}
+
+	/**
+	 * Delegates the every function to the backing array. This does not modify the array.
+	 */
+	public every(predicate: (value: T, index: number, array: T[]) => boolean, thisArg?: any): boolean {
+		return this.elementsInternal.every(predicate, thisArg);
+	}
+
+	/**
+	 * Delegates the includes function to the backing array. This does not modify the array.
+	 */
+	public includes(value: T, fromIndex?: number): boolean {
+		return this.elementsInternal.includes(value, fromIndex);
+	}
+
+	/**
+	 * Delegates the join function to the backing array. This does not modify the array.
+	 */
+	public join(separator?: string): string {
+		return this.elementsInternal.join(separator);
+	}
+
+	/**
+	 * Implements the iterable protocol. This allows the use of the spread operator and for...of loops.
+	 */
+	[Symbol.iterator](): Iterator<T> {
+		let index = 0;
+		const elements = this.elementsInternal;
+
+		return {
+			next(): IteratorResult<T> {
+				if (index < elements.length) {
+					return { value: elements[index++], done: false };
+				} else {
+					return { value: undefined, done: true };
+				}
+			}
+		};
+	}
 }

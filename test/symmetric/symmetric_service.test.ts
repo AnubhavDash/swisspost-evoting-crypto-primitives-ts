@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,26 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
-import getPlaintextRealValues from './get-plaintext-symmetric.json';
-import {Base64} from "js-base64";
+import {Base64Service} from "../../src/math/base64_service";
+import {ImmutableArray} from "../../src/immutable_array";
 import {SymmetricService} from "../../src/symmetric/symmetric_service";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
 
+import getPlaintextRealValues from './get-plaintext-symmetric.json';
+
+const base64Service = new Base64Service();
 let symmetricService: SymmetricService;
 
 beforeAll(() => {
 	symmetricService = new SymmetricService();
 });
 
-describe("", () => {
+describe("SymmetricService calling", () => {
 	describe('getPlaintextSymmetric with real values gives expected output', () => {
 
 		interface JsonFileArgument {
 			encryption_key: ImmutableUint8Array;
 			ciphertext: ImmutableUint8Array;
 			nonce: ImmutableUint8Array;
-			associated_data: string[];
+			associated_data: ImmutableArray<string>;
 			plaintext: ImmutableUint8Array;
 			description: string;
 		}
@@ -45,7 +48,7 @@ describe("", () => {
 				const encryptionKey: ImmutableUint8Array = readValue(testParameters.input.encryption_key);
 				const ciphertext: ImmutableUint8Array = readValue(testParameters.input.ciphertext);
 				const nonce: ImmutableUint8Array = readValue(testParameters.input.nonce);
-				const associatedData: string[] = testParameters.input.associated_data;
+				const associatedData: ImmutableArray<string> = ImmutableArray.from(testParameters.input.associated_data);
 
 				const plaintext: ImmutableUint8Array = readValue(testParameters.output.plaintext);
 
@@ -81,7 +84,7 @@ describe("", () => {
 	test("genCiphertextSymmetric and then getPlaintextSymmetric returns initial plaintext", async () => {
 		const key = SecureRandomGenerator.genRandomBytes(256 / 8); // 32 bytes
 		const plainText = SecureRandomGenerator.genRandomBytes(44);
-		const associatedData = ["a", "b", "c"];
+		const associatedData = ImmutableArray.of("a", "b", "c");
 
 		const encText = await symmetricService.genCiphertextSymmetric(key, plainText, associatedData);
 		const decText = await symmetricService.getPlaintextSymmetric(key, encText.ciphertext, encText.nonce, associatedData);
@@ -91,5 +94,6 @@ describe("", () => {
 })
 
 function readValue(value: string): ImmutableUint8Array {
-	return ImmutableUint8Array.from(Base64.toUint8Array(value));
+	const decodedValue = base64Service.base64Decode(value);
+	return ImmutableUint8Array.from(decodedValue);
 }

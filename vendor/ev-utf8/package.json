@@ -30,13 +30,9 @@
 		"test-extended": "node tests/tests.js --extended",
 		"test-browser": "open tests/index.html",
 		"ci": "npm run build && npm test",
-		"build": "cd tests; if [ ! -f data.json ]; then python generate-test-data.py; fi",
-		"cover-html": "istanbul cover --report html --verbose --dir coverage tests/tests.js; istanbul report --root coverage --format html",
-		"cover-coveralls": "istanbul cover --verbose --dir coverage tests/tests.js && coveralls < coverage/lcov.info; rm -rf coverage/lcov*"
+		"build": "cd tests; if [ ! -f data.json ]; then python generate-test-data.py; fi"
 	},
 	"devDependencies": {
-		"coveralls": "^2.11.14",
-		"istanbul": "^0.4.5",
 		"qunit-extras": "^1.4.2",
 		"qunitjs": "~1.11.0"
 	}

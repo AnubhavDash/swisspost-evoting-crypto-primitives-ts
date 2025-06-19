@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.5.0
+
+Release 1.5.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+
+* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+The following functionalities and improvements are included in release 1.5.0:
+
+* Internalize the dependencies jsSHA and utf8. Thereby, the crypto-primitives-ts repository no longer has any external dependencies (in line with measure A.10 of the Federal Chancellery's catalogue of measures).
+* Ensure immutability for map and set objects.
+* Minor improvements.
+* Updated development dependencies.
+
 ## Release 1.4.5
 
 Release 1.4.5 is a minor maintenance patch containing the following changes:
@@ -33,12 +49,7 @@ Release 1.4.1 is a minor maintenance patch containing the following changes:
 
 ## Release 1.4.0
 
-Release 1.4.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
-We want to thank the experts for their high-quality, constructive remarks:
-
-* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
-* Aleksander Essex (Western University Canada)
-* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+Release 1.4.0 includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
 
 The following functionalities and improvements are included in release 1.4.0:
 * Legacy security level removed, extended security level renamed to standard.

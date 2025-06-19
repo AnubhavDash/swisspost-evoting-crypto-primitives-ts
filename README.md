@@ -5,7 +5,7 @@
 The [Crypto-Primitives library](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) highlights the importance of a robust and
 misuse-resistant library for cryptographic algorithms. However, since the Crypto-Primitives implements the algorithms in Java, we require a TypeScript
 implementation suitable for Frontend applications, notably in
-the [voting-client-js](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/master/voting-client-js).
+the [voting-client](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/master/voting-client).
 
 The Crypto-Primitives repository contains
 the [pseudo-code specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
@@ -27,11 +27,11 @@ The Crypto-primitives TypeScript library is released under Apache 2.0.
 
 We strive for excellent code quality to minimize the risk of bugs and vulnerabilities. We rely on the following tools for code analysis.
 
-| Tool                                                                                    | Focus                                                                                              |
-|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| [SonarQube](https://www.sonarqube.org/)                                                 | Code quality and code security                                                                     |
-| [Fortify](https://www.microfocus.com/de-de/products/static-code-analysis-sast/overview) | Static Application Security Testing                                                                |
-| [JFrog X-Ray](https://jfrog.com/xray/)                                                  | Common vulnerabilities and exposures (CVE) analysis, Open-source software (OSS) license compliance | |
+| Tool                                                                   | Focus                                                                                              |
+|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| [SonarQube](https://www.sonarqube.org/)                                | Code quality and code security                                                                     |
+| [CodeQL](https://codeql.github.com/docs/codeql-overview/about-codeql/) | Static Application Security Testing                                                                |
+| [JFrog X-Ray](https://jfrog.com/xray/)                                 | Common vulnerabilities and exposures (CVE) analysis, Open-source software (OSS) license compliance | |
 
 
 ## Mathematical Variables Naming Convention

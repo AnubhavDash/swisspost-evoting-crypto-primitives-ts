@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqGroup} from "../math/gq_group";
+import {GroupVector} from "../group_vector";
+import {ZqElement} from "../math/zq_element";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {ZqGroup} from "../math/zq_group";
 import {GqElement} from "../math/gq_element";
-import {ZqElement} from "../math/zq_element";
-import {GroupVector} from "../group_vector";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {GqGroup} from "../math/gq_group";
 
 /**
  * Adds the first vector to the second one element-wise.

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../src/math/gq_group";
-import {ZqGroup} from "../../src/math/zq_group";
-import {GqElement} from "../../src/math/gq_element";
-import {ZqElement} from "../../src/math/zq_element";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {GqElement} from "../../src/math/gq_element";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ZqGroup} from "../../src/math/zq_group";
+import {ZqElement} from "../../src/math/zq_element";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 
 let g: ImmutableBigInteger;

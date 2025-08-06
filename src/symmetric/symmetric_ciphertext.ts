@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-import {checkNotNull} from "../validation/preconditions";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
+import {checkNotNull} from "../validation/preconditions";
 
 /**
  * A symmetric ciphertext composed of a ciphertext and nonce.
@@ -23,11 +23,19 @@ import {ImmutableUint8Array} from "../immutable_uint8Array";
  * <p>Instances of this class are immutable.</p>
  */
 export class SymmetricCiphertext {
-	readonly ciphertext: ImmutableUint8Array;
-	readonly nonce: ImmutableUint8Array;
+	private readonly ciphertextInternal: ImmutableUint8Array;
+	private readonly nonceInternal: ImmutableUint8Array;
 
 	constructor(ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array) {
-		this.ciphertext = checkNotNull(ciphertext);
-		this.nonce = checkNotNull(nonce);
+		this.ciphertextInternal = checkNotNull(ciphertext);
+		this.nonceInternal = checkNotNull(nonce);
+	}
+
+	get ciphertext(): ImmutableUint8Array {
+		return this.ciphertextInternal;
+	}
+
+	get nonce(): ImmutableUint8Array {
+		return this.nonceInternal;
 	}
 }

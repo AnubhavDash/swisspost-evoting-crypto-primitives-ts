@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,18 +14,18 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../src/math/gq_group";
-import {ZqGroup} from "../../src/math/zq_group";
 import {GqElement} from "../../src/math/gq_element";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {GqGroupGenerator} from "../tools/gq_group_generator";
+import {ElGamalMultiRecipientCiphertext} from "../../src/elgamal/elgamal_multi_recipient_ciphertext";
+import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
+import {ElGamalMultiRecipientMessage} from "../../src/elgamal/elgamal_multi_recipient_message";
 import {ZqElement} from "../../src/math/zq_element";
 import {RandomService} from "../../src/math/random_service";
-import {ElGamalGenerator} from "../tools/generators/elgamal_generator";
-import {GqGroupGenerator} from "../tools/gq_group_generator";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ZqGroup} from "../../src/math/zq_group";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {ElGamalMultiRecipientMessage} from "../../src/elgamal/elgamal_multi_recipient_message";
-import {ElGamalMultiRecipientPublicKey} from "../../src/elgamal/elgamal_multi_recipient_public_key";
-import {ElGamalMultiRecipientCiphertext} from "../../src/elgamal/elgamal_multi_recipient_ciphertext";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {ElGamalGenerator} from "../tools/generators/elgamal_generator";
 
 let gqGroup: GqGroup;
 let generator: GqGroupGenerator;

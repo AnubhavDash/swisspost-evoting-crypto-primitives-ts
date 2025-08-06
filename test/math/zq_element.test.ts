@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 
 
 let smallQGroup: ZqGroup;

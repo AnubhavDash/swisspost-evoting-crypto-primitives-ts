@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {integerToByteArray} from "../src/conversions";
-import {ImmutableBigInteger} from "../src/immutable_big_integer";
-import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
+import {ImmutableBigInteger} from "../src/immutable_big_integer";
+import {integerToByteArray} from "../src/conversions";
+import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 
 const secureRandomGenerator = new SecureRandomGenerator();
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {GroupTestData} from "../tools/data/group_test_data";
+import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
 import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
-import {GroupTestData} from "../tools/data/group_test_data";
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {ZqGroupGenerator} from "../tools/generators/zq_group_generator";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {PlaintextEqualityProof} from "../../src/zeroknowledgeproofs/plaintext_equality_proof";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 const group = GroupTestData.getGroup();
 const otherGroup = GroupTestData.getDifferentGqGroup(group);

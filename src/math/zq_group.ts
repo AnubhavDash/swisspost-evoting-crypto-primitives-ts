@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqGroup} from "./gq_group";
-import {ZqElement} from "./zq_element";
 import {MathematicalGroup} from "./mathematical_group";
-import {ImmutableBigInteger} from "../immutable_big_integer";
+import {ZqElement} from "./zq_element";
+import {GqGroup} from "./gq_group";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 /**
  * Group of integers modulo q.
@@ -25,15 +25,15 @@ import {checkArgument, checkNotNull} from "../validation/preconditions";
  * <p> Instances of this class are immutable.</p>
  */
 export class ZqGroup implements MathematicalGroup<ZqGroup> {
-	readonly q: ImmutableBigInteger;
-	readonly identity: ZqElement;
+	private readonly qInternal: ImmutableBigInteger;
+	private readonly identityInternal: ZqElement;
 
 	public constructor(q: ImmutableBigInteger) {
 		checkNotNull(q);
 		checkArgument(q.compareTo(ImmutableBigInteger.fromNumber(2)) >= 0);
 
-		this.q = q;
-		this.identity = ZqElement.create(ImmutableBigInteger.ZERO, this);
+		this.qInternal = q;
+		this.identityInternal = ZqElement.create(ImmutableBigInteger.ZERO, this);
 	}
 
 	/**
@@ -44,8 +44,16 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 		return new ZqGroup(gqGroup.q);
 	}
 
+	get q(): ImmutableBigInteger {
+		return this.qInternal;
+	}
+
+	get identity(): ZqElement {
+		return this.identityInternal;
+	}
+
 	public isGroupMember(value: ImmutableBigInteger): boolean {
-		return value != null && value.signum() >= 0 && value.compareTo(this.q) < 0;
+		return value != null && value.compareTo(ImmutableBigInteger.ZERO) >= 0 && value.compareTo(this.qInternal) < 0;
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {
@@ -59,10 +67,6 @@ export class ZqGroup implements MathematicalGroup<ZqGroup> {
 		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this.q.equals(o.q);
-	}
-
-	public toString(): string {
-		return "ZqGroup{" + "q=" + this.q.toString() + '}';
+		return this.qInternal.equals(o.qInternal);
 	}
 }

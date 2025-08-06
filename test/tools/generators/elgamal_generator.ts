@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,17 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqGroup} from "../../../src/math/gq_group";
 import {ZqGroup} from "../../../src/math/zq_group";
-import {GqElement} from "../../../src/math/gq_element";
-import {ZqElement} from "../../../src/math/zq_element";
 import {RandomService} from "../../../src/math/random_service";
 import {GqGroupGenerator} from "../gq_group_generator";
-import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
-import {checkArgument, checkNotNull} from "../../../src/validation/preconditions";
-import {ElGamalMultiRecipientMessage} from "../../../src/elgamal/elgamal_multi_recipient_message";
-import {ElGamalMultiRecipientPublicKey} from "../../../src/elgamal/elgamal_multi_recipient_public_key";
+import {GqGroup} from "../../../src/math/gq_group";
 import {ElGamalMultiRecipientCiphertext} from "../../../src/elgamal/elgamal_multi_recipient_ciphertext";
+import {ElGamalMultiRecipientMessage} from "../../../src/elgamal/elgamal_multi_recipient_message";
+import {ZqElement} from "../../../src/math/zq_element";
+import {GqElement} from "../../../src/math/gq_element";
+import {ElGamalMultiRecipientPublicKey} from "../../../src/elgamal/elgamal_multi_recipient_public_key";
+import {checkArgument, checkNotNull} from "../../../src/validation/preconditions";
+import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 export class ElGamalGenerator {
 

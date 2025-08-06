@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,16 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {GqGroup} from "../math/gq_group";
-import {Hashable} from "../hashing/hashable";
 import {GqElement} from "../math/gq_element";
-import {ZqElement} from "../math/zq_element";
+import {GqGroup} from "../math/gq_group";
 import {GroupVector} from "../group_vector";
+import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
+import {ZqElement} from "../math/zq_element";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
+import {Hashable} from "../hashing/hashable";
 import {ImmutableArray} from "../immutable_array";
 import {GroupVectorElement} from "../group_vector_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
-import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
 
 /**
  * An ElGamal multi-recipient ciphertext composed of a gamma and a list of phi (γ, 𝜙₀,..., 𝜙ₗ₋₁). The gamma is the left-hand side of a standard
@@ -34,22 +34,34 @@ import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_k
  */
 export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGroup> {
 
-	readonly gamma: GqElement;
-	readonly phis: GroupVector<GqElement, GqGroup>;
-	readonly group: GqGroup;
+	private readonly gammaInternal: GqElement;
+	private readonly phisInternal: GroupVector<GqElement, GqGroup>;
+	private readonly groupInternal: GqGroup;
 
 	// Private constructor without input validation. Used only to internally construct new ciphertext whose elements have already been validated.
 	private constructor(gamma: GqElement, phis: GroupVector<GqElement, GqGroup>) {
-		this.gamma = gamma;
-		this.phis = phis;
-		this.group = gamma.group;
+		this.gammaInternal = gamma;
+		this.phisInternal = phis;
+		this.groupInternal = gamma.group;
+	}
+
+	get gamma(): GqElement {
+		return this.gammaInternal;
+	}
+
+	get phis(): GroupVector<GqElement, GqGroup> {
+		return this.phisInternal;
+	}
+
+	get group(): GqGroup {
+		return this.groupInternal;
 	}
 
 	/**
 	 * @return the number of phis in the ciphertext.
 	 */
 	get size(): number {
-		return this.phis.elements.length;
+		return this.phisInternal.elements.length;
 	}
 
 	/**
@@ -152,11 +164,11 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 	 * @return the ith phi element.
 	 */
 	get(i: number): GqElement {
-		return this.phis.get(i);
+		return this.phisInternal.get(i);
 	}
 
 	stream(): GqElement[] {
-		return [this.gamma, ...this.phis.elements];
+		return [this.gammaInternal, ...this.phisInternal.elements];
 	}
 
 	toHashableForm(): Hashable {
@@ -171,9 +183,9 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 			return false;
 		}
 
-		return this.gamma.equals(o.gamma)
-			&& this.phis.group.equals(o.phis.group)
-			&& this.phis.elements.every((el, index) => el.equals(o.phis.get(index)));
+		return this.gammaInternal.equals(o.gammaInternal)
+			&& this.phisInternal.group.equals(o.phisInternal.group)
+			&& this.phisInternal.elements.every((el, index) => el.equals(o.phisInternal.get(index)));
 	}
 
 

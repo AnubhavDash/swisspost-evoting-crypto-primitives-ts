@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 import {GqGroup} from "../../src/math/gq_group";
-import {GqElement} from "../../src/math/gq_element";
-import RandomSource = verificatum.base.RandomSource;
-import {verificatum} from "vts";
-import {GroupVector} from "../../src/group_vector";
-import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+import {GqElement} from "../../src/math/gq_element";
+import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {GroupVector} from "../../src/group_vector";
+import {verificatum} from "vts";
+import RandomSource = verificatum.base.RandomSource;
 
 export class GqGroupGenerator {
 	private readonly groupInternal: GqGroup;
@@ -37,7 +37,7 @@ export class GqGroupGenerator {
 		let nonMember: ImmutableBigInteger;
 		do {
 			nonMember = this.randomBigInteger(this.groupInternal.p.bitLength());
-		} while (nonMember.signum() <= 0 || nonMember.compareTo(
+		} while (nonMember.compareTo(ImmutableBigInteger.ZERO) <= 0 || nonMember.compareTo(
 			this.groupInternal.p) >= 0 || this.groupInternal.isGroupMember(nonMember));
 		return nonMember;
 	}
@@ -50,7 +50,7 @@ export class GqGroupGenerator {
 		do {
 			const randomInteger: ImmutableBigInteger = this.randomBigInteger(this.groupInternal.p.bitLength());
 			member = randomInteger.modPow(ImmutableBigInteger.fromNumber(2), this.groupInternal.p);
-		} while (member.signum() <= 0 || member.compareTo(this.groupInternal.p) >= 0);
+		} while (member.compareTo(ImmutableBigInteger.ZERO) <= 0 || member.compareTo(this.groupInternal.p) >= 0);
 		return member;
 	}
 

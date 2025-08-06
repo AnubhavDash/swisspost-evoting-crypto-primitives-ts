@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,20 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {sign_t, uli_t, verificatum} from 'vts';
 import {checkArgument} from "./validation/preconditions";
 import {IllegalArgumentError} from "./error/illegal_argument_error";
-import {sign_t, uli_t, verificatum} from 'vts';
-
+import LargeInteger = verificatum.arithm.LI;
 import FixModPow = verificatum.arithm.FixModPow;
 import ModPowProd = verificatum.arithm.ModPowProd;
-import LargeInteger = verificatum.arithm.LI;
 import RandomSource = verificatum.base.RandomSource;
 
 export class VerificatumBigInteger {
-	static readonly ZERO: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.ZERO);
-	static readonly ONE: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.ONE);
-	static readonly TWO: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.TWO);
-	static readonly TEN: VerificatumBigInteger = new VerificatumBigInteger(Array.of<number>(10));
+	static ZERO: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.ZERO);
+	static ONE: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.ONE);
+	static TWO: VerificatumBigInteger = new VerificatumBigInteger(LargeInteger.TWO);
+	static TEN: VerificatumBigInteger = new VerificatumBigInteger(Array.of<number>(10));
 	public readonly value: LargeInteger;
 
 	/**
@@ -199,10 +198,6 @@ export class VerificatumBigInteger {
 
 	signum(): number {
 		return this.value.sign;
-	}
-
-	shiftLeft(offset: number): VerificatumBigInteger {
-		return new VerificatumBigInteger(this.value.shiftLeft(offset));
 	}
 
 	subtract(other: VerificatumBigInteger): VerificatumBigInteger {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {checkArgument, checkNotNull} from "../../src/validation/preconditions";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
+import {NullPointerError} from "../../src/error/null_pointer_error";
 
 
 describe('Check argument precondition', () => {

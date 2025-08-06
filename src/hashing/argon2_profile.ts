@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,9 +32,9 @@ export class Argon2Profile {
 	public static readonly LESS_MEMORY = new this(16, 4, 3);
 	public static readonly TEST = new this(14, 4, 1);
 
-	readonly m: number;
-	readonly p: number;
-	readonly i: number;
+	private readonly mInternal: number;
+	private readonly pInternal: number;
+	private readonly iInternal: number;
 
 	/**
 	 * Creates an instance of Argon2Service with the required configuration values in the profile
@@ -50,11 +50,23 @@ export class Argon2Profile {
 	 * 	</ul>
 	 */
 	private constructor(m: number, p: number, i: number) {
-		this.m = checkNotNull(m);
-		this.p = checkNotNull(p);
-		this.i = checkNotNull(i);
+		this.mInternal = checkNotNull(m);
+		this.pInternal = checkNotNull(p);
+		this.iInternal = checkNotNull(i);
 		checkArgument(14 <= m && m <= 24, "memory outside of expected range");
 		checkArgument(1 <= p && p <= 16, "parallelism outside of expected range");
 		checkArgument(1 <= i && i <= 256, "iteration count outside of expected range");
+	}
+
+	get m(): number {
+		return this.mInternal;
+	}
+
+	get	p(): number {
+		return this.pInternal;
+	}
+
+	get i(): number {
+		return this.iInternal;
 	}
 }

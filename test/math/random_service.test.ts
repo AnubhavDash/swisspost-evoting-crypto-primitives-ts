@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,14 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ZqGroup} from "../../src/math/zq_group";
+import {RandomService} from "../../src/math/random_service";
+import {NullPointerError} from "../../src/error/null_pointer_error";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
-import {RandomService} from "../../src/math/random_service";
-import {BASE16_ALPHABET} from "../../src/math/base16-alphabet";
-import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ZqGroup} from "../../src/math/zq_group";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 
 const randomService: RandomService = new RandomService();
@@ -32,7 +31,7 @@ describe('Random service validations', () => {
       const randomInteger: ImmutableBigInteger = randomService.genRandomInteger(upperBound);
 
       expect(randomInteger.compareTo(upperBound) < 0).toBe(true);
-      expect(randomInteger.signum() >= 0).toBe(true);
+      expect(randomInteger.compareTo(ImmutableBigInteger.ZERO) >= 0).toBe(true);
     }
   });
 
@@ -73,19 +72,6 @@ describe('Random service validations', () => {
     expect(() => randomService.nextInt(null)).toThrow(NullPointerError);
     expect(() => randomService.nextInt(0)).toThrow(IllegalArgumentError);
     expect(() => randomService.nextInt(-1)).toThrow(IllegalArgumentError);
-  });
-
-  test("genRandomString test", () => {
-    for (let index = 0; index < 1000; index++) {
-      const randomString: string = randomService.genRandomString(10, BASE16_ALPHABET);
-      expect(randomString.length === 10 ).toBe(true);
-      randomString.split("").forEach(char => expect(BASE16_ALPHABET.includes(char)).toBe(true));
-    }
-  });
-
-  test("genRandomString with invalid inputs", () => {
-    expect(() => randomService.genRandomString(-1, BASE16_ALPHABET)).toThrow(IllegalArgumentError);
-    expect(() => randomService.genRandomString(10, null)).toThrow(NullPointerError);
   });
 
 });

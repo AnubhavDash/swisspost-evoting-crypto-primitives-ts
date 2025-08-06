@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,8 +15,8 @@
  */
 import {ZqGroup} from "../../../src/math/zq_group";
 import {ZqElement} from "../../../src/math/zq_element";
-import {GroupVector} from "../../../src/group_vector";
 import {RandomService} from "../../../src/math/random_service";
+import {GroupVector} from "../../../src/group_vector";
 import {ImmutableBigInteger} from "../../../src/immutable_big_integer";
 
 export class ZqGroupGenerator {

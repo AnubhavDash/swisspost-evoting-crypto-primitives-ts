@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,8 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {NullPointerError} from "../src/error/null_pointer_error";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
+import {NullPointerError} from "../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 
 test("from with null array throws NullPointerError", () => {

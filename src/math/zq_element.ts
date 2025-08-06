@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2024 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ZqGroup} from "./zq_group";
 import {GroupElement} from "./group_element";
-import {ImmutableBigInteger} from "../immutable_big_integer";
+import {ZqGroup} from "./zq_group";
 import {BigIntegerOperations} from "./big_integer_operations";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 
 
 /**
@@ -50,7 +50,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 		} else {
 			val = value;
 		}
-		checkArgument(group.isGroupMember(val), `Cannot create a GroupElement with value ${val} as it is not an element of group ${group.toString()}`);
+		checkArgument(group.isGroupMember(val), `Cannot create a GroupElement with value ${val} as it is not an element of group ${group}`);
 
 		return new ZqElement(val, group);
 	}
@@ -102,7 +102,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 	 */
 	public exponentiate(exponent: ImmutableBigInteger): ZqElement {
 		checkNotNull(exponent);
-		checkArgument(exponent.signum() >= 0, "The exponent must be positive.");
+		checkArgument(exponent.compareTo(ImmutableBigInteger.ZERO) >= 0, "The exponent must be positive.");
 
 		const result: ImmutableBigInteger = BigIntegerOperations.modExponentiate(this.value, exponent, this.group.q);
 		return new ZqElement(result, this.group);

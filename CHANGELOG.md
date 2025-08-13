@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.5.1
+
+Release 1.5.1 is a minor maintenance patch containing the following changes:
+
+* Updated dependencies and third-party libraries.
+
 ## Release 1.5.0
 
 Release 1.5.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

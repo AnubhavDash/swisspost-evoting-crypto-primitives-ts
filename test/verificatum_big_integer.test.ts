@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {VerificatumBigInteger} from "../src/verificatum_big_integer";
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
-import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
+import {IllegalArgumentError} from "../src/error/illegal_argument_error";
+import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
+import {VerificatumBigInteger} from "../src/verificatum_big_integer";
 
 jest.mock('vts', () => {
     // Require the original module to not be mocked...

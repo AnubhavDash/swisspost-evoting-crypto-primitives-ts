@@ -3,7 +3,7 @@
 ---
 
 Crypto-Primitives TypeScript  
-Copyright 2024 Post CH Ltd.
+Copyright 2025 Post CH Ltd.
 
 The crypto-primitives Typescript library implements cryptographic algorithms of the Swiss Post Voting System developed at Post CH Ltd.
 

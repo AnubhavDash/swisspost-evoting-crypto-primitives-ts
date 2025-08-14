@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,8 +15,8 @@
  */
 import {ZqGroup} from "../../src/math/zq_group";
 import {NullPointerError} from "../../src/error/null_pointer_error";
-import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 
 let testGroup: ZqGroup;

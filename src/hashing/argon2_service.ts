@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {SecureRandomGenerator} from "../generator/secure_random_generator";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {checkNotNull} from "../validation/preconditions";
-import {Argon2Hash} from "./argon2_hash";
-import {Argon2Profile} from "./argon2_profile";
 import {argon2id} from "ev-argon2-wasm";
+import {Argon2Hash} from "./argon2_hash";
+import {checkNotNull} from "../validation/preconditions";
+import {Argon2Profile} from "./argon2_profile";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
+import {SecureRandomGenerator} from "../generator/secure_random_generator";
 
 export class Argon2Service {
     public static readonly SALT_LENGTH_BYTES = 16;
@@ -29,7 +29,7 @@ export class Argon2Service {
      * @param profile the profile to use
      * @throws {@link NullPointerError} if the profile is null
      */
-    public constructor(private profile: Argon2Profile) {
+    public constructor(private readonly profile: Argon2Profile) {
         checkNotNull(profile);
     }
 

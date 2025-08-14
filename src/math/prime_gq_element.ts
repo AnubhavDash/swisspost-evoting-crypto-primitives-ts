@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-import {GqElement} from "./gq_element";
-import {GqGroup} from "./gq_group";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {Primes} from "./primes";
+import {GqGroup} from "./gq_group";
+import {GqElement} from "./gq_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
 import {UnsupportedOperationError} from "../error/unsupported_operation_error";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 // @ts-ignore
 // PrimeGqElement's fromValue method needs a number instead of ImmutableBigInteger

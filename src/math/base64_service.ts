@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,18 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import {BASE64_ALPHABET} from "./base64-alphabet";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class Base64Service {
 
-	private static readonly BASE64_REGEX: RegExp = /^([A-Za-z0-9+\/]{4}){0,149}(([A-Za-z0-9+\/]{4})?|[A-Za-z0-9+\/]{3}=|[A-Za-z0-9+\/]{2}==)$/;
+	private static readonly BASE64_REGEX: RegExp = /^([A-Za-z0-9+/]{4}){0,149}(([A-Za-z0-9+/]{4})?|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)$/;
 	private static readonly BASE64_MAX_LENGTH: number = 600;
-
-	private static readonly BASE64_ALPHABET = [
-		"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
-		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
-		"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "+", "/"
-	];
 
 	private static readonly BASE64_CODES = [
 		255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, // [0-15]
@@ -72,20 +67,20 @@ export class Base64Service {
 			i: number;
 
 		for (i = 2; i < l; i += 3) {
-			encodedString += Base64Service.BASE64_ALPHABET[byteArray[i - 2] >> 2];
-			encodedString += Base64Service.BASE64_ALPHABET[((byteArray[i - 2] & 0x03) << 4) | (byteArray[i - 1] >> 4)];
-			encodedString += Base64Service.BASE64_ALPHABET[((byteArray[i - 1] & 0x0F) << 2) | (byteArray[i] >> 6)];
-			encodedString += Base64Service.BASE64_ALPHABET[byteArray[i] & 0x3F];
+			encodedString += BASE64_ALPHABET.get(byteArray[i - 2] >> 2);
+			encodedString += BASE64_ALPHABET.get(((byteArray[i - 2] & 0x03) << 4) | (byteArray[i - 1] >> 4));
+			encodedString += BASE64_ALPHABET.get(((byteArray[i - 1] & 0x0F) << 2) | (byteArray[i] >> 6));
+			encodedString += BASE64_ALPHABET.get(byteArray[i] & 0x3F);
 		}
 		if (i === l + 1) { // 1 octet yet to write
-			encodedString += Base64Service.BASE64_ALPHABET[byteArray[i - 2] >> 2];
-			encodedString += Base64Service.BASE64_ALPHABET[(byteArray[i - 2] & 0x03) << 4];
+			encodedString += BASE64_ALPHABET.get(byteArray[i - 2] >> 2);
+			encodedString += BASE64_ALPHABET.get((byteArray[i - 2] & 0x03) << 4);
 			encodedString += "==";
 		}
 		if (i === l) { // 2 octets yet to write
-			encodedString += Base64Service.BASE64_ALPHABET[byteArray[i - 2] >> 2];
-			encodedString += Base64Service.BASE64_ALPHABET[((byteArray[i - 2] & 0x03) << 4) | (byteArray[i - 1] >> 4)];
-			encodedString += Base64Service.BASE64_ALPHABET[(byteArray[i - 1] & 0x0F) << 2];
+			encodedString += BASE64_ALPHABET.get(byteArray[i - 2] >> 2);
+			encodedString += BASE64_ALPHABET.get(((byteArray[i - 2] & 0x03) << 4) | (byteArray[i - 1] >> 4));
+			encodedString += BASE64_ALPHABET.get((byteArray[i - 1] & 0x0F) << 2);
 			encodedString += '=';
 		}
 

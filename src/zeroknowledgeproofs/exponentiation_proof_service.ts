@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,27 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ZqElement} from "../math/zq_element";
 import {GqGroup} from "../math/gq_group";
-import {GqElement} from "../math/gq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {GroupVector} from "../group_vector";
-import {ExponentiationProof} from "./exponentiation_proof";
-import {ImmutableArray} from "../immutable_array";
 import {ZqGroup} from "../math/zq_group";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {RandomService} from "../math/random_service";
-import {HashService} from "../hashing/hash_service";
 import {Hashable} from "../hashing/hashable";
-import {byteArrayToInteger} from "../conversions";
 import {BYTE_SIZE} from "../constants";
+import {GqElement} from "../math/gq_element";
+import {ZqElement} from "../math/zq_element";
+import {GroupVector} from "../group_vector";
+import {HashService} from "../hashing/hash_service";
+import {RandomService} from "../math/random_service";
+import {ImmutableArray} from "../immutable_array";
+import {byteArrayToInteger} from "../conversions";
+import {ExponentiationProof} from "./exponentiation_proof";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class ExponentiationProofService {
 
 	private static readonly EXPONENTIATION_PROOF = "ExponentiationProof";
 
-	private randomServiceInternal: RandomService;
-	private hashServiceInternal: HashService;
+	private readonly randomServiceInternal: RandomService;
+	private readonly hashServiceInternal: HashService;
 
 	public constructor(randomService: RandomService, hashService: HashService) {
 		this.randomServiceInternal = checkNotNull(randomService);
@@ -84,7 +84,7 @@ export class ExponentiationProofService {
 	 *                                  </ul>
 	 */
 	genExponentiationProof(bases: GroupVector<GqElement, GqGroup>, exponent: ZqElement, exponentiations: GroupVector<GqElement, GqGroup>,
-						   auxiliaryInformation: string[]): ExponentiationProof {
+						   auxiliaryInformation: ImmutableArray<string>): ExponentiationProof {
 
 		checkNotNull(bases);
 		checkNotNull(exponent);
@@ -92,7 +92,7 @@ export class ExponentiationProofService {
 		checkNotNull(auxiliaryInformation);
 		checkArgument(auxiliaryInformation.every(auxInfo => auxInfo != null), "The auxiliary information must not contain null objects.");
 
-		const i_aux = ImmutableArray.from(auxiliaryInformation);
+		const i_aux: ImmutableArray<string> = auxiliaryInformation;
 		const g: GroupVector<GqElement, GqGroup> = bases;
 		const x: ZqElement = exponent;
 		const y: GroupVector<GqElement, GqGroup> = exponentiations;
@@ -118,7 +118,7 @@ export class ExponentiationProofService {
 
 		// Operations.
 		const bValue: ImmutableBigInteger = this.randomServiceInternal.genRandomInteger(q);
-		const b = ZqElement.create(bValue, zqGroup);
+		const b: ZqElement = ZqElement.create(bValue, zqGroup);
 		const c: GroupVector<GqElement, GqGroup> = ExponentiationProofService.computePhiExponentiation(b, g);
 		const f: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(p, q, g.toHashableForm());
 
@@ -129,9 +129,9 @@ export class ExponentiationProofService {
 			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF);
 		}
 
-		const eValue = byteArrayToInteger(this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c.toHashableForm(), h_aux));
-		const e = ZqElement.create(eValue, zqGroup);
-		const z = b.add(e.multiply(x));
+		const eValue: ImmutableBigInteger = byteArrayToInteger(this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c.toHashableForm(), h_aux));
+		const e: ZqElement = ZqElement.create(eValue, zqGroup);
+		const z: ZqElement = b.add(e.multiply(x));
 
 		return new ExponentiationProof(e, z);
 	}
@@ -150,14 +150,14 @@ export class ExponentiationProofService {
 	 *                                  <ul>
 	 *                                      <li>the auxiliary information contains null elements</li>
 	 *                                      <li>the bases are empty</li>
-	 *                                      <li>the exponentations do not have the same size as the bases</li>
+	 *                                      <li>the exponentiations do not have the same size as the bases</li>
 	 *                                      <li>the bases and the exponentiations do not have the same group</li>
 	 *                                      <li>the exponentiation proof does not have the same group order as the bases and the exponentiations</li>
 	 *                                      <li>the group order q's bit length is smaller than the hash service's hash length</li>
 	 *                                  </ul>
 	 */
 	verifyExponentiation(bases: GroupVector<GqElement, GqGroup>, exponentiations: GroupVector<GqElement, GqGroup>,
-						 proof: ExponentiationProof, auxiliaryInformation: string[]): boolean {
+						 proof: ExponentiationProof, auxiliaryInformation: ImmutableArray<string>): boolean {
 		checkNotNull(bases);
 		checkNotNull(exponentiations);
 		checkNotNull(proof);
@@ -165,7 +165,7 @@ export class ExponentiationProofService {
 
 		checkArgument(auxiliaryInformation.every(aux_info => aux_info != null), "The auxiliary information must not contain null objects.");
 
-		const i_aux: ImmutableArray<string> = ImmutableArray.from(auxiliaryInformation);
+		const i_aux: ImmutableArray<string> = auxiliaryInformation;
 		const g: GroupVector<GqElement, GqGroup> = bases;
 		const y: GroupVector<GqElement, GqGroup> = exponentiations;
 		const e: ZqElement = proof.e;
@@ -192,7 +192,7 @@ export class ExponentiationProofService {
 		const f: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(p, q, g.toHashableForm());
 
 		const c_prime_elements: GqElement[] = [];
-		for (let i = 0; i < n; i++) {
+		for (let i: number = 0; i < n; i++) {
 			c_prime_elements[i] = x.get(i).multiply(y.get(i).invert().exponentiate(e));
 		}
 

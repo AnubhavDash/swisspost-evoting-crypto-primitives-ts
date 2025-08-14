@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-import {SymmetricCiphertext} from "../../src/symmetric/symmetric_ciphertext";
-import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {NullPointerError} from "../../src/error/null_pointer_error";
+import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
+import {SymmetricCiphertext} from "../../src/symmetric/symmetric_ciphertext";
 
 describe('Building a SymmetricCiphertext', () => {
 	test("with null parameters throws a NullPointerError", () => {

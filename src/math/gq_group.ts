@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MathematicalGroup} from "./mathematical_group";
 import {GqElement} from "./gq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {MathematicalGroup} from "./mathematical_group";
 import {ImmutableBigInteger} from "../immutable_big_integer";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 
 /**
@@ -28,10 +28,10 @@ import {ImmutableBigInteger} from "../immutable_big_integer";
  * <p>Instances of this class are immutable.
  */
 export class GqGroup implements MathematicalGroup<GqGroup> {
-	private readonly pInternal: ImmutableBigInteger;
-	private readonly qInternal: ImmutableBigInteger;
-	private readonly generatorInternal: GqElement;
-	private readonly identityInternal: GqElement;
+	readonly p: ImmutableBigInteger;
+	readonly q: ImmutableBigInteger;
+	readonly generator: GqElement;
+	readonly identity: GqElement;
 
 	/**
 	 * @param p The modulus.
@@ -55,43 +55,27 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 		checkNotNull(g, "Group Gq parameter g should not be null");
 
 		// Validate p
-		this.pInternal = p;
+		this.p = p;
 
 		// Validate q
-		checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0);
+		checkArgument(q.signum() > 0);
 		checkArgument(q.compareTo(p) < 0);
 		const computedP: ImmutableBigInteger = q.multiply(ImmutableBigInteger.fromNumber(2)).add(ImmutableBigInteger.ONE);
 		checkArgument(computedP.equals(p), "Group Gq parameter p must be equal to 2q + 1");
-		this.qInternal = q;
+		this.q = q;
 
 		// Validate g
 		checkArgument(g.compareTo(ImmutableBigInteger.ONE) > 0);
 		checkArgument(g.compareTo(p) < 0);
 		checkArgument(this.isGroupMember(g), `Group Gq generator g ${g} must be a member of the group`);
-		this.generatorInternal = GqElement.fromValue(g, this);
+		this.generator = GqElement.fromValue(g, this);
 
-		this.identityInternal = GqElement.fromValue(ImmutableBigInteger.ONE, this);
-	}
-
-	get p(): ImmutableBigInteger {
-		return this.pInternal;
-	}
-
-	get q(): ImmutableBigInteger {
-		return this.qInternal;
-	}
-
-	get generator(): GqElement {
-		return this.generatorInternal;
-	}
-
-	get identity(): GqElement {
-		return this.identityInternal;
+		this.identity = GqElement.fromValue(ImmutableBigInteger.ONE, this);
 	}
 
 	public isGroupMember(value: ImmutableBigInteger): boolean {
-		return value != null && value.compareTo(ImmutableBigInteger.ZERO) > 0 && value.compareTo(this.pInternal) < 0 &&
-			value.jacobi(this.pInternal) == 1;
+		return value != null && value.signum() > 0 && value.compareTo(this.p) < 0 &&
+			value.jacobi(this.p) == 1;
 	}
 
 	public equals(o: GqGroup): boolean {
@@ -102,11 +86,15 @@ export class GqGroup implements MathematicalGroup<GqGroup> {
 			return false;
 		}
 
-		return this.pInternal.equals(o.pInternal) && this.qInternal.equals(o.qInternal) && this.generatorInternal.value.equals(o.generatorInternal.value);
+		return this.p.equals(o.p) && this.q.equals(o.q) && this.generator.value.equals(o.generator.value);
 	}
 
 	public hasSameOrderAs(other: MathematicalGroup<any>): boolean {
 		return this.q.equals(other.q);
+	}
+
+	public toString(): string {
+		return "Group Gq [p = " + this.p.toString() + ", q = " + this.q.toString() + ", g = " + this.generator?.value?.toString() + "]";
 	}
 
 }

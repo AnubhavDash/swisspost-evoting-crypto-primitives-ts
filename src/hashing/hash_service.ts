@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,21 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {MessageDigest} from "./message_digest";
-import {Hashable} from "./hashable";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableArray} from "../immutable_array";
-import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {ImmutableBigInteger} from "../immutable_big_integer";
-import {concat, cutToBitLength} from "../arrays";
-import {byteArrayToInteger, integerToByteArray, stringToByteArray} from "../conversions";
-import {IllegalArgumentError} from "../error/illegal_argument_error";
-import {ZqElement} from "../math/zq_element";
-import {ZqGroup} from "../math/zq_group";
-import {ShakeDigest} from "./shake_digest";
-import {BYTE_SIZE} from "../constants";
 import {GqGroup} from "../math/gq_group";
+import {ZqGroup} from "../math/zq_group";
+import {Hashable} from "./hashable";
+import {BYTE_SIZE} from "../constants";
 import {GqElement} from "../math/gq_element";
+import {ZqElement} from "../math/zq_element";
+import {ShakeDigest} from "./shake_digest";
+import {MessageDigest} from "./message_digest";
+import {ImmutableArray} from "../immutable_array";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {ImmutableUint8Array} from "../immutable_uint8Array";
+import {IllegalArgumentError} from "../error/illegal_argument_error";
+import {concat, cutToBitLength} from "../arrays";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {byteArrayToInteger, integerToByteArray, stringToByteArray} from "../conversions";
 
 export class HashService {
 
@@ -73,7 +73,7 @@ export class HashService {
             if (w instanceof ImmutableUint8Array) {
                 return this.messageDigest.digest(concat(HashService.BYTE_ARRAY_PREFIX, w));
             } else if (w instanceof ImmutableBigInteger) {
-                checkArgument(w.compareTo(ImmutableBigInteger.ZERO) >= 0);
+                checkArgument(w.signum() >= 0);
                 return this.messageDigest.digest(concat(HashService.BIG_INTEGER_PREFIX, integerToByteArray(w)));
             } else if (typeof w === "string") {
                 return this.messageDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)));
@@ -137,7 +137,7 @@ export class HashService {
         const v: Hashable[] = values;
 
         checkArgument(k > 0, "Cannot hash no values.");
-        checkArgument(q.compareTo(ImmutableBigInteger.ZERO) > 0, "The upper bound must be strictly positive.")
+        checkArgument(q.signum() > 0, "The upper bound must be strictly positive.")
         checkArgument(q.bitLength() >= 512, "The exclusive upper bound must have a bit length of at least 512.");
 
         let h_prime: ImmutableBigInteger = byteArrayToInteger(this.recursiveHashOfLength(q.bitLength() + 256, q, "RecursiveHash", ...v));
@@ -176,7 +176,7 @@ export class HashService {
             if (w instanceof ImmutableUint8Array) {
                 return cutToBitLength(this.shakeDigest.digest(concat(HashService.BYTE_ARRAY_PREFIX, w), L), l);
             } else if (w instanceof ImmutableBigInteger) {
-                checkArgument(w.compareTo(ImmutableBigInteger.ZERO) >= 0);
+                checkArgument(w.signum() >= 0);
                 return cutToBitLength(this.shakeDigest.digest(concat(HashService.BIG_INTEGER_PREFIX, integerToByteArray(w)), L), l);
             } else if (typeof w === "string") {
                 return cutToBitLength(this.shakeDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)), L), l);

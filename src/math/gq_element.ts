@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 import {GqGroup} from "./gq_group";
-import {BigIntegerOperations} from "./big_integer_operations";
 import {ZqElement} from "./zq_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
-import {ImmutableBigInteger} from "../immutable_big_integer";
 import {GroupElement} from "./group_element";
+import {ImmutableBigInteger} from "../immutable_big_integer";
+import {BigIntegerOperations} from "./big_integer_operations";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 
 /**
@@ -86,7 +86,7 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(group);
 		checkArgument(
 			group.isGroupMember(value),
-			`Cannot create a GqElement with value ${value} as it is not an element of group ${group}`
+			`Cannot create a GqElement with value ${value} as it is not an element of group ${group.toString()}`
 		);
 
 		return new GqElement(value, group);
@@ -103,11 +103,15 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(element);
 		checkNotNull(group);
 
-		checkArgument(element.compareTo(ImmutableBigInteger.ZERO) > 0, "The element must be strictly greater than 0");
+		checkArgument(element.signum() > 0, "The element must be strictly greater than 0");
 		checkArgument(element.compareTo(group.q) < 0, "The element must be smaller than the group's order");
 
 		const y: ImmutableBigInteger = BigIntegerOperations.modExponentiate(element, ImmutableBigInteger.fromNumber(2), group.p);
 		return new GqElement(y, group);
+	}
+
+	public toString(): string {
+		return "GqElement [value=" + this.value + "," + this.group.toString() + "]";
 	}
 }
 

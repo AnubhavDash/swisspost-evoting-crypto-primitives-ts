@@ -48,7 +48,7 @@
         <sonar.sources>src</sonar.sources>
         <sonar.tests>test</sonar.tests>
         <sonar.typescript.tsconfigPath>tsconfig.json</sonar.typescript.tsconfigPath>
-        <sonar-maven-plugin.version>5.1.0.4751</sonar-maven-plugin.version>
+        <sonar-maven-plugin.version>5.2.0.4988</sonar-maven-plugin.version>
         <sonar.scanner.skipJreProvisioning>true</sonar.scanner.skipJreProvisioning>
         <sonar.scanner.skipNodeProvisioning>true</sonar.scanner.skipNodeProvisioning>
     </properties>

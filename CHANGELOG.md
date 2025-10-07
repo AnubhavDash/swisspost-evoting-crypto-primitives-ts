@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.5.2
+
+Release 1.5.2 is a minor maintenance patch containing the following changes:
+
+* Isolated improvements to build reproducibility.
+* Updated dependencies and third-party libraries.
+
 ## Release 1.5.1
 
 Release 1.5.1 is a minor maintenance patch containing the following changes:

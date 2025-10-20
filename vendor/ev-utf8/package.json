@@ -33,7 +33,7 @@
 		"build": "cd tests; if [ ! -f data.json ]; then python generate-test-data.py; fi"
 	},
 	"devDependencies": {
-		"qunit-extras": "^1.4.2",
-		"qunitjs": "~1.11.0"
+		"qunit-extras": "1.4.2",
+		"qunitjs": "1.11.0"
 	}
 }

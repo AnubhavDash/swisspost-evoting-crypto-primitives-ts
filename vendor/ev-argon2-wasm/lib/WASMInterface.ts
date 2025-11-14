@@ -89,6 +89,9 @@ export async function WASMInterface(binary: any, hashLength: number) {
   const loadWASMPromise = wasmMutex.dispatch(async () => {
     if (!wasmModuleCache.has(binary.name)) {
       const asm = decodeBase64(binary.data);
+
+      // @ts-expect-error TS Compiler doesn't understand that UInt8Array is acceptable input
+      // for WebAssembly.compile()
       const promise = WebAssembly.compile(asm);
 
       wasmModuleCache.set(binary.name, promise);

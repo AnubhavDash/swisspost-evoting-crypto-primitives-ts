@@ -58,7 +58,7 @@ describe("Test getOutputOpts", () => {
 
 describe("Test jsSHABase", () => {
   const stubbedStrConverter = jest.fn((str: Uint8Array, remainder: number[], remainderLen: number) => {
-    if (str.at(0) === 65 && remainder.length === 0 && remainderLen === 0) {
+    if (str[0] === 65 && remainder.length === 0 && remainderLen === 0) {
       return { value: [dummyVals[0]], binLen: 32 };
     } else {
       return { value: [dummyVals[0], dummyVals[0]], binLen: 64 };

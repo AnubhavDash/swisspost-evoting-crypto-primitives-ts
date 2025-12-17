@@ -179,22 +179,6 @@
                             <skip>${skipTests}</skip>
                         </configuration>
                     </execution>
-                    <execution>
-                        <id>run-custom-script</id>
-                        <phase>install</phase>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <configuration>
-                            <executable>bash</executable>
-                            <arguments>
-                                <argument>./reproducible-build/generateChecksum.sh</argument>
-                                <argument>${project.artifactId}</argument>
-                                <argument>${project.version}</argument>
-                                <argument>./target</argument>
-                            </arguments>
-                        </configuration>
-                    </execution>
                 </executions>
             </plugin>
 
@@ -267,6 +251,18 @@
                                 </requireMavenVersion>
                             </rules>
                         </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>ch.post.it.evoting.hashgenerator</groupId>
+                <artifactId>hash-generator-maven-plugin</artifactId>
+                <version>1.0.0.0-b0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>hash-generator</goal>
+                        </goals>
                     </execution>
                 </executions>
             </plugin>

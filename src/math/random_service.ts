@@ -91,19 +91,21 @@ export class RandomService {
 	 * Generates a random string of the given alphabet of the specified length.
 	 *
 	 * @param length the desired length of string. Must be positive.
-	 * @param alphabet the alphabet from which to choose the string. Must be non-null.
+	 * @param alphabet the alphabet from which to choose the string. Must be non-null and its size strictly greater than 0.
 	 *
 	 * @return a random string.
-	 * @throws IllegalArgumentException if length is not positive.
+	 * @throws IllegalArgumentException if length is not positive or the size of the alphabet equals 0.
 	 * @throws NullPointerException     if alphabet is null.
 	 */
 	public genRandomString(length: number, alphabet: ImmutableArray<string>): string {
 		checkArgument(length >= 0, `The desired length of string must be greater than or equal to 0. [length: ${length}]`);
+		checkNotNull(alphabet);
+		checkArgument(alphabet.length > 0, `The size of the alphabet must be strictly positive. [size: ${alphabet.length}]`);
 
 		// Input
 		const l: number = length;
-		const A: ImmutableArray<string>	 = checkNotNull(alphabet);
-		const k: ImmutableBigInteger  = ImmutableBigInteger.fromNumber(A.length);
+		const A: ImmutableArray<string>	= alphabet;
+		const k: ImmutableBigInteger = ImmutableBigInteger.fromNumber(A.length);
 
 		// Operation
 		return Array.from({ length: l }, () => {

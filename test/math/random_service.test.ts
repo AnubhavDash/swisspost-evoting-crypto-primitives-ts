@@ -285,6 +285,7 @@ describe('Random service validations', () => {
 
         test("genRandomString with invalid inputs", () => {
             expect(() => randomService.genRandomString(-1, BASE16_ALPHABET)).toThrow(IllegalArgumentError);
+            expect(() => randomService.genRandomString(10, ImmutableArray.from([]))).toThrow(IllegalArgumentError);
         });
 
         test("genRandomString with length = 0", () => {
@@ -342,7 +343,7 @@ describe('Random service validations', () => {
                 {randomBytes: randomBytesList10, length: 9, alphabet: BASE64_ALPHABET, expected: "kIc+84DSa"}
             ];
         }
-        
+
         describe("genRandomString with specific values", () => {
             test.each(provideGenRandomStringArguments())("different alphabets", ({randomBytes, length, alphabet, expected}) => {
                 randomBytes.forEach((byteArray) => {

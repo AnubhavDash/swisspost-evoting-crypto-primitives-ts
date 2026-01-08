@@ -26,6 +26,11 @@ import {SecureRandomGenerator} from "../generator/secure_random_generator";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 
 export class RandomService {
+	private readonly random: SecureRandomGenerator;
+
+	constructor(random?: SecureRandomGenerator) {
+		this.random = random || new SecureRandomGenerator();
+	}
 
 	/**
 	 * Generates a random ImmutableBigInteger between 0 (incl.) and <code>upperBound</code> (excl.).
@@ -49,16 +54,41 @@ export class RandomService {
 	}
 
 	/**
+	 * Computes the length of the byte representation of an integer.
+	 *
+	 * @param x the integer of which to compute the byte length. Must be non-null.
+	 * @return the length of the byte representation of the given integer.
+	 * @throws NullPointerError if the given x is null.
+	 */
+	byteLength(x: ImmutableBigInteger): number {
+		checkNotNull(x);
+
+		const n: number = Math.ceil(x.bitLength() / BYTE_SIZE);
+
+		return Math.max(n, 1);
+	}
+
+	/**
+	 * Generates an array of <code>byteLength</code> random bytes.
+	 *
+	 * @param byteLength The number of bytes to generate.
+	 * @return An array of <code>byteLength</code> random bytes.
+	 */
+	randomBytes(byteLength: number): ImmutableUint8Array {
+		return ImmutableUint8Array.from(this.random.getBytes(byteLength));
+	}
+
+	/**
 	 * Generates a vector (collection) of random {@link ZqElement}s between 0 (incl.) and <code>upperBound</code> (excl.).
 	 *
 	 * @param upperBound q, the exclusive upper bound. Must be non-null and strictly positive.
-	 * @param length     n, the desired length. Must be non-negative.
+	 * @param length     n, the desired length. Must be strictly positive.
 	 * @return <code>List<ZqElement></code>
 	 */
 	public genRandomVector(upperBound: ImmutableBigInteger, length: number): GroupVector<ZqElement, ZqGroup> {
 		checkNotNull(upperBound);
 		checkArgument(upperBound.signum() > 0, "The upper bound must be greater than zero");
-		checkArgument(length >= 0, "The length must be greater than or equal to zero");
+		checkArgument(length > 0, "The length must be greater than zero");
 
 		const q: ImmutableBigInteger = upperBound;
 		const n: number = length;
@@ -110,33 +140,6 @@ export class RandomService {
 			const m: ImmutableBigInteger = this.genRandomInteger(k);
 			return A.get(m.intValue());
 		}).join('');
-	}
-
-	/**
-	 * Generates an array of <code>byteLength</code> random bytes.
-	 *
-	 * @param byteLength The number of bytes to generate.
-	 * @return An array of <code>byteLength</code> random bytes.
-	 */
-	randomBytes(byteLength: number): ImmutableUint8Array {
-		checkArgument(byteLength >= 0, `The desired length of the byte array must be non-negative. [byteLength: ${byteLength}]`);
-
-		return SecureRandomGenerator.genRandomBytes(byteLength);
-	}
-
-    /**
-	 * Computes the length of the byte representation of an integer.
-	 *
-	 * @param x the integer of which to compute the byte length. Must be non-null.
-	 * @return the length of the byte representation of the given integer.
-	 * @throws NullPointerError if the given x is null.
-	 */
-	byteLength(x: ImmutableBigInteger): number {
-		checkNotNull(x);
-
-		const n: number = Math.ceil(x.bitLength() / BYTE_SIZE);
-
-		return Math.max(n, 1);
 	}
 
 }

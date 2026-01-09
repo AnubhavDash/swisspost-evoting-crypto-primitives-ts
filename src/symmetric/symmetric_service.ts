@@ -18,13 +18,14 @@ import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SymmetricCiphertext} from "./symmetric_ciphertext";
 import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
 import {SymmetricAuthenticatedEncryptionService} from "./symmetric_authenticated_encryption_service";
+import {RandomService} from "../math/random_service";
 
 export class SymmetricService {
 
 	private readonly saeService: SymmetricAuthenticatedEncryptionService;
 
 	public constructor() {
-		this.saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING());
+		this.saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING(), new RandomService());
 	}
 
 	/**

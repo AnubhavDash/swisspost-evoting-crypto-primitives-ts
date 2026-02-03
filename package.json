@@ -27,7 +27,7 @@
 	"devDependencies": {
 		"@types/estree": "1.0.8",
 		"@types/jest": "30.0.0",
-		"@types/node": "22.19.3",
+		"@types/node": "22.19.7",
 		"jest": "30.2.0",
 		"ts-jest": "29.4.6",
 		"ts-node": "10.9.2",

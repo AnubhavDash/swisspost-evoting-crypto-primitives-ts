@@ -36,7 +36,7 @@ export class SecureRandomGenerator extends RandomSource {
    */
   public static genRandomBytes(size: number): ImmutableUint8Array {
     checkNotNull(size, "The size can not be null");
-    checkArgument(size >= 0, "The size must a be a positive number greater than or equal to 0.");
+    checkArgument(size > 0, "The size must a be a positive number greater than 0.");
 
     // User agent WebAPI Crypto
     if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
@@ -63,7 +63,7 @@ export class SecureRandomGenerator extends RandomSource {
    * @param len - Number of bytes to generate.
    * @returns Array of random bytes.
    */
-  protected getRandomUint8Array(len: size_t): Uint8Array {
+  public getRandomUint8Array(len: size_t): Uint8Array {
     return SecureRandomGenerator.genRandomBytes(len).value();
   }
 }

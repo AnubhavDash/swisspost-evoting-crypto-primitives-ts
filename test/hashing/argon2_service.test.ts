@@ -18,19 +18,22 @@ import getArgon2idJson from './get-argon2id.json';
 import {Argon2Profile} from "../../src/hashing/argon2_profile";
 import {Argon2Service} from "../../src/hashing/argon2_service";
 import {Base64Service} from "../../src/math/base64_service";
+import {RandomService} from "../../src/math/random_service";
 import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+
 
 jest.mock("../../src/generator/secure_random_generator.ts")
 
 let argon2Service: Argon2Service;
 const base64Service = new Base64Service();
+const randomService = new RandomService();
 const genRandomBytesMock = jest.fn();
 
 beforeAll(() => {
 	SecureRandomGenerator.genRandomBytes = genRandomBytesMock;
-	argon2Service = new Argon2Service(Argon2Profile.TEST);
+	argon2Service = new Argon2Service(randomService, Argon2Profile.TEST);
 })
 
 
@@ -40,7 +43,7 @@ describe("genArgon2id with", () => {
 
 		for (const x of parameters) {
 			const context = x.context;
-			argon2Service = new Argon2Service(getArgon2Profile(context.m, context.p, context.i));
+			argon2Service = new Argon2Service(randomService, getArgon2Profile(context.m, context.p, context.i));
 
 			const salt = ImmutableUint8Array.from(base64Service.base64Decode(x.mocked.s));
 			genRandomBytesMock.mockReturnValue(salt);
@@ -63,7 +66,7 @@ describe("getArgon2id with", () => {
 
 		for (const x of parameters) {
 			const context = x.context;
-			argon2Service = new Argon2Service(getArgon2Profile(context.m, context.p, context.i));
+			argon2Service = new Argon2Service(randomService, getArgon2Profile(context.m, context.p, context.i));
 
 			const inputKeyingMaterial = ImmutableUint8Array.from(base64Service.base64Decode(x.input.k));
 			const salt = ImmutableUint8Array.from(base64Service.base64Decode(x.input.s));

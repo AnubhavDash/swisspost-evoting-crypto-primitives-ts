@@ -248,8 +248,10 @@
                         </goals>
                         <configuration>
                             <rules>
-                                <requireMavenVersion>
+                                <requireJavaVersion>
                                     <version>${maven-enforcer-plugin.requiredJavaVersion}</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
                                     <version>${maven-enforcer-plugin.requiredMavenVersion}</version>
                                 </requireMavenVersion>
                             </rules>

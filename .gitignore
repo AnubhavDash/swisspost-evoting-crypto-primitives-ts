@@ -19,3 +19,6 @@ vendor/**/.jest-cache
 vendor/ev-argon2-wasm/wasm/
 !vendor/ev-argon2-wasm/wasm/argon2.wasm.json
 !vendor/ev-argon2-wasm/wasm/blake2b.wasm.json
+
+# Mise plugin
+.idea/mise.xml

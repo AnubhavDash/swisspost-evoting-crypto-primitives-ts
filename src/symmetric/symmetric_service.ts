@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,14 +18,13 @@ import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SymmetricCiphertext} from "./symmetric_ciphertext";
 import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
 import {SymmetricAuthenticatedEncryptionService} from "./symmetric_authenticated_encryption_service";
-import {RandomService} from "../math/random_service";
 
 export class SymmetricService {
 
 	private readonly saeService: SymmetricAuthenticatedEncryptionService;
 
 	public constructor() {
-		this.saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING(), new RandomService());
+		this.saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING());
 	}
 
 	/**

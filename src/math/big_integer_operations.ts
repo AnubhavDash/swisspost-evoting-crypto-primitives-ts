@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -58,8 +58,8 @@ export class BigIntegerOperations {
 	}
 
 	/**
-	 * Exponentiates the elements of a list of {@link BigInteger}s by the elements of a second list and multiply the resulting terms. All exponents
-     * must be positive. This operation needs both lists to be of equal size.
+	 * Exponentiates the elements of a list of {@link BigInteger}s by the elements of a second list and multiply the resulting terms. If an exponent
+	 * is negative, then the corresponding base must be relatively prime to the modulus. This operation needs both lists to be of equal size.
 	 *
 	 * @param bases     the list of base values
 	 * @param exponents the list of exponent values
@@ -74,16 +74,16 @@ export class BigIntegerOperations {
 
 		checkNotNull(exponents);
 		checkArgument(exponents.every((e) => e != null), "Elements must not contain nulls");
-        checkArgument(exponents.every((e, _) => e.signum() >= 0),
-            "The exponents must not be negative"
-        );
+		checkArgument(exponents.every(
+			(e, index) => e.signum() >= 0 || bases[index].gcd(modulus).equals(ImmutableBigInteger.ONE)),
+			"When the exponent is negative, base and modulus must be relatively prime"
+		);
 		const exponentsCopy: ImmutableBigInteger[] = [...exponents];
 
 		// The next check assures also that exponentsCopy is not empty
 		checkArgument(basesCopy.length === exponentsCopy.length, "Bases and exponents must have the same size");
 		checkNotNull(modulus);
 		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
-        checkArgument(modulus.testBit(0), "The modulus must be odd")
 
 		return ImmutableBigInteger.modPowProd(basesCopy, exponentsCopy, modulus);
 	}

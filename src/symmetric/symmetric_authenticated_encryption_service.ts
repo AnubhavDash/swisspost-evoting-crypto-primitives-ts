@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Swiss Post Ltd
+ * Copyright 2025 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,17 +19,15 @@ import {ImmutableArray} from "../immutable_array";
 import {stringToByteArray} from "../conversions";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SymmetricCiphertext} from "./symmetric_ciphertext";
+import {SecureRandomGenerator} from "../generator/secure_random_generator";
 import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
-import {RandomService} from "../math/random_service";
 
 export class SymmetricAuthenticatedEncryptionService {
 	private readonly algorithm: SymmetricEncryptionAlgorithm;
-    private readonly random: RandomService;
 
-	constructor(algorithm: SymmetricEncryptionAlgorithm, random: RandomService) {
-		this.algorithm = algorithm;
-        this.random = random;
+	constructor(algorithm: SymmetricEncryptionAlgorithm) {
+		this.algorithm = algorithm
 	}
 
 	async genCiphertextSymmetric(encryptionKey: ImmutableUint8Array, plaintext: ImmutableUint8Array, associatedData: ImmutableArray<string>): Promise<SymmetricCiphertext> {
@@ -43,7 +41,7 @@ export class SymmetricAuthenticatedEncryptionService {
 		const K: ImmutableUint8Array = encryptionKey;
 		const P: ImmutableUint8Array = plaintext;
 
-		const nonce: ImmutableUint8Array = this.random.randomBytes(this.algorithm.nonceLength);
+		const nonce: ImmutableUint8Array = SecureRandomGenerator.genRandomBytes(this.algorithm.nonceLength);
 		const associated: ImmutableUint8Array = concat(...associatedData
 			.map(associated_i => stringToByteArray(associated_i))
 			.map(associated_i_bytes => concat(ImmutableUint8Array.from([associated_i_bytes.length]), associated_i_bytes)));

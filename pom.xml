@@ -20,7 +20,7 @@
 
     <groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
     <artifactId>crypto-primitives-ts</artifactId>
-    <version>1.5.3.0-RC1</version>
+    <version>1.5.3.0</version>
     <packaging>pom</packaging>
     <name>Crypto Primitives (Typescript library)</name>
 
@@ -259,22 +259,34 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin>
-                <groupId>ch.post.it.evoting.hashgenerator</groupId>
-                <artifactId>hash-generator-maven-plugin</artifactId>
-                <version>${hash-generator-maven-plugin.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>hash-generator</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
 
     <profiles>
+        <profile>
+            <id>hash-generation</id>
+            <activation>
+                <property>
+                    <name>!skipHashGeneration</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>ch.post.it.evoting.hashgenerator</groupId>
+                        <artifactId>hash-generator-maven-plugin</artifactId>
+                        <version>${hash-generator-maven-plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>hash-generator</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <profile>
             <id>dependency-check</id>
             <build>

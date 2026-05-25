@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 import {ZqGroup} from "./zq_group";
-import {BYTE_SIZE} from "../constants";
 import {ZqElement} from "./zq_element";
 import {GroupVector} from "../group_vector";
-import {cutToBitLength} from "../arrays";
+import {byteLength, cutToBitLength} from "../arrays";
 import {ImmutableArray} from "../immutable_array";
 import {byteArrayToInteger} from "../conversions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
@@ -37,8 +36,12 @@ export class RandomService {
 		const m: ImmutableBigInteger = checkNotNull(upperBound);
 		checkArgument(upperBound.signum() > 0, "The upper bound must be a positive integer greater than 0.");
 
+		// Operation.
+		if (m.compareTo(ImmutableBigInteger.ONE) === 0) {
+			return ImmutableBigInteger.ZERO;
+		}
 		const m_minus_one: ImmutableBigInteger = upperBound.subtract(ImmutableBigInteger.ONE);
-		const length: number = this.byteLength(m_minus_one);
+		const length: number = byteLength(m_minus_one);
 		const bitLength: number = m_minus_one.bitLength();
 		let r: ImmutableBigInteger;
 		do {
@@ -115,30 +118,15 @@ export class RandomService {
 	}
 
 	/**
-	 * Generates an array of <code>byteLength</code> random bytes.
+	 * Generates an array of random bytes.
 	 *
-	 * @param byteLength The number of bytes to generate.
-	 * @return An array of <code>byteLength</code> random bytes.
+	 * @param length The number of bytes to generate.
+	 * @return An array of random bytes.
 	 */
-	randomBytes(byteLength: number): ImmutableUint8Array {
-		checkArgument(byteLength >= 0, `The desired length of the byte array must be non-negative. [byteLength: ${byteLength}]`);
+	randomBytes(length: number): ImmutableUint8Array {
+		checkArgument(length >= 0, `The desired length of the byte array must be non-negative. [byteLength: ${length}]`);
 
-		return SecureRandomGenerator.genRandomBytes(byteLength);
-	}
-
-    /**
-	 * Computes the length of the byte representation of an integer.
-	 *
-	 * @param x the integer of which to compute the byte length. Must be non-null.
-	 * @return the length of the byte representation of the given integer.
-	 * @throws NullPointerError if the given x is null.
-	 */
-	byteLength(x: ImmutableBigInteger): number {
-		checkNotNull(x);
-
-		const n: number = Math.ceil(x.bitLength() / BYTE_SIZE);
-
-		return Math.max(n, 1);
+		return SecureRandomGenerator.genRandomBytes(length);
 	}
 
 }

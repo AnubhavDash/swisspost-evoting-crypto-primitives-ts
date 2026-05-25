@@ -16,6 +16,7 @@
 import {ZqGroup} from "../../src/math/zq_group";
 import {ZqElement} from "../../src/math/zq_element";
 import {GroupVector} from "../../src/group_vector";
+import {byteLength} from "../../src/arrays";
 import {RandomService} from "../../src/math/random_service";
 import {ImmutableArray} from "../../src/immutable_array";
 import {BASE16_ALPHABET} from "../../src/math/base16-alphabet";
@@ -415,35 +416,34 @@ describe('Random service validations', () => {
      */
     describe('byteLength validations', () => {
         test("byteLength with null argument", () => {
-            expect(() => randomService.byteLength(null)).toThrow(NullPointerError)
+            expect(() => byteLength(null)).toThrow(NullPointerError)
+        });
+
+        test("byteLength with negative argument throws IllegalArgumentError", () => {
+            expect(() => byteLength(ImmutableBigInteger.ONE.negate())).toThrow(IllegalArgumentError);
+            expect(() => byteLength(ImmutableBigInteger.ONE.shiftLeft(8).negate())).toThrow(IllegalArgumentError);
         });
 
         interface ByteLengthArgument {
             n: ImmutableBigInteger;
-            byteLength: number;
+            expected: number;
         }
 
         function provideByteLengths(): ByteLengthArgument[] {
             return [
-                {n: ImmutableBigInteger.ONE.shiftLeft(23).negate(), byteLength: 3},
-                {n: ImmutableBigInteger.ONE.shiftLeft(16).negate(), byteLength: 3},
-                {n: ImmutableBigInteger.ONE.shiftLeft(15).negate(), byteLength: 2},
-                {n: ImmutableBigInteger.ONE.shiftLeft(8).negate(), byteLength: 2},
-                {n: ImmutableBigInteger.ONE.shiftLeft(7).negate(), byteLength: 1},
-                {n: ImmutableBigInteger.ONE.negate(), byteLength: 1},
-                {n: ImmutableBigInteger.ZERO, byteLength: 1},
-                {n: ImmutableBigInteger.ONE, byteLength: 1},
-                {n: ImmutableBigInteger.ONE.shiftLeft(7), byteLength: 1},
-                {n: ImmutableBigInteger.ONE.shiftLeft(8), byteLength: 2},
-                {n: ImmutableBigInteger.ONE.shiftLeft(15), byteLength: 2},
-                {n: ImmutableBigInteger.ONE.shiftLeft(16), byteLength: 3},
-                {n: ImmutableBigInteger.ONE.shiftLeft(23), byteLength: 3}
+                {n: ImmutableBigInteger.ZERO, expected: 0},
+                {n: ImmutableBigInteger.ONE, expected: 1},
+                {n: ImmutableBigInteger.ONE.shiftLeft(7), expected: 1},
+                {n: ImmutableBigInteger.ONE.shiftLeft(8), expected: 2},
+                {n: ImmutableBigInteger.ONE.shiftLeft(15), expected: 2},
+                {n: ImmutableBigInteger.ONE.shiftLeft(16), expected: 3},
+                {n: ImmutableBigInteger.ONE.shiftLeft(23), expected: 3}
             ];
         }
 
         describe('bytesLength gives expected output', () => {
-            test.each(provideByteLengths())("n=$n, expected byte length=$byteLength", ({n, byteLength}) => {
-                expect(byteLength === randomService.byteLength(n)).toBe(true);
+            test.each(provideByteLengths())("n=$n, expected byte length=$expected", ({n, expected}) => {
+                expect(expected === byteLength(n)).toBe(true);
             });
         });
     });

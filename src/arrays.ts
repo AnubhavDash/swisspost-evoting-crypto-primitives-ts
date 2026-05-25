@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import {BYTE_SIZE} from "./constants";
+import {ImmutableBigInteger} from "./immutable_big_integer";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {checkArgument, checkNotNull} from "./validation/preconditions";
 
@@ -59,4 +60,24 @@ export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLengt
 		B_prime[i] = B.get(offset + i);
 	}
 	return ImmutableUint8Array.from(B_prime);
+}
+
+/**
+ * Computes the byte length of a non-negative integer.
+ *
+ * @param x the integer of which to compute the byte length. Must be non-null and non-negative.
+ * @return the byte length of x.
+ * @throws NullPointerError if x is null.
+ * @throws IllegalArgumentError if x is negative.
+ */
+export function byteLength(x: ImmutableBigInteger): number {
+	checkNotNull(x);
+	checkArgument(x.signum() >= 0, `The input must be non-negative. [x: ${x.toString()}]`);
+
+	// The Verificatum library returns bitLength() = 1 for ZERO, unlike Java which returns 0.
+	if (x.equals(ImmutableBigInteger.ZERO)) {
+		return 0;
+	}
+
+	return Math.ceil(x.bitLength() / BYTE_SIZE);
 }

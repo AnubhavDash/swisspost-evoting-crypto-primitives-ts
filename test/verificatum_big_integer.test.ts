@@ -13,9 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
+import {TestRandomService} from "./tools/math/test_random_service";
 import {VerificatumBigInteger} from "../src/verificatum_big_integer";
 
 jest.mock('vts', () => {
@@ -184,7 +183,7 @@ describe("VerificatumBigInteger operations", () => {
         test("sample random modexp", () => {
             let base = new VerificatumBigInteger("4")
 
-            let exponent = ImmutableBigInteger.random(p3072.bitLength() - 1, new SecureRandomGenerator()).toBigInteger();
+            let exponent = new TestRandomService().genRandomIntegerOfLength(p3072.bitLength() - 1).toBigInteger();
 
             expect(base.modPow(exponent, p3072)).toBeTruthy();
         })

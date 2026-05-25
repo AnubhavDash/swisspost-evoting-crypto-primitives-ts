@@ -16,21 +16,22 @@
 import {integerToByteArray} from "../src/conversions";
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
+import {byteLength} from "../src/arrays";
+import {TestRandomService} from "./tools/math/test_random_service";
 
-const secureRandomGenerator = new SecureRandomGenerator();
+const testRandomService = new TestRandomService();
 
 describe("Conversions implementations are equivalent with specification for", () => {
 	test("integerToByteArray", () => {
 		for (let i = 0; i < 1000; i++) {
-			let bigInteger = ImmutableBigInteger.random(3072, secureRandomGenerator);
+			let bigInteger = testRandomService.genRandomIntegerOfLength(3072);
 
 			expect(integerToByteArray(bigInteger)).toEqual(integerToByteArraySpec(bigInteger));
 		}
 	});
 
 	function integerToByteArraySpec(integer: ImmutableBigInteger): ImmutableUint8Array {
-		const TWOHUNDRED_FIFTY_SIX: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
+		const TWOHUNDRED_FIFTY_SIX: ImmutableBigInteger = ImmutableBigInteger.BYTE_BASE;
 		let x: ImmutableBigInteger = integer;
 		const n: number = byteLength(x);
 		let B: Uint8Array = new Uint8Array(n);
@@ -39,9 +40,5 @@ describe("Conversions implementations are equivalent with specification for", ()
 			x = x.divide(TWOHUNDRED_FIFTY_SIX);
 		}
 		return ImmutableUint8Array.from(B);
-	}
-
-	function byteLength(x: ImmutableBigInteger): number {
-		return Math.ceil(x.bitLength() / 8);
 	}
 });

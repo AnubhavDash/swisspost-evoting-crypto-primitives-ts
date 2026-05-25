@@ -15,7 +15,7 @@
  */
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {VerificatumBigInteger as BigInteger} from "../src/verificatum_big_integer";
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
+import {TestRandomService} from "./tools/math/test_random_service";
 
 test("calling factories does not throw error", () => {
 	const iString = ImmutableBigInteger.fromString("12", 10);
@@ -25,7 +25,7 @@ test("calling factories does not throw error", () => {
 	expect(iString.equals(iNumber)).toBe(true);
 	expect(iNumber.equals(iImmutableBigInteger)).toBe(true);
 
-	const iRng = ImmutableBigInteger.random(iString.bitLength(), new SecureRandomGenerator());
+	const iRng = new TestRandomService().genRandomIntegerOfLength(iString.bitLength());
 	expect(iRng != null).toBe(true);
 });
 

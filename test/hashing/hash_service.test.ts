@@ -21,7 +21,6 @@ import {GqElement} from "../../src/math/gq_element";
 import {ZqElement} from "../../src/math/zq_element";
 import {HashService} from "../../src/hashing/hash_service";
 import {Base64Service} from "../../src/math/base64_service";
-import {RandomService} from "../../src/math/random_service";
 import {MessageDigest} from "../../src/hashing/message_digest";
 import {ImmutableArray} from "../../src/immutable_array";
 import {NullPointerError} from "../../src/error/null_pointer_error";
@@ -29,6 +28,7 @@ import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {ImmutableUint8Array} from "../../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+import {TestRandomService} from "../tools/math/test_random_service";
 import {integerToByteArray, stringToByteArray} from "../../src/conversions";
 
 import recursiveHashZqJson from './recursive-hash-to-zq.json';
@@ -37,15 +37,13 @@ import recursiveHashOfLengthJson from './recursive-hash-of-length.json';
 
 const TEST_INPUT_LENGTH = 5;
 
-let secureRandom: SecureRandomGenerator;
-let randomService: RandomService;
+let randomService: TestRandomService;
 let hashService: HashService;
 let messageDigest: MessageDigest;
 let base64Service: Base64Service;
 
 beforeAll(() => {
-	secureRandom = new SecureRandomGenerator();
-	randomService = new RandomService();
+	randomService = new TestRandomService();
 	hashService = new HashService();
 	messageDigest = new MessageDigest();
 	base64Service = new Base64Service();
@@ -87,7 +85,7 @@ describe("recursiveHash", () => {
 	});
 
 	test("of a random BigInteger returns same hash of its integer value", () => {
-		const bigInteger: ImmutableBigInteger = ImmutableBigInteger.random(3072, secureRandom);
+		const bigInteger: ImmutableBigInteger = randomService.genRandomIntegerOfLength(3072);
 		const recursiveHash: ImmutableUint8Array = hashService.recursiveHash(bigInteger);
 		const regularHash: ImmutableUint8Array = messageDigest.digest(concat(ImmutableUint8Array.from([0x01]), integerToByteArray(bigInteger)));
 
@@ -377,7 +375,7 @@ function genRandomHashableString(): string {
 }
 
 function genRandomHashableBigInteger(): ImmutableBigInteger {
-	return ImmutableBigInteger.random(50, secureRandom);
+	return randomService.genRandomIntegerOfLength(50);
 }
 
 function arrayEquals(first: ImmutableUint8Array, second: ImmutableUint8Array): boolean {

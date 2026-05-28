@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2026 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,7 @@ import {Argon2Hash} from "./argon2_hash";
 import {checkNotNull} from "../validation/preconditions";
 import {Argon2Profile} from "./argon2_profile";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {SecureRandomGenerator} from "../generator/secure_random_generator";
+import {RandomService} from "../math/random_service";
 
 export class Argon2Service {
     public static readonly SALT_LENGTH_BYTES = 16;
@@ -26,10 +26,12 @@ export class Argon2Service {
 
     /**
      * Creates an instance of Argon2Service with the required configuration values in the profile
+     * @param random the random service to use
      * @param profile the profile to use
      * @throws {@link NullPointerError} if the profile is null
      */
-    public constructor(private readonly profile: Argon2Profile) {
+    public constructor(private readonly random: RandomService, private readonly profile: Argon2Profile) {
+        checkNotNull(random)
         checkNotNull(profile);
     }
 
@@ -60,7 +62,7 @@ export class Argon2Service {
     public async genArgon2id(inputKeyingMaterial: ImmutableUint8Array): Promise<Argon2Hash> {
         const k = checkNotNull(inputKeyingMaterial);
 
-        const s = SecureRandomGenerator.genRandomBytes(Argon2Service.SALT_LENGTH_BYTES);
+        const s = this.random.randomBytes(Argon2Service.SALT_LENGTH_BYTES);
         const t = await this.getArgon2id(k, s);
 
         return new Argon2Hash(t, s);

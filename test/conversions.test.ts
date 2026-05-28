@@ -18,7 +18,14 @@ import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 import {TestRandomService} from "./tools/math/test_random_service";
-import {byteArrayToInteger, integerToByteArray, integerToString, stringToByteArray, stringToInteger} from "../src/conversions";
+import {
+	byteArrayToInteger,
+	integerToByteArray,
+	integerToFixedLengthByteArray,
+	integerToString,
+	stringToByteArray,
+	stringToInteger
+} from "../src/conversions";
 
 const randomService = new TestRandomService();
 
@@ -69,6 +76,60 @@ describe("Conversions", () => {
 				const value = randomService.genRandomIntegerOfLength(size);
 				const cycledValue = byteArrayToInteger(integerToByteArray(value));
 				expect(cycledValue.equals(value)).toBe(true);
+			}
+		});
+	});
+
+	describe("integerToFixedLengthByteArray of", () => {
+		test("null biginteger throws", () => {
+			expect(() => integerToFixedLengthByteArray(null, 1)).toThrow(NullPointerError);
+		});
+
+		test("negative biginteger throws", () => {
+			expect(() => integerToFixedLengthByteArray(ImmutableBigInteger.fromNumber(-1), 1)).toThrow(IllegalArgumentError);
+		});
+
+		test("m smaller than byte length of x throws", () => {
+			const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
+
+			expect(() => integerToFixedLengthByteArray(value, 1)).toThrow(IllegalArgumentError);
+		});
+
+		test("zero biginteger with length 1 is one zero byte", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.ZERO, 1);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("zero biginteger with length 2 is two zero bytes", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([0, 0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.ZERO, 2);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("256 biginteger with length 2 is two bytes", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([1, 0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.fromNumber(256), 2);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("256 biginteger with length 4 is zero-padded", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([0, 0, 1, 0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.fromNumber(256), 4);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("with m equal to byte length is same as integerToByteArray", () => {
+			const randomService = new TestRandomService();
+			for (let i = 0; i < 100; i++) {
+				const value: ImmutableBigInteger = randomService.genRandomInteger(ImmutableBigInteger.fromNumber(32)).add(ImmutableBigInteger.ONE);
+				const byteLen = Math.max(Math.ceil(value.bitLength() / 8), 1);
+
+				expect(integerToFixedLengthByteArray(value, byteLen)).toEqual(integerToByteArray(value));
 			}
 		});
 	});

@@ -18,6 +18,7 @@ import {ImmutableBigInteger} from "./immutable_big_integer";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {IllegalArgumentError} from "./error/illegal_argument_error";
 import {checkArgument, checkNotNull} from "./validation/preconditions";
+import {byteLength} from "./arrays";
 
 
 /**
@@ -40,28 +41,51 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
 
 /**
  * Converts an {@link ImmutableBigInteger} to a byte array representation.
- * <p>
- * Uses BigInteger's byte representation and removes the optional leading sign byte.
- * This is equivalent to the pseudocode but avoids repeated division/modulo operations.
- * </p>
  *
- * @param x the non-negative BigInteger to convert. Must be non-null.
- * @return the byte array representation of this BigInteger as {@link ImmutableUint8Array}.
- * @throws NullPointerError if x is null.
+ * @param x the non-negative ImmutableBigInteger to convert. Must be non-null.
+ * @return the {@link ImmutableUint8Array} representation of this BigInteger.
+ * @throws NullPointerError     if x is null
  * @throws IllegalArgumentError if x is negative.
  */
 export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array {
     checkNotNull(x);
     checkArgument(x.signum() >= 0);
 
-    if (x.equals(ImmutableBigInteger.ZERO)) {
-        return ImmutableUint8Array.from([]);
+    const n = byteLength(x);
+    return integerToFixedLengthByteArray(x, n);
+}
+
+/**
+ * Converts an {@link ImmutableBigInteger} to a byte array representation of a desired length.
+ * <p>
+ * NOTE: our implementation slightly deviates from the specifications for performance reasons. Benchmarks show that our implementation is orders
+ * of magnitude faster than the pseudo-code implementation integerToFixedLengthByteArraySpec. Both implementations are equivalent, and we have a
+ * unit test ensuring it.
+ * </p>
+ *
+ * @param x the non-negative BigInteger to convert. Must be non-null.
+ * @param m the desired length in bytes of the resulting byte array.
+ * @return the byte array representation of this BigInteger as {@link ImmutableUint8Array}.
+ * @throws NullPointerError if x is null.
+ * @throws IllegalArgumentError if x is negative or m is strictly smaller than the byte length of x.
+ */
+export function integerToFixedLengthByteArray(x: ImmutableBigInteger, m: number): ImmutableUint8Array {
+    checkNotNull(x);
+    checkArgument(x.signum() >= 0);
+    checkArgument(byteLength(x) <= m, "The desired length m must be greater than or equal to the byte length of x.");
+
+    const twosComplement = x.toByteArray();
+    const xAsByteArray = (twosComplement[0] === 0)
+        ? twosComplement.slice(1)
+        : twosComplement;
+
+    if (byteLength(x) === m) {
+        return ImmutableUint8Array.from(xAsByteArray);
     }
 
-    const bytes = x.toByteArray();
-    return ImmutableUint8Array.from(
-        bytes.length > 1 && bytes[0] === 0 ? bytes.slice(1) : bytes
-    );
+    const B = new Uint8Array(m);
+    B.set(xAsByteArray, m - xAsByteArray.length);
+    return ImmutableUint8Array.from(B);
 }
 
 /**

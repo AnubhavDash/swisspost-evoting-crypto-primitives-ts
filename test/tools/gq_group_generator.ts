@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2026 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,19 +15,17 @@
  */
 import {GqGroup} from "../../src/math/gq_group";
 import {GqElement} from "../../src/math/gq_element";
-import RandomSource = verificatum.base.RandomSource;
-import {verificatum} from "vts";
 import {GroupVector} from "../../src/group_vector";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
-import {SecureRandomGenerator} from "../../src/generator/secure_random_generator";
+import {TestRandomService} from "./math/test_random_service";
 
 export class GqGroupGenerator {
 	private readonly groupInternal: GqGroup;
-	private readonly randomInternal: RandomSource;
+	private readonly randomInternal: TestRandomService;
 
 	constructor(group: GqGroup) {
 		this.groupInternal = group;
-		this.randomInternal = new SecureRandomGenerator()
+		this.randomInternal = new TestRandomService()
 	}
 
 	/**
@@ -90,6 +88,6 @@ export class GqGroupGenerator {
 	}
 
 	private randomBigInteger(bitLength: number): ImmutableBigInteger {
-		return ImmutableBigInteger.random(bitLength, this.randomInternal);
+		return this.randomInternal.genRandomIntegerOfLength(bitLength);
 	}
 }

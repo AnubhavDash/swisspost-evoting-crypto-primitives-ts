@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2026 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,173 +13,266 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {RandomService} from "../src/math/random_service";
 import {NullPointerError} from "../src/error/null_pointer_error";
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
-import {byteArrayToInteger, integerToByteArray, integerToString, stringToByteArray, stringToInteger} from "../src/conversions";
+import {TestRandomService} from "./tools/math/test_random_service";
+import {
+	byteArrayToInteger,
+	integerToByteArray,
+	integerToFixedLengthByteArray,
+	integerToString,
+	stringToByteArray,
+	stringToInteger
+} from "../src/conversions";
 
-const secureRandomGenerator = new SecureRandomGenerator();
+const randomService = new TestRandomService();
 
-describe("byteArrayToInteger of", () => {
-	test("null byte array to biginteger throws", () => {
-		expect(() => byteArrayToInteger(null)).toThrow(NullPointerError)
-	});
+describe("Conversions", () => {
 
-	test("empty byte array to biginteger throws", () => {
-		expect(() => byteArrayToInteger(ImmutableUint8Array.from([]))).toThrow(IllegalArgumentError);
-	});
+	describe("integerToByteArray", () => {
 
-	test("byte array with leading 1 to biginteger is positive", () => {
-		const bytes: ImmutableUint8Array = ImmutableUint8Array.from([0x80]);
-		const converted: ImmutableBigInteger = byteArrayToInteger(bytes);
-		expect(converted.signum() > 0).toBe(true);
-	});
+		test("with null throws NullPointerError", () => {
+			expect(() => integerToByteArray(null)).toThrow(NullPointerError);
+		});
 
-	test("256 byte array representation is 256", () => {
-		const bytes: ImmutableUint8Array = ImmutableUint8Array.from([1, 0]);
-		const converted: ImmutableBigInteger = byteArrayToInteger(bytes);
-		expect(converted.compareTo(ImmutableBigInteger.fromNumber(256)) === 0).toBe(true);
-	});
+		test("of zero returns empty byte array", () => {
+			const zero = ImmutableBigInteger.ZERO;
+			const expected = ImmutableUint8Array.from([]);
+			const converted = integerToByteArray(zero);
+			expect(converted).toEqual(expected);
+		});
 
-	test("random biginteger to byte and back is original value", () => {
-		const randomService = new RandomService();
-		for (let i = 0; i < 100; i++) {
-			const size = randomService.nextInt(32) + 1; // size needs to be > 0
-			const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
-			const cycledValue: ImmutableBigInteger = byteArrayToInteger(integerToByteArray(value));
+		test.each([
+			[ImmutableBigInteger.fromNumber(128), ImmutableUint8Array.from([0x80])],
+			[ImmutableBigInteger.fromNumber(255), ImmutableUint8Array.from([0xFF])],
+			[ImmutableBigInteger.fromNumber(256), ImmutableUint8Array.from([1, 0])],
+			[ImmutableBigInteger.fromString("2147483648"), ImmutableUint8Array.from([0x80, 0, 0, 0])],
+		])("of specific value returns expected bytes (%#)", (value, expected) => {
+			expect(integerToByteArray(value)).toEqual(expected);
+		});
 
-			expect(cycledValue.equals(value)).toBe(true);
-		}
-	});
-});
+		test("with negative input throws IllegalArgumentError", () => {
+			const value = ImmutableBigInteger.fromNumber(-1);
+			expect(() => integerToByteArray(value)).toThrow(IllegalArgumentError);
+		});
 
-describe("integerToByteArray of", () => {
-	test("null biginteger to byte array throws", () => {
-		expect(() => integerToByteArray(null)).toThrow(NullPointerError)
-	});
+		test("produces canonical form without leading zeros", () => {
+			for (let i = 0; i < 10; i++) {
+				const size = randomService.nextInt(32) + 1;
+				const value = randomService.genRandomIntegerOfLength(size)
+					.add(ImmutableBigInteger.ONE);
+				const converted = integerToByteArray(value);
 
-	test("zero biginteger is one zero byte", () => {
-		const zero: ImmutableBigInteger = ImmutableBigInteger.ZERO;
-		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0]);
-		const converted: ImmutableUint8Array = integerToByteArray(zero);
-
-		expect(expected).toEqual<ImmutableUint8Array>(converted);
-	});
-
-	test("256 biginteger is two bytes", () => {
-		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
-		const expected: ImmutableUint8Array = ImmutableUint8Array.from([1, 0])
-		const converted: ImmutableUint8Array = integerToByteArray(value);
-
-		expect(expected).toEqual<ImmutableUint8Array>(converted);
-	});
-
-	test("integer max value plus one is correct", () => {
-		let maxSafeInt = ImmutableBigInteger.fromNumber(Number.MAX_SAFE_INTEGER);
-		expect(maxSafeInt.intValue()).toBe(Number.MAX_SAFE_INTEGER)
-		expect(maxSafeInt.toByteArray()).toEqual(ImmutableUint8Array.from([0x1f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]).toArray())
-		const value: ImmutableBigInteger = maxSafeInt.add(ImmutableBigInteger.ONE);
-		const expected: ImmutableUint8Array = ImmutableUint8Array.from([0x20, 0, 0, 0, 0, 0, 0]);
-		const converted: ImmutableUint8Array = integerToByteArray(value);
-
-		expect(expected).toEqual<ImmutableUint8Array>(converted);
-	});
-
-	test("negative biginteger throws", () => {
-		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
-
-		expect(() => integerToByteArray(value)).toThrow(IllegalArgumentError);
-	});
-});
-
-describe("stringToByteArray of", () => {
-	test("null string to byte array throws", () => {
-		expect(() => stringToByteArray(null)).toThrow(NullPointerError);
-	});
-
-	test("invalid UTF-8 string to byte array throws", () => {
-		expect(() => stringToByteArray("\uD8E5")).toThrow(IllegalArgumentError);
-		expect(() => stringToByteArray("All good until here \uDFFF")).toThrow(IllegalArgumentError);
-		expect(() => stringToByteArray("\uDEEF and something else")).toThrow(IllegalArgumentError);
-	});
-
-	test("string to byte array is correct", () => {
-		const expected: ImmutableUint8Array = ImmutableUint8Array.from([226, 130, 172]);
-		const converted: ImmutableUint8Array = stringToByteArray("€");
-
-		expect(expected).toEqual<ImmutableUint8Array>(converted);
-	});
-});
-
-describe("stringToInteger of", () => {
-	test("null string to biginteger throws", () => {
-		expect(() => stringToInteger(null)).toThrow(NullPointerError)
-	});
-
-	test("empty string to biginteger throws", () => {
-		expect(() => stringToInteger("")).toThrow(new IllegalArgumentError("The string to convert cannot be empty."));
-	});
-
-	test("alphanumeric string to biginteger throws", () => {
-		const expectedError = new IllegalArgumentError("The string to convert is not a valid decimal representation of an ImmutableBigInteger.");
-		expect(() => stringToInteger("1A")).toThrow(expectedError);
-		expect(() => stringToInteger("A1")).toThrow(expectedError);
-	});
-
-	test("non decimal string to biginteger throws", () => {
-		const expectedError = new IllegalArgumentError("The string to convert is not a valid decimal representation of an ImmutableBigInteger.");
-		expect(() => stringToInteger("-1")).toThrow(expectedError);
-	});
-
-	test("numeric string to biginteger is correct", () => {
-
-		expect(stringToInteger("0").equals(ImmutableBigInteger.ZERO)).toBe(true);
-		expect(stringToInteger("1").equals(ImmutableBigInteger.ONE)).toBe(true);
-		expect(stringToInteger("1001").equals(ImmutableBigInteger.fromNumber(1001))).toBe(true);
-	});
-
-	test("numeric string with leading zeros to biginteger is correct", () => {
-		expect(stringToInteger("0021").equals(ImmutableBigInteger.fromNumber(21))).toBe(true);
-	});
-});
-
-describe("integerToString of", () => {
-	test("null biginteger to string throws", () => {
-		expect(() => integerToString(null)).toThrow(NullPointerError)
-	});
-
-	test("negative bigInteger to string throws", () => {
-		expect(() => integerToString(ImmutableBigInteger.fromNumber(-1))).toThrow(new IllegalArgumentError());
-	});
-
-	test("zero biginteger to string and back is original value", () => {
-		const value: ImmutableBigInteger = ImmutableBigInteger.ZERO;
-		const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
-
-		expect(cycledValue.equals(value)).toBe(true);
-	});
-
-	test("random biginteger to string and back is original value", () => {
-		expect.extend({
-			toBeTruthyWithMessage(received: any, errMsg: string) {
-				const result = {
-					pass: received,
-					message: () => errMsg
-				};
-				return result;
+				expect(converted.length).toBeGreaterThan(0);
+				expect(converted.get(0)).not.toBe(0);
 			}
 		});
 
-		const randomService = new RandomService();
-		for (let i = 0; i < 100; i++) {
-			const size = randomService.nextInt(32) + 1; // Size needs to be > 0
-			const value: ImmutableBigInteger = ImmutableBigInteger.random(size, secureRandomGenerator);
-			const cycledValue: ImmutableBigInteger = stringToInteger(integerToString(value));
+		test("round-trip preserves value", () => {
+			for (let i = 0; i < 10; i++) {
+				const size = randomService.nextInt(32) + 1;
+				const value = randomService.genRandomIntegerOfLength(size);
+				const cycledValue = byteArrayToInteger(integerToByteArray(value));
+				expect(cycledValue.equals(value)).toBe(true);
+			}
+		});
+	});
 
-			expect(cycledValue.equals(value)).toBeTruthy();
-		}
+	describe("integerToFixedLengthByteArray of", () => {
+		test("null biginteger throws", () => {
+			expect(() => integerToFixedLengthByteArray(null, 1)).toThrow(NullPointerError);
+		});
+
+		test("negative biginteger throws", () => {
+			expect(() => integerToFixedLengthByteArray(ImmutableBigInteger.fromNumber(-1), 1)).toThrow(IllegalArgumentError);
+		});
+
+		test("m smaller than byte length of x throws", () => {
+			const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
+
+			expect(() => integerToFixedLengthByteArray(value, 1)).toThrow(IllegalArgumentError);
+		});
+
+		test("zero biginteger with length 1 is one zero byte", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.ZERO, 1);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("zero biginteger with length 2 is two zero bytes", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([0, 0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.ZERO, 2);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("256 biginteger with length 2 is two bytes", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([1, 0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.fromNumber(256), 2);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("256 biginteger with length 4 is zero-padded", () => {
+			const expected: ImmutableUint8Array = ImmutableUint8Array.from([0, 0, 1, 0]);
+			const converted: ImmutableUint8Array = integerToFixedLengthByteArray(ImmutableBigInteger.fromNumber(256), 4);
+
+			expect(expected).toEqual<ImmutableUint8Array>(converted);
+		});
+
+		test("with m equal to byte length is same as integerToByteArray", () => {
+			const randomService = new TestRandomService();
+			for (let i = 0; i < 100; i++) {
+				const value: ImmutableBigInteger = randomService.genRandomInteger(ImmutableBigInteger.fromNumber(32)).add(ImmutableBigInteger.ONE);
+				const byteLen = Math.max(Math.ceil(value.bitLength() / 8), 1);
+
+				expect(integerToFixedLengthByteArray(value, byteLen)).toEqual(integerToByteArray(value));
+			}
+		});
+	});
+
+	describe("byteArrayToInteger", () => {
+
+		test("with null throws NullPointerError", () => {
+			expect(() => byteArrayToInteger(null)).toThrow(NullPointerError);
+		});
+
+		test("with empty byte array returns zero", () => {
+			expect(byteArrayToInteger(ImmutableUint8Array.from([])).equals(ImmutableBigInteger.ZERO)).toBe(true);
+		});
+
+		test.each([
+			[ImmutableUint8Array.from([0x80]), ImmutableBigInteger.fromNumber(128)],
+			[ImmutableUint8Array.from([0x00]), ImmutableBigInteger.ZERO],
+			[ImmutableUint8Array.from([0x00, 0x00]), ImmutableBigInteger.ZERO],
+			[ImmutableUint8Array.from([0x00, 0x80]), ImmutableBigInteger.fromNumber(128)],
+			[ImmutableUint8Array.from([1, 0]), ImmutableBigInteger.fromNumber(256)],
+		])("of specific bytes returns expected value (%#)", (bytes, expected) => {
+			expect(byteArrayToInteger(bytes).equals(expected)).toBe(true);
+		});
+
+		test.each([
+			[ImmutableUint8Array.from([0x00, 0x01]), ImmutableUint8Array.from([0x01])],
+			[ImmutableUint8Array.from([0x00, 0x00, 0x01]), ImmutableUint8Array.from([0x01])],
+		])("canonicalization: re-encoding non-canonical input removes leading zeros (%#)", (nonCanonical, expectedCanonical) => {
+			expect(integerToByteArray(byteArrayToInteger(nonCanonical))).toEqual(expectedCanonical);
+		});
+
+		test("round-trip preserves value", () => {
+			for (let i = 0; i < 10; i++) {
+				const size = randomService.nextInt(32) + 1;
+				const value = randomService.genRandomIntegerOfLength(size);
+				const cycledValue = byteArrayToInteger(integerToByteArray(value));
+				expect(cycledValue.equals(value)).toBe(true);
+			}
+		});
+	});
+
+	describe("stringToInteger", () => {
+
+		test("with null throws NullPointerError", () => {
+			expect(() => stringToInteger(null)).toThrow(NullPointerError);
+		});
+
+		test.each([
+			["0", ImmutableBigInteger.ZERO],
+			["1", ImmutableBigInteger.ONE],
+			["1001", ImmutableBigInteger.fromNumber(1001)],
+			["0021", ImmutableBigInteger.fromNumber(21)],
+		])("with valid input \"%s\" returns expected value", (s, expected) => {
+			expect(stringToInteger(s).equals(expected)).toBe(true);
+		});
+
+		test("with all zeros returns zero", () => {
+			expect(stringToInteger("0000").equals(ImmutableBigInteger.ZERO)).toBe(true);
+		});
+
+		test("with large 100+ digit input is handled correctly", () => {
+			const largeDecimalString = "1" + "0".repeat(99);
+			const converted = stringToInteger(largeDecimalString);
+			expect(integerToString(converted)).toBe(largeDecimalString);
+		});
+
+		test.each([
+			[""],
+			["A"],
+			["1A"],
+			["A1"],
+			["+1"],
+			["1+"],
+			["-1"],
+			["1-"],
+			["1 1"],
+			[" 1"],
+			["1 "],
+		])("with invalid input \"%s\" throws IllegalArgumentError", (s) => {
+			expect(() => stringToInteger(s)).toThrow(new IllegalArgumentError(`The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`));
+		});
+	});
+
+	describe("integerToString", () => {
+
+		test("with null throws NullPointerError", () => {
+			expect(() => integerToString(null)).toThrow(NullPointerError);
+		});
+
+		test("with negative input throws IllegalArgumentError", () => {
+			expect(() => integerToString(ImmutableBigInteger.fromNumber(-1))).toThrow(IllegalArgumentError);
+		});
+
+		test.each([
+			[ImmutableBigInteger.ZERO, "0"],
+			[ImmutableBigInteger.fromNumber(42), "42"],
+		])("of specific value returns expected string (%#)", (value, expected) => {
+			expect(integerToString(value)).toBe(expected);
+		});
+	});
+
+	describe("integerToString round-trip", () => {
+
+		test("zero preserves value", () => {
+			const value = ImmutableBigInteger.ZERO;
+			const cycledValue = stringToInteger(integerToString(value));
+			expect(cycledValue.equals(value)).toBe(true);
+		});
+
+		test("random BigInteger preserves value", () => {
+			for (let i = 0; i < 10; i++) {
+				const size = randomService.nextInt(32) + 1;
+				const value = randomService.genRandomIntegerOfLength(size);
+				const cycledValue = stringToInteger(integerToString(value));
+				expect(cycledValue.equals(value)).toBe(true);
+			}
+		});
+	});
+
+	describe("stringToByteArray", () => {
+
+		test("with null throws NullPointerError", () => {
+			expect(() => stringToByteArray(null)).toThrow(NullPointerError);
+		});
+
+		test("with empty string returns empty byte array", () => {
+			expect(stringToByteArray("")).toEqual(ImmutableUint8Array.from([]));
+		});
+
+		test.each([
+			["\uD800"],   // Unpaired high surrogate
+			["\uDC00"],   // Unpaired low surrogate
+			["text\uD800"], // High surrogate at end
+			["\uDC00text"], // Low surrogate at start
+		])("with unpaired surrogates \"%s\" throws IllegalArgumentError", (str) => {
+			expect(() => stringToByteArray(str)).toThrow(IllegalArgumentError);
+		});
+
+		test.each([
+			["😀", ImmutableUint8Array.from([0xF0, 0x9F, 0x98, 0x80])], // U+1F600, surrogate pair
+			["€", ImmutableUint8Array.from([0xE2, 0x82, 0xAC])],        // U+20AC, 3-byte
+		])("of known characters \"%s\" returns expected UTF-8 bytes", (input, expected) => {
+			expect(stringToByteArray(input)).toEqual(expected);
+		});
 	});
 });

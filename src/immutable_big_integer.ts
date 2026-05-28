@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2026 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,12 +16,7 @@
 /**
  * Wraps a {@link BigInteger} to provide immutability.
  */
-import RandomSource = verificatum.base.RandomSource;
-import {verificatum} from 'vts';
 import {checkArgument} from "./validation/preconditions";
-import {cutToBitLength} from "./arrays";
-import {byteArrayToInteger} from "./conversions";
-import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
 
 export class ImmutableBigInteger {
@@ -29,6 +24,7 @@ export class ImmutableBigInteger {
     static readonly ZERO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ZERO);
     static readonly ONE: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.ONE);
     static readonly TWO: ImmutableBigInteger = new ImmutableBigInteger(BigInteger.TWO);
+    static readonly BYTE_BASE: ImmutableBigInteger = new ImmutableBigInteger(new BigInteger(256));
     private readonly bigInteger: BigInteger;
 
     private constructor(value: BigInteger) {
@@ -65,19 +61,7 @@ export class ImmutableBigInteger {
         return new this(new BigInteger(value, radix));
     }
 
-    /**
-     * Constructs a randomly generated ImmutableBigInteger.
-     *
-     * @param numBits maximum bitLength of the new ImmutableBigInteger.
-     * @param rng source of randomness to be used in computing the new ImmutableBigInteger
-     */
-    static random(numBits: number, rng: RandomSource): ImmutableBigInteger {
-        const byteLength = Math.floor((numBits + 7) / 8);
-        let r: ImmutableBigInteger;
-        let rBytes: ImmutableUint8Array = cutToBitLength(ImmutableUint8Array.from(rng.getBytes(byteLength)), numBits);
-        r = byteArrayToInteger(rBytes);
-        return r;
-    }
+
 
     // Methods delegation
 

@@ -22,3 +22,4 @@ vendor/ev-argon2-wasm/wasm/
 
 # Mise plugin
 .idea/mise.xml
+AGENTS.md

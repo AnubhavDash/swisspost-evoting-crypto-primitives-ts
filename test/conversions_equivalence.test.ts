@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Swiss Post Ltd
+ * Copyright 2026 Swiss Post Ltd
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,35 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {integerToByteArray} from "../src/conversions";
+import {integerToFixedLengthByteArray} from "../src/conversions";
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {ImmutableUint8Array} from "../src/immutable_uint8Array";
-import {SecureRandomGenerator} from "../src/generator/secure_random_generator";
+import {TestRandomService} from "./tools/math/test_random_service";
 
-const secureRandomGenerator = new SecureRandomGenerator();
+const testRandomService = new TestRandomService();
 
 describe("Conversions implementations are equivalent with specification for", () => {
-	test("integerToByteArray", () => {
+	test("integerToFixedLengthByteArray", () => {
 		for (let i = 0; i < 1000; i++) {
-			let bigInteger = ImmutableBigInteger.random(3072, secureRandomGenerator);
+			const bigInteger = testRandomService.genRandomIntegerOfLength(3072);
+			const m = Math.max(Math.ceil(bigInteger.bitLength() / 8), 1) + Math.floor(Math.random() * 384);
 
-			expect(integerToByteArray(bigInteger)).toEqual(integerToByteArraySpec(bigInteger));
+			expect(integerToFixedLengthByteArray(bigInteger, m)).toEqual(integerToFixedLengthByteArraySpec(bigInteger, m));
 		}
 	});
 
-	function integerToByteArraySpec(integer: ImmutableBigInteger): ImmutableUint8Array {
-		const TWOHUNDRED_FIFTY_SIX: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
-		let x: ImmutableBigInteger = integer;
-		const n: number = byteLength(x);
-		let B: Uint8Array = new Uint8Array(n);
-		for (let i = 0; i < n; i++) {
-			B.fill(x.mod(TWOHUNDRED_FIFTY_SIX).intValue(), n - i - 1, n - i);
+	function integerToFixedLengthByteArraySpec(x: ImmutableBigInteger, m: number): ImmutableUint8Array {
+		const TWOHUNDRED_FIFTY_SIX: ImmutableBigInteger = ImmutableBigInteger.BYTE_BASE;
+		const B: Uint8Array = new Uint8Array(m);
+		for (let i = 0; i < m; i++) {
+			B[m - i - 1] = x.mod(TWOHUNDRED_FIFTY_SIX).intValue();
 			x = x.divide(TWOHUNDRED_FIFTY_SIX);
 		}
 		return ImmutableUint8Array.from(B);
-	}
-
-	function byteLength(x: ImmutableBigInteger): number {
-		return Math.ceil(x.bitLength() / 8);
 	}
 });

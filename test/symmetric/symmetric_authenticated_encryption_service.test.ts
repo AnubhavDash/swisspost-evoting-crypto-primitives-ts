@@ -22,16 +22,20 @@ import {SecureRandomGenerator} from "../../src/generator/secure_random_generator
 import {SymmetricEncryptionAlgorithm} from "../../src/symmetric/symmetric_encryption_algorithm";
 import {SymmetricAuthenticatedEncryptionService} from "../../src/symmetric/symmetric_authenticated_encryption_service";
 import {RandomService} from "../../src/math/random_service";
+import {Base64Service} from "../../src/math/base64_service";
+import {BASE64_ALPHABET} from "../../src/math/base64-alphabet";
 
 let saeService: SymmetricAuthenticatedEncryptionService;
 
 beforeAll(() => {
-	saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING(), new RandomService());
+	saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING(), new RandomService(), new Base64Service());
 
 });
 
 
 describe("SymmetricAuthenticatedEncryptionService calling", () => {
+	const random = new RandomService();
+
 	describe("genCiphertextSymmetric with", () => {
 		let encryptionKey: ImmutableUint8Array;
 		let plaintext: ImmutableUint8Array;
@@ -75,7 +79,7 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 
 		beforeEach(() => {
 			encryptionKey = ImmutableUint8Array.from([1]);
-			nonce = ImmutableUint8Array.from([2]);
+			nonce = ImmutableUint8Array.from(new Uint8Array(12));
 			ciphertext = ImmutableUint8Array.from([3]);
 			associatedData = ImmutableArray.of("abc");
 		});
@@ -118,5 +122,25 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 		const decText = await saeService.authenticatedDecryption(key, iv, encText, associatedData);
 
 		expect(decText).toEqual(plainText);
+	});
+
+	describe("getSymmetricCiphertextParts with", () => {
+		test("null encodedParts throws NullPointerError", () => {
+			expect(() => saeService.getSymmetricCiphertextParts(null)).toThrow(NullPointerError);
+		});
+
+		test("invalid base64 encodedParts throws IllegalArgumentError", () => {
+			expect(() => saeService.getSymmetricCiphertextParts("not!b64=")).toThrow(IllegalArgumentError);
+		});
+
+		test.each([0, 4, 56])("encodedParts shorter than 60 characters (length %d) throws IllegalArgumentError", (length: number) => {
+			const shortEncodedParts = random.genRandomString(length, BASE64_ALPHABET);
+			expect(() => saeService.getSymmetricCiphertextParts(shortEncodedParts)).toThrow(IllegalArgumentError);
+		});
+
+		test("encodedParts with length not a multiple of 4 throws IllegalArgumentError", () => {
+			const invalidLengthPayload = random.genRandomString(61, BASE64_ALPHABET);
+			expect(() => saeService.getSymmetricCiphertextParts(invalidLengthPayload)).toThrow(IllegalArgumentError);
+		});
 	});
 });

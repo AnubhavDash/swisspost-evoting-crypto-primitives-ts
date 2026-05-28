@@ -16,16 +16,18 @@
 import {ImmutableArray} from "../immutable_array";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SymmetricCiphertext} from "./symmetric_ciphertext";
+import {SymmetricCiphertextParts} from "./symmetric_ciphertext_parts";
 import {SymmetricEncryptionAlgorithm} from "./symmetric_encryption_algorithm";
 import {SymmetricAuthenticatedEncryptionService} from "./symmetric_authenticated_encryption_service";
 import {RandomService} from "../math/random_service";
+import {Base64Service} from "../math/base64_service";
 
 export class SymmetricService {
 
 	private readonly saeService: SymmetricAuthenticatedEncryptionService;
 
 	public constructor() {
-		this.saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING(), new RandomService());
+		this.saeService = new SymmetricAuthenticatedEncryptionService(SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING(), new RandomService(), new Base64Service());
 	}
 
 	/**
@@ -58,5 +60,17 @@ export class SymmetricService {
 	public async getPlaintextSymmetric(encryptionKey: ImmutableUint8Array, ciphertext: ImmutableUint8Array, nonce: ImmutableUint8Array,
 									   associatedData: ImmutableArray<string>): Promise<ImmutableUint8Array> {
 		return this.saeService.getPlaintextSymmetric(encryptionKey, ciphertext, nonce, associatedData);
+	}
+
+	/**
+	 * Extracts the ciphertext, nonce, and salt from a base64 encoded encodedParts.
+	 *
+	 * @param encodedParts the encoded symmetric ciphertext, nonce and salt. Must be non-null and a base64 encoded string.
+	 * @return (ciphertext, nonce, salt) as a {@link SymmetricCiphertextParts}.
+	 * @throws NullPointerError if the encodedParts is null.
+	 * @throws IllegalArgumentError if the encodedParts is not a base64 encoded string.
+	 */
+	public getSymmetricCiphertextParts(encodedParts: string): SymmetricCiphertextParts {
+		return this.saeService.getSymmetricCiphertextParts(encodedParts);
 	}
 }

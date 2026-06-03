@@ -145,7 +145,7 @@ export class ExponentiationProofService {
 	 * @param auxiliaryInformation i<sub>aux</sub>, auxiliary information that was used during proof generation. Must be non-null and not contain
 	 *                             nulls.
 	 * @return {@code true} if the exponentiation proof is valid, {@code false} otherwise.
-	 * @throws NullPointerException     if any of the bases, exponentiations, or proof is null
+	 * @throws NullPointerError     if any of the bases, exponentiations, or proof is null
 	 * @throws IllegalArgumentError if
 	 *                                  <ul>
 	 *                                      <li>the auxiliary information contains null elements</li>

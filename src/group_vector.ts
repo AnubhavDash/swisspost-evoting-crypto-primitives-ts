@@ -89,10 +89,10 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 
 	/**
 	 * @return the group all elements belong to.
-	 * @throws IllegalStateException if the vector is empty.
+	 * @throws IllegalStateError if the vector is empty.
 	 */
 	get group(): G {
-		if (this.elementsInternal && this.elementsInternal.length === 0) {
+		if (this.elementsInternal?.length === 0) {
 			throw new IllegalStateError("An empty GroupVector does not have a group.");
 		} else {
 			return this.groupInternal;

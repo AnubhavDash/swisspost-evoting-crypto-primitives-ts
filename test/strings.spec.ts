@@ -28,7 +28,7 @@ import {RandomService} from "../src/math/random_service";
  * Covers:
  * <ul>
  *   <li>Null strings list or null alphabet throws NullPointerError.</li>
- *   <li>Alphabet of size 0 throws an IllegalArgumentException</li>
+ *   <li>Alphabet of size 0 throws an IllegalArgumentError</li>
  *   <li>Empty strings list throws IllegalArgumentError.</li>
  *   <li>List of empty strings throws IllegalArgumentError.</li>
  *   <li>Single empty string throws IllegalArgumentError.</li>

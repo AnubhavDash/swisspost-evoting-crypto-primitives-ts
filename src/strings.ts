@@ -27,8 +27,8 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
  * @param strings the list of strings to be merged. All strings must be in the given alphabet and have the same size. Must be non-null.
  * @param alphabet the alphabet in which to merge the strings. Must be non-null.
  * @return the merged string
- * @throws NullPointerException if {@code strings} or {@code alphabet} is null.
- * @throws IllegalArgumentException if:
+ * @throws NullPointerError if {@code strings} or {@code alphabet} is null.
+ * @throws IllegalArgumentError if:
  * <ul>
  *     <li>the list of strings is empty;</li>
  *     <li>the strings in the list have different sizes;</li>

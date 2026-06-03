@@ -56,19 +56,19 @@ describe("vector addition with", () => {
 		expect(firstVector.group.equals(sum.group)).toBe(true);
 	});
 
-	test("any null parameter throws NullPointerException", () => {
+	test("any null parameter throws NullPointerError", () => {
 		expect(() => vectorAddition(null, secondVector)).toThrow(NullPointerError);
 		expect(() => vectorAddition(firstVector, null)).toThrow(NullPointerError);
 	});
 
-	test("vectors of different sizes throws IllegalArgumentException", () => {
+	test("vectors of different sizes throws IllegalArgumentError", () => {
 		const tooLongVector = zqGroupGenerator.genRandomZqElementVector(vectorSize + 1);
 
 		expect(() => vectorAddition(tooLongVector, secondVector))
 			.toThrow(new IllegalArgumentError("The vectors to be added must have the same size."));
 	});
 
-	test("vectors of different groups throws IllegalArgumentException", () => {
+	test("vectors of different groups throws IllegalArgumentError", () => {
 		const diffGroupVector = otherZqGroupGenerator.genRandomZqElementVector(vectorSize);
 
 		expect(() => vectorAddition(diffGroupVector, secondVector)).toThrow(new IllegalArgumentError("Both vectors must have the same group."));
@@ -132,14 +132,14 @@ describe("vector multiply with", () => {
 		expect(() => vectorMultiplication(firstVector, null)).toThrow(NullPointerError);
 	});
 
-	test("vectors of different sizes throws IllegalArgumentException", () => {
+	test("vectors of different sizes throws IllegalArgumentError", () => {
 		const tooLongVector = gqGroupGenerator.genRandomGqElementVector(vectorSize + 1);
 
 		expect(() => vectorMultiplication(tooLongVector, secondVector))
 			.toThrow(new IllegalArgumentError("The vectors to be multiplied must have the same size."));
 	});
 
-	test("vectors of different groups throws IllegalArgumentException", () => {
+	test("vectors of different groups throws IllegalArgumentError", () => {
 		const diffGroupVector = otherGqGroupGenerator.genRandomGqElementVector(vectorSize);
 
 		expect(() => vectorMultiplication(diffGroupVector, secondVector)).toThrow(new IllegalArgumentError("Both vectors must have the same group."));
@@ -201,7 +201,7 @@ describe("vector exponentiate with", () => {
 		expect(vector.group.equals(product.group)).toBe(true);
 	});
 
-	test("any null parameter throws NullPointerException", () => {
+	test("any null parameter throws NullPointerError", () => {
 		expect(() => vectorExponentiation(null, exponent)).toThrow(NullPointerError);
 		expect(() => vectorExponentiation(vector, null)).toThrow(NullPointerError);
 	});
@@ -268,12 +268,12 @@ describe("vector scalar multiplication with", () => {
 		expect(vector.group.equals(product.group)).toBe(true);
 	});
 
-	test("any null parameter throws NullPointerException", () => {
+	test("any null parameter throws NullPointerError", () => {
 		expect(() => vectorScalarMultiplication(null, vector)).toThrow(NullPointerError);
 		expect(() => vectorScalarMultiplication(scalar, null)).toThrow(NullPointerError);
 	});
 
-	test("scalar of different group throws IllegalArgumentException", () => {
+	test("scalar of different group throws IllegalArgumentError", () => {
 		const differentGroupScalar = otherZqGroupGenerator.genRandomZqElementMember();
 
 		expect(() => vectorScalarMultiplication(differentGroupScalar, vector))

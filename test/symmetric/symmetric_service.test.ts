@@ -74,14 +74,14 @@ describe("SymmetricService calling", () => {
 		}
 
 		test.each(jsonFileArgumentProvider())("$description", async ({
-																   encryption_key,
-																   ciphertext,
-																   nonce,
-																   associated_data,
-																   plaintext,
-																   // @ts-ignore description is used by test definition
-																   description
-															   }) => {
+																		 encryption_key,
+																		 ciphertext,
+																		 nonce,
+																		 associated_data,
+																		 plaintext,
+																		 // @ts-ignore description is used by test definition
+																		 description
+																	 }) => {
 			const result: ImmutableUint8Array = await symmetricService.getPlaintextSymmetric(encryption_key, ciphertext, nonce, associated_data);
 			expect(result).toEqual(plaintext);
 		});

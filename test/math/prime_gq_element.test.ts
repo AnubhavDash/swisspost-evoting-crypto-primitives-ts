@@ -125,7 +125,7 @@ describe('Exponentiation method validations', () => {
 	});
 
 	test("Given element and exponent when exponentiation then result smaller than p", () => {
-		const value: number =17;
+		const value: number = 17;
 		const exponentValue: ImmutableBigInteger = ImmutableBigInteger.fromNumber(5);
 		const expectedResult: ImmutableBigInteger = ImmutableBigInteger.fromNumber(22);
 

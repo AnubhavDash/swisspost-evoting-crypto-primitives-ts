@@ -31,12 +31,12 @@ const TWO_HUNDRED_FIFTY_FIVE = 255;
 
 export class SymmetricAuthenticatedEncryptionService {
 	private readonly algorithm: SymmetricEncryptionAlgorithm;
-    private readonly random: RandomService;
+	private readonly random: RandomService;
 	private readonly base64Service: Base64Service;
 
 	constructor(algorithm: SymmetricEncryptionAlgorithm, random: RandomService, base64Service: Base64Service) {
 		this.algorithm = algorithm;
-        this.random = random;
+		this.random = random;
 		this.base64Service = base64Service;
 	}
 

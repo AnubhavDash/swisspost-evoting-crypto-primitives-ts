@@ -107,11 +107,11 @@ export class RandomService {
 
 		// Input
 		const l: number = length;
-		const A: ImmutableArray<string>	= alphabet;
+		const A: ImmutableArray<string> = alphabet;
 		const k: ImmutableBigInteger = ImmutableBigInteger.fromNumber(A.length);
 
 		// Operation
-		return Array.from({ length: l }, () => {
+		return Array.from({length: l}, () => {
 			const m: ImmutableBigInteger = this.genRandomInteger(k);
 			return A.get(m.intValue());
 		}).join('');

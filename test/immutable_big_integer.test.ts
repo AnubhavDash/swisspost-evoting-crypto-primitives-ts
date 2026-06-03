@@ -47,7 +47,7 @@ test("delegate add method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: BigInteger = mutable.add(new BigInteger("2", 10));
-	const actual :ImmutableBigInteger = immutable.add(ImmutableBigInteger.fromNumber(2));
+	const actual: ImmutableBigInteger = immutable.add(ImmutableBigInteger.fromNumber(2));
 
 	expect(expected.equals(actual.toBigInteger())).toBe(true);
 });
@@ -64,7 +64,7 @@ test("delegate compareTo method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: number = mutable.compareTo(new BigInteger("2", 10));
-	const actual :number = immutable.compareTo(ImmutableBigInteger.fromNumber(2));
+	const actual: number = immutable.compareTo(ImmutableBigInteger.fromNumber(2));
 
 	expect(expected === actual).toBe(true);
 });
@@ -74,7 +74,7 @@ test("delegate gcd method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: BigInteger = mutable.gcd(new BigInteger("2", 10));
-	const actual :ImmutableBigInteger = immutable.gcd(ImmutableBigInteger.fromNumber(2));
+	const actual: ImmutableBigInteger = immutable.gcd(ImmutableBigInteger.fromNumber(2));
 
 	expect(expected.equals(actual.toBigInteger())).toBe(true);
 });
@@ -84,7 +84,7 @@ test("delegate intValue method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: number = mutable.intValue();
-	const actual :number = immutable.intValue();
+	const actual: number = immutable.intValue();
 
 	expect(expected === actual).toBe(true);
 });
@@ -94,7 +94,7 @@ test("delegate mod method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: BigInteger = mutable.mod(new BigInteger("5", 10));
-	const actual :ImmutableBigInteger = immutable.mod(ImmutableBigInteger.fromNumber(5));
+	const actual: ImmutableBigInteger = immutable.mod(ImmutableBigInteger.fromNumber(5));
 
 	expect(expected.equals(actual.toBigInteger())).toBe(true);
 });
@@ -104,7 +104,7 @@ test("delegate modInverse method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: BigInteger = mutable.modInverse(new BigInteger("5"));
-	const actual :ImmutableBigInteger = immutable.modInverse(ImmutableBigInteger.fromNumber(5));
+	const actual: ImmutableBigInteger = immutable.modInverse(ImmutableBigInteger.fromNumber(5));
 
 	expect(expected.equals(actual.toBigInteger())).toBe(true);
 });
@@ -114,7 +114,7 @@ test("delegate modPow method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: BigInteger = mutable.modPow(new BigInteger("5"), new BigInteger("7"));
-	const actual :ImmutableBigInteger = immutable.modPow(ImmutableBigInteger.fromNumber(5), ImmutableBigInteger.fromNumber(7));
+	const actual: ImmutableBigInteger = immutable.modPow(ImmutableBigInteger.fromNumber(5), ImmutableBigInteger.fromNumber(7));
 
 	expect(expected.equals(actual.toBigInteger())).toBe(true);
 });
@@ -124,7 +124,7 @@ test("delegate multiply method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	const expected: BigInteger = mutable.multiply(new BigInteger("5"));
-	const actual :ImmutableBigInteger = immutable.multiply(ImmutableBigInteger.fromNumber(5));
+	const actual: ImmutableBigInteger = immutable.multiply(ImmutableBigInteger.fromNumber(5));
 
 	expect(expected.equals(actual.toBigInteger())).toBe(true);
 });

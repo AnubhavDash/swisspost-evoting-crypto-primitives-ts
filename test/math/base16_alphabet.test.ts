@@ -19,43 +19,43 @@ import {BASE16_ALPHABET} from "../../src/math/base16-alphabet";
 
 describe('A Base16Alphabet calling', () => {
 
-  test('get with a valid index behaves as expected', () => {
-    const expected: string = String.fromCharCode(parseInt('0032', 16)); // 2 (U+0032) -> 011
-    const index: number = 2;
-    const result: string = BASE16_ALPHABET.get(index);
+	test('get with a valid index behaves as expected', () => {
+		const expected: string = String.fromCharCode(parseInt('0032', 16)); // 2 (U+0032) -> 011
+		const index: number = 2;
+		const result: string = BASE16_ALPHABET.get(index);
 
-    expect(result).toEqual(expected);
-  });
+		expect(result).toEqual(expected);
+	});
 
-  test('length behaves as expected', () => {
-    const expected: number = 16;
-    const result: number = BASE16_ALPHABET.length;
+	test('length behaves as expected', () => {
+		const expected: number = 16;
+		const result: number = BASE16_ALPHABET.length;
 
-    expect(result).toEqual(expected);
-  });
+		expect(result).toEqual(expected);
+	});
 
 });
 
 describe('Base16Alphabet', () => {
 
-  interface NonPartCharacter {
-    input: string,
-    expectedOutput: boolean
-  }
+	interface NonPartCharacter {
+		input: string,
+		expectedOutput: boolean
+	}
 
-  function getNonPartCharacters(): NonPartCharacter[] {
-    return [
-      {input: "@", expectedOutput: false},
-      {input: "?", expectedOutput: false},
-      {input: "G", expectedOutput: false},
-      {input: "Z", expectedOutput: false}
-    ];
-  }
+	function getNonPartCharacters(): NonPartCharacter[] {
+		return [
+			{input: "@", expectedOutput: false},
+			{input: "?", expectedOutput: false},
+			{input: "G", expectedOutput: false},
+			{input: "Z", expectedOutput: false}
+		];
+	}
 
-  test.each(getNonPartCharacters())("does not contain non-part alphabet character like $input", ({input, expectedOutput}) => {
-    const result: boolean = BASE16_ALPHABET.includes(input);
+	test.each(getNonPartCharacters())("does not contain non-part alphabet character like $input", ({input, expectedOutput}) => {
+		const result: boolean = BASE16_ALPHABET.includes(input);
 
-    expect(result).toEqual(expectedOutput);
-  });
+		expect(result).toEqual(expectedOutput);
+	});
 
 });

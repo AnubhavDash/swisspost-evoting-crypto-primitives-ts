@@ -29,14 +29,14 @@ import {byteLength} from "./arrays";
  * @throws NullPointerError if the byte array is null.
  */
 export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInteger {
-    checkNotNull(bytes);
+	checkNotNull(bytes);
 
-    let x = ImmutableBigInteger.ZERO;
-    for (let i = 0; i < bytes.length; i++) {
-        x = ImmutableBigInteger.BYTE_BASE.multiply(x).add(ImmutableBigInteger.fromNumber(bytes.get(i)));
-    }
+	let x = ImmutableBigInteger.ZERO;
+	for (let i = 0; i < bytes.length; i++) {
+		x = ImmutableBigInteger.BYTE_BASE.multiply(x).add(ImmutableBigInteger.fromNumber(bytes.get(i)));
+	}
 
-    return x;
+	return x;
 }
 
 /**
@@ -48,11 +48,11 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
  * @throws IllegalArgumentError if x is negative.
  */
 export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array {
-    checkNotNull(x);
-    checkArgument(x.signum() >= 0);
+	checkNotNull(x);
+	checkArgument(x.signum() >= 0);
 
-    const n = byteLength(x);
-    return integerToFixedLengthByteArray(x, n);
+	const n = byteLength(x);
+	return integerToFixedLengthByteArray(x, n);
 }
 
 /**
@@ -70,22 +70,22 @@ export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array 
  * @throws IllegalArgumentError if x is negative or m is strictly smaller than the byte length of x.
  */
 export function integerToFixedLengthByteArray(x: ImmutableBigInteger, m: number): ImmutableUint8Array {
-    checkNotNull(x);
-    checkArgument(x.signum() >= 0);
-    checkArgument(byteLength(x) <= m, "The desired length m must be greater than or equal to the byte length of x.");
+	checkNotNull(x);
+	checkArgument(x.signum() >= 0);
+	checkArgument(byteLength(x) <= m, "The desired length m must be greater than or equal to the byte length of x.");
 
-    const twosComplement = x.toByteArray();
-    const xAsByteArray = (twosComplement[0] === 0)
-        ? twosComplement.slice(1)
-        : twosComplement;
+	const twosComplement = x.toByteArray();
+	const xAsByteArray = (twosComplement[0] === 0)
+		? twosComplement.slice(1)
+		: twosComplement;
 
-    if (byteLength(x) === m) {
-        return ImmutableUint8Array.from(xAsByteArray);
-    }
+	if (byteLength(x) === m) {
+		return ImmutableUint8Array.from(xAsByteArray);
+	}
 
-    const B = new Uint8Array(m);
-    B.set(xAsByteArray, m - xAsByteArray.length);
-    return ImmutableUint8Array.from(B);
+	const B = new Uint8Array(m);
+	B.set(xAsByteArray, m - xAsByteArray.length);
+	return ImmutableUint8Array.from(B);
 }
 
 /**
@@ -97,16 +97,16 @@ export function integerToFixedLengthByteArray(x: ImmutableBigInteger, m: number)
  * @throws IllegalArgumentError if the string s does not correspond to a valid sequence of UTF-8 encoding.
  */
 export function stringToByteArray(s: string): ImmutableUint8Array {
-    checkNotNull(s);
+	checkNotNull(s);
 
-    try {
-        UTF8.encode(s);
-    } catch (e) {
-        throw new IllegalArgumentError("The string does not correspond to a valid sequence of UTF-8 encoding.", {cause: e});
-    }
+	try {
+		UTF8.encode(s);
+	} catch (e) {
+		throw new IllegalArgumentError("The string does not correspond to a valid sequence of UTF-8 encoding.", {cause: e});
+	}
 
-    // Corresponds to UTF-8(S)
-    return ImmutableUint8Array.from(new TextEncoder().encode(s));
+	// Corresponds to UTF-8(S)
+	return ImmutableUint8Array.from(new TextEncoder().encode(s));
 }
 
 /**
@@ -118,12 +118,12 @@ export function stringToByteArray(s: string): ImmutableUint8Array {
  * @throws IllegalArgumentError if the string s is empty or not a valid decimal representation of an ImmutableBigInteger.
  */
 export function stringToInteger(s: string): ImmutableBigInteger {
-    checkNotNull(s);
-    checkArgument(/^\d+$/.exec(s) != null,
-        `The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`);
+	checkNotNull(s);
+	checkArgument(/^\d+$/.exec(s) != null,
+		`The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`);
 
-    // Corresponds to Decimal(S)
-    return ImmutableBigInteger.fromString(s, 10);
+	// Corresponds to Decimal(S)
+	return ImmutableBigInteger.fromString(s, 10);
 }
 
 /**
@@ -135,9 +135,9 @@ export function stringToInteger(s: string): ImmutableBigInteger {
  * @throws IllegalArgumentError if the {@Link ImmutableBigInteger} x is negative.
  */
 export function integerToString(x: ImmutableBigInteger): string {
-    checkNotNull(x);
-    checkArgument(x.signum() >= 0);
+	checkNotNull(x);
+	checkArgument(x.signum() >= 0);
 
-    // Corresponds to Decimal^-1(x)
-    return x.toString(10);
+	// Corresponds to Decimal^-1(x)
+	return x.toString(10);
 }

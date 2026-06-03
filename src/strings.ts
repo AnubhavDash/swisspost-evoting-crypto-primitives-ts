@@ -36,29 +36,29 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
  * </ul>
  */
 export function getMergedString(strings: string[], alphabet: ImmutableArray<string>): string {
-    // Input.
-    const s: string[] = checkNotNull(strings);
-    const A: ImmutableArray<string> = checkNotNull(alphabet);
+	// Input.
+	const s: string[] = checkNotNull(strings);
+	const A: ImmutableArray<string> = checkNotNull(alphabet);
 
-    checkArgument(A.length >= 1, "The alphabet must contain at least one character.");
-    checkArgument(s.length > 0, "The array of strings must not be empty.");
-    checkArgument(s.every(S_i => S_i.length > 0), "The strings must have at least one character.");
-    checkArgument(s.every(S_i => S_i.length === s[0].length), "All strings must have the same length.");
-    checkArgument(s.every(S_i => S_i.split("").every(c_i_j => A.includes(c_i_j))),
-        "All strings must be defined in the given alphabet.");
+	checkArgument(A.length >= 1, "The alphabet must contain at least one character.");
+	checkArgument(s.length > 0, "The array of strings must not be empty.");
+	checkArgument(s.every(S_i => S_i.length > 0), "The strings must have at least one character.");
+	checkArgument(s.every(S_i => S_i.length === s[0].length), "All strings must have the same length.");
+	checkArgument(s.every(S_i => S_i.split("").every(c_i_j => A.includes(c_i_j))),
+		"All strings must be defined in the given alphabet.");
 
-    const k = s.length;
-    const n = s[0].length;
-    const N = A.length;
+	const k = s.length;
+	const n = s[0].length;
+	const N = A.length;
 
-    const range = (start: number, end: number): number[] => Array.from(Array(end - start).keys()).map(x => x + start);
+	const range = (start: number, end: number): number[] => Array.from(Array(end - start).keys()).map(x => x + start);
 
-    // Operation.
-    return range(0, n)
-        .map(j => range(0, k)
-            .map(i => A.indexOf(s[i].charAt(j))) // = rank_A(c_i_j)
-            .reduce((x, rank_A_c_i_j) => x + rank_A_c_i_j, 0))
-        .map(x => x % N)
-        .map(x => A.get(x)) // = rank_A^-1(x)
-        .join("");
+	// Operation.
+	return range(0, n)
+		.map(j => range(0, k)
+			.map(i => A.indexOf(s[i].charAt(j))) // = rank_A(c_i_j)
+			.reduce((x, rank_A_c_i_j) => x + rank_A_c_i_j, 0))
+		.map(x => x % N)
+		.map(x => A.get(x)) // = rank_A^-1(x)
+		.join("");
 }

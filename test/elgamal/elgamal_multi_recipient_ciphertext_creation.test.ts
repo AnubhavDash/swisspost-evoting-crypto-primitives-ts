@@ -94,7 +94,7 @@ describe("A ElGamalMultiRecipientCiphertext", () => {
 			]
 		}
 
-		test.each(createInvalidArgumentsProvider())("throws $exception", ({gamma, phis,  exception}) => {
+		test.each(createInvalidArgumentsProvider())("throws $exception", ({gamma, phis, exception}) => {
 			expect(() => ElGamalMultiRecipientCiphertext.create(gamma, phis)).toThrow(exception);
 		});
 	});

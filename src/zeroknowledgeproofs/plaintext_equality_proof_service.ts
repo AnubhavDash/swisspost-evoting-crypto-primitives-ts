@@ -168,7 +168,7 @@ export class PlaintextEqualityProofService {
 	 * @param plaintextEqualityProof (e, z), the plaintext equality proof to be verified. Must be non null.
 	 * @param auxiliaryInformation   i<sub>aux</sub>, auxiliary information to be used for the hash. Must be non null. Can be empty.
 	 * @return {@code true} if the plaintext equality proof is valid, {@code false} otherwise.
-	 * @throws NullPointerException     if any of the bases, exponentiations, or plaintextEqualityProof is null
+	 * @throws NullPointerError     if any of the bases, exponentiations, or plaintextEqualityProof is null
 	 * @throws IllegalArgumentError if
 	 *                                  <ul>
 	 *                                      <li>the ciphertexts do not contain exactly one phi</li>

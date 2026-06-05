@@ -26,9 +26,9 @@ export class Primes {
 	 * @param num n, the number to be tested. Must be non-null and strictly positive. Restricted to the range of an int to guarantee that the
 	 *               algorithm runs efficiently.
 	 * @return true if n is prime, false otherwise.
-	 * @throws NullPointerException     if n is null.
-	 * @throws IllegalArgumentException if n is not strictly positive.
-	 * @throws ArithmeticException      if n does not fit in an int (max is {@value Integer#MAX_VALUE}).
+	 * @throws NullPointerError     if n is null.
+	 * @throws IllegalArgumentError if n is not strictly positive.
+	 * @throws IllegalArgumentError if n does not fit in an int (max is {@value Integer#MAX_VALUE}).
 	 */
 	static isSmallPrime(num: number): boolean {
 		checkArgument(0 <= num, "The number to check should be positive");

@@ -46,8 +46,8 @@ export class ZeroKnowledgeProofService {
 	}
 
 	public genPlaintextEqualityProof(firstCiphertext: ElGamalMultiRecipientCiphertext, secondCiphertext: ElGamalMultiRecipientCiphertext,
-							  firstPublicKey: GqElement, secondPublicKey: GqElement, randomness: GroupVector<ZqElement, ZqGroup>,
-							  auxiliaryInformation: ImmutableArray<string>): PlaintextEqualityProof {
+									 firstPublicKey: GqElement, secondPublicKey: GqElement, randomness: GroupVector<ZqElement, ZqGroup>,
+									 auxiliaryInformation: ImmutableArray<string>): PlaintextEqualityProof {
 		return this.plaintextEqualityProofService.genPlaintextEqualityProof(firstCiphertext, secondCiphertext, firstPublicKey, secondPublicKey,
 			randomness, auxiliaryInformation);
 	}

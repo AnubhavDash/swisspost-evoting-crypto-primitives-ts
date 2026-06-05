@@ -59,7 +59,7 @@ export class BigIntegerOperations {
 
 	/**
 	 * Exponentiates the elements of a list of {@link BigInteger}s by the elements of a second list and multiply the resulting terms. All exponents
-     * must be positive. This operation needs both lists to be of equal size.
+	 * must be positive. This operation needs both lists to be of equal size.
 	 *
 	 * @param bases     the list of base values
 	 * @param exponents the list of exponent values
@@ -74,16 +74,16 @@ export class BigIntegerOperations {
 
 		checkNotNull(exponents);
 		checkArgument(exponents.every((e) => e != null), "Elements must not contain nulls");
-        checkArgument(exponents.every((e, _) => e.signum() >= 0),
-            "The exponents must not be negative"
-        );
+		checkArgument(exponents.every((e, _) => e.signum() >= 0),
+			"The exponents must not be negative"
+		);
 		const exponentsCopy: ImmutableBigInteger[] = [...exponents];
 
 		// The next check assures also that exponentsCopy is not empty
 		checkArgument(basesCopy.length === exponentsCopy.length, "Bases and exponents must have the same size");
 		checkNotNull(modulus);
 		checkArgument(modulus.compareTo(ImmutableBigInteger.ONE) > 0, BigIntegerOperations.MODULUS_CHECK_MESSAGE);
-        checkArgument(modulus.testBit(0), "The modulus must be odd")
+		checkArgument(modulus.testBit(0), "The modulus must be odd")
 
 		return ImmutableBigInteger.modPowProd(basesCopy, exponentsCopy, modulus);
 	}

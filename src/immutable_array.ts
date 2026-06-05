@@ -121,9 +121,9 @@ export class ImmutableArray<T> {
 		return {
 			next(): IteratorResult<T> {
 				if (index < elements.length) {
-					return { value: elements[index++], done: false };
+					return {value: elements[index++], done: false};
 				} else {
-					return { value: undefined, done: true };
+					return {value: undefined, done: true};
 				}
 			}
 		};

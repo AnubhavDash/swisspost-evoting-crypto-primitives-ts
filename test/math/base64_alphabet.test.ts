@@ -19,43 +19,43 @@ import {BASE64_ALPHABET} from "../../src/math/base64-alphabet";
 
 describe('A Base64Alphabet calling', () => {
 
-  test('get with a valid index behaves as expected', () => {
-    const expected: string = String.fromCharCode(parseInt('0x0043', 16)); // C (U+0043) -> 021
-    const index: number = 2;
-    const result: string = BASE64_ALPHABET.get(index);
+	test('get with a valid index behaves as expected', () => {
+		const expected: string = String.fromCharCode(parseInt('0x0043', 16)); // C (U+0043) -> 021
+		const index: number = 2;
+		const result: string = BASE64_ALPHABET.get(index);
 
-    expect(result).toEqual(expected);
-  });
+		expect(result).toEqual(expected);
+	});
 
-  test('length behaves as expected', () => {
-    const expected: number = 64;
-    const result: number = BASE64_ALPHABET.length;
+	test('length behaves as expected', () => {
+		const expected: number = 64;
+		const result: number = BASE64_ALPHABET.length;
 
-    expect(result).toEqual(expected);
-  });
+		expect(result).toEqual(expected);
+	});
 
 });
 
 describe('Base64Alphabet', () => {
 
-  interface NonPartCharacter {
-    input: string,
-    expectedOutput: boolean
-  }
+	interface NonPartCharacter {
+		input: string,
+		expectedOutput: boolean
+	}
 
-  function getNonPartCharacters(): NonPartCharacter[] {
-    return [
-      {input: "@", expectedOutput: false},
-      {input: "?", expectedOutput: false},
-      {input: ".", expectedOutput: false},
-      {input: "*", expectedOutput: false}
-    ];
-  }
+	function getNonPartCharacters(): NonPartCharacter[] {
+		return [
+			{input: "@", expectedOutput: false},
+			{input: "?", expectedOutput: false},
+			{input: ".", expectedOutput: false},
+			{input: "*", expectedOutput: false}
+		];
+	}
 
-  test.each(getNonPartCharacters())("does not contain non-part alphabet character like $input", ({input, expectedOutput}) => {
-    const result: boolean = BASE64_ALPHABET.includes(input);
+	test.each(getNonPartCharacters())("does not contain non-part alphabet character like $input", ({input, expectedOutput}) => {
+		const result: boolean = BASE64_ALPHABET.includes(input);
 
-    expect(result).toEqual(expectedOutput);
-  });
+		expect(result).toEqual(expectedOutput);
+	});
 
 });

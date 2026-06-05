@@ -49,15 +49,21 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 
 		test("null parameters throws NullPointerError", () => {
 			saeService.genCiphertextSymmetric(null, plaintext, associatedData).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 			saeService.genCiphertextSymmetric(encryptionKey, null, associatedData).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 			saeService.genCiphertextSymmetric(encryptionKey, plaintext, null).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 		});
@@ -65,7 +71,9 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 		test("associated data containing null elements throws IllegalArgumentError", () => {
 			const associatedDataWithNull = ImmutableArray.of("abc", null);
 			saeService.genCiphertextSymmetric(encryptionKey, plaintext, associatedDataWithNull).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.ciphertext.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new IllegalArgumentError("The associated data must not contain null objects."))
 			);
 		});
@@ -86,19 +94,27 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 
 		test("null parameters throws NullPointerError", () => {
 			saeService.getPlaintextSymmetric(null, ciphertext, nonce, associatedData).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 			saeService.getPlaintextSymmetric(encryptionKey, null, nonce, associatedData).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 			saeService.getPlaintextSymmetric(encryptionKey, ciphertext, null, associatedData).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 			saeService.getPlaintextSymmetric(encryptionKey, ciphertext, nonce, null).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new NullPointerError())
 			);
 		});
@@ -106,7 +122,9 @@ describe("SymmetricAuthenticatedEncryptionService calling", () => {
 		test("associated data containing null elements throws IllegalArgumentError", () => {
 			const associatedDataWithNull = ImmutableArray.of("abc", null);
 			saeService.getPlaintextSymmetric(encryptionKey, ciphertext, nonce, associatedDataWithNull).then(
-				(result) => { throw new IllegalStateError("Expected to throw but got: " + result.value().toString()) },
+				(result) => {
+					throw new IllegalStateError("Expected to throw but got: " + result.value().toString())
+				},
 				(reason) => expect(reason).toEqual(new IllegalArgumentError("The associated data must not contain null objects."))
 			);
 		});

@@ -22,24 +22,22 @@ import {ImmutableArray} from "../immutable_array";
  * @type {ImmutableArray<string>} BASE16_ALPHABET
  */
 export const BASE16_ALPHABET: ImmutableArray<string> = ImmutableArray.from([
-	String.fromCharCode(parseInt('0030', 16)), // 0 (U+0030)
-	String.fromCharCode(parseInt('0031', 16)), // 1 (U+0031)
-	String.fromCharCode(parseInt('0032', 16)), // 2 (U+0032)
-	String.fromCharCode(parseInt('0033', 16)), // 3 (U+0033)
+	String.fromCodePoint(0x0030), // 0 (U+0030)
+	String.fromCodePoint(0x0031), // 1 (U+0031)
+	String.fromCodePoint(0x0032), // 2 (U+0032)
+	String.fromCodePoint(0x0033), // 3 (U+0033)
 
-	String.fromCharCode(parseInt('0034', 16)), // 4 (U+0034)
-	String.fromCharCode(parseInt('0035', 16)), // 5 (U+0035)
-	String.fromCharCode(parseInt('0036', 16)), // 6 (U+0036)
-	String.fromCharCode(parseInt('0037', 16)), // 7 (U+0037)
-
-	String.fromCharCode(parseInt('0038', 16)), // 8 (U+0038)
-	String.fromCharCode(parseInt('0039', 16)), // 9 (U+0039)
-	String.fromCharCode(parseInt('0041', 16)), // A (U+0041)
-	String.fromCharCode(parseInt('0042', 16)), // B (U+0042)
-
-	String.fromCharCode(parseInt('0043', 16)), // C (U+0043)
-	String.fromCharCode(parseInt('0044', 16)), // D (U+0044)
-	String.fromCharCode(parseInt('0045', 16)), // E (U+0045)
-	String.fromCharCode(parseInt('0046', 16))  // F (U+0046)
+	String.fromCodePoint(0x0034), // 4 (U+0034)
+	String.fromCodePoint(0x0035), // 5 (U+0035)
+	String.fromCodePoint(0x0036), // 6 (U+0036)
+	String.fromCodePoint(0x0037), // 7 (U+0037)
+	String.fromCodePoint(0x0038), // 8 (U+0038)
+	String.fromCodePoint(0x0039), // 9 (U+0039)
+	String.fromCodePoint(0x0041), // A (U+0041)
+	String.fromCodePoint(0x0042), // B (U+0042)
+	String.fromCodePoint(0x0043), // C (U+0043)
+	String.fromCodePoint(0x0044), // D (U+0044)
+	String.fromCodePoint(0x0045), // E (U+0045)
+	String.fromCodePoint(0x0046)  // F (U+0046)
 ]);
 

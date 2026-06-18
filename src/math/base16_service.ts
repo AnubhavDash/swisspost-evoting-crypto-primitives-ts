@@ -42,7 +42,7 @@ export class Base16Service {
 		if (S.length == 0) {
 			return Uint8Array.of();
 		}
-		return Uint8Array.from(S.match(/.{1,2}/g).map((byte) => parseInt(byte, 16)));
+		return Uint8Array.from(S.match(/.{1,2}/g).map((byte) => Number.parseInt(byte, 16)));
 	}
 
 	private isBase16(string: string): boolean {

@@ -48,10 +48,10 @@ export class VerificatumBigInteger {
 	constructor(value: LargeInteger); // Set the internal LargeInteger value
 	constructor(value: string, radix: number) // Parse, either hex or decimal
 	constructor(first: number | number[] | string | LargeInteger, second?: number[] | RandomSource | number) {
-		if (second != null) {
-			this.value = this.getValueFromFirstAndSecond(first, second);
-		} else {
+		if (second == null) {
 			this.value = this.getValueFromFirstOnly(first);
+		} else {
+			this.value = this.getValueFromFirstAndSecond(first, second);
 		}
 	}
 
@@ -60,7 +60,7 @@ export class VerificatumBigInteger {
 			if (Array.isArray(second)) {
 				return new LargeInteger(first as sign_t, second as uli_t);
 			} else {
-				throw new Error("VTS implementation divert from crypto-primitives specification.");
+				throw new IllegalArgumentError("VTS implementation diverts from crypto-primitives specification.");
 			}
 		}
 		if (typeof second === "number" && typeof first === "string") {
@@ -76,10 +76,10 @@ export class VerificatumBigInteger {
 				}
 				return acc;
 			} else {
-				throw IllegalArgumentError
+				throw new IllegalArgumentError("Unsupported radix. Only base 10 and 16 are supported.")
 			}
 		} else {
-			throw new Error("Invalid set of arguments");
+			throw new IllegalArgumentError("Invalid set of arguments");
 		}
 	}
 

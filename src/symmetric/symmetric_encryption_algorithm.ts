@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {CipherGCMTypes} from "crypto";
+import {CipherGCMTypes} from "node:crypto";
 
 export class SymmetricEncryptionAlgorithm {
 	readonly algorithmName: CipherGCMTypes;

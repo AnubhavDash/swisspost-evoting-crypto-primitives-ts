@@ -50,7 +50,7 @@ export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLengt
 	const length = Math.ceil(n / eight);
 	const offset = B.length - length;
 	const B_prime = [];
-	if (n % eight != 0) {
+	if (n % eight != 0) { // NOSONAR S7735
 		B_prime[0] = B.get(offset) & (2 ** (n % eight) - 1);
 	} else {
 		B_prime[0] = B.get(offset);

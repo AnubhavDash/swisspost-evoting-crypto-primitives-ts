@@ -61,6 +61,15 @@ describe("genArgon2id with", () => {
 })
 
 describe("getArgon2id with", () => {
+	test("salt with invalid length throws", () => {
+		const invalidLength = 17;
+		const invalidSalt = ImmutableUint8Array.from(new Uint8Array(invalidLength));
+		const inputKeyingMaterial = ImmutableUint8Array.from(new Uint8Array(0));
+
+		expect(() => argon2Service.getArgon2id(inputKeyingMaterial, invalidSalt))
+			.toThrow(new IllegalArgumentError(`The salt must be the expected length. [expected: ${Argon2Service.SALT_LENGTH_BYTES} bytes, actual: ${invalidLength} bytes]`));
+	})
+
 	test("known values yield the expected result", async () => {
 		const parameters = JSON.parse(JSON.stringify(getArgon2idJson));
 

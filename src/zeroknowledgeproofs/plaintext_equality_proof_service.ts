@@ -143,12 +143,12 @@ export class PlaintextEqualityProofService {
 		const y: GroupVector<GqElement, GqGroup> = GroupVector.of(c_0, c_0_prime, c_1.divide(c_1_prime));
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length !== 0) {
-			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
-				c_1_prime.toHashableForm(), i_aux);
-		} else {
+		if (i_aux.length === 0) {
 			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
 				c_1_prime.toHashableForm());
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
+				c_1_prime.toHashableForm(), i_aux);
 		}
 
 		const eValue: ImmutableBigInteger = byteArrayToInteger(this.hashService.recursiveHash(f, y.toHashableForm(), c.toHashableForm(), h_aux));
@@ -225,12 +225,12 @@ export class PlaintextEqualityProofService {
 		const c_prime: GroupVector<GqElement, GqGroup> = vectorMultiplication(x, vectorExponentiation(y_inverse, e));
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length !== 0) {
-			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
-				c_1_prime.toHashableForm(), i_aux);
-		} else {
+		if (i_aux.length === 0) {
 			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
 				c_1_prime.toHashableForm());
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(PlaintextEqualityProofService.PLAINTEXT_EQUALITY_PROOF, c_1.toHashableForm(),
+				c_1_prime.toHashableForm(), i_aux);
 		}
 
 		const e_prime_value: ImmutableBigInteger = byteArrayToInteger(this.hashService.recursiveHash(f, y.toHashableForm(), c_prime.toHashableForm(), h_aux));

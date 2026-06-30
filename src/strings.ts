@@ -51,7 +51,7 @@ export function getMergedString(strings: string[], alphabet: ImmutableArray<stri
 	const n = s[0].length;
 	const N = A.length;
 
-	const range = (start: number, end: number): number[] => Array.from(Array(end - start).keys()).map(x => x + start);
+	const range = (start: number, end: number): number[] => Array.from(new Array(end - start).keys()).map(x => x + start);
 
 	// Operation.
 	return range(0, n)

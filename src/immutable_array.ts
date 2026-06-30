@@ -73,28 +73,28 @@ export class ImmutableArray<T> {
 	 * Delegates the map function to the backing array. This does not modify the array.
 	 */
 	public map<U>(callbackFn: (value: T, index: number, array: T[]) => U, thisArg?: any): ImmutableArray<U> {
-		return ImmutableArray.from(this.elementsInternal.map(callbackFn, thisArg));
+		return ImmutableArray.from(this.elementsInternal.map((value, index, array) => callbackFn.call(thisArg, value, index, array)));
 	}
 
 	/**
 	 * Delegates the filter function to the backing array. This does not modify the array.
 	 */
 	public filter(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any): ImmutableArray<T> {
-		return ImmutableArray.from(this.elementsInternal.filter(predicate, thisArg));
+		return ImmutableArray.from(this.elementsInternal.filter((value, index, array) => predicate.call(thisArg, value, index, array)));
 	}
 
 	/**
 	 * Delegates the forEach function to the backing array. This does not modify the array.
 	 */
 	public forEach(callbackFn: (value: T, index: number, array: T[]) => void, thisArg?: any): void {
-		this.elementsInternal.forEach(callbackFn, thisArg);
+		this.elementsInternal.forEach((value, index, array) => callbackFn.call(thisArg, value, index, array));
 	}
 
 	/**
 	 * Delegates the every function to the backing array. This does not modify the array.
 	 */
 	public every(predicate: (value: T, index: number, array: T[]) => boolean, thisArg?: any): boolean {
-		return this.elementsInternal.every(predicate, thisArg);
+		return this.elementsInternal.every((value, index, array) => predicate.call(thisArg, value, index, array));
 	}
 
 	/**

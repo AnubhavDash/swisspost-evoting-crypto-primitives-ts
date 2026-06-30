@@ -97,10 +97,10 @@ export class Base64Service {
 
 		for (let i = 0, j = 0; i < l; i += 4, j += 3) {
 			buffer =
-				Base64Service.BASE64_CODES[string.charCodeAt(i)] << 18 |
-				Base64Service.BASE64_CODES[string.charCodeAt(i + 1)] << 12 |
-				Base64Service.BASE64_CODES[string.charCodeAt(i + 2)] << 6 |
-				Base64Service.BASE64_CODES[string.charCodeAt(i + 3)];
+				Base64Service.BASE64_CODES[string.codePointAt(i)] << 18 |
+				Base64Service.BASE64_CODES[string.codePointAt(i + 1)] << 12 |
+				Base64Service.BASE64_CODES[string.codePointAt(i + 2)] << 6 |
+				Base64Service.BASE64_CODES[string.codePointAt(i + 3)];
 			decodedByteArray[j] = buffer >> 16;
 			decodedByteArray[j + 1] = (buffer >> 8) & 0xFF;
 			decodedByteArray[j + 2] = buffer & 0xFF;

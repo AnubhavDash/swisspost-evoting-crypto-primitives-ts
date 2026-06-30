@@ -20,7 +20,7 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
 
 export function concat(...arrays: ImmutableUint8Array[]): ImmutableUint8Array {
 	checkArgument(arrays.every(e => e != null), "Arrays must not contain nulls")
-	return ImmutableUint8Array.from([].concat(...arrays.map(a => a.toArray())));
+	return ImmutableUint8Array.from(arrays.flatMap(a => a.toArray()));
 }
 
 /**
@@ -50,7 +50,7 @@ export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLengt
 	const length = Math.ceil(n / eight);
 	const offset = B.length - length;
 	const B_prime = [];
-	if (n % eight != 0) {
+	if (n % eight != 0) { // NOSONAR S7735
 		B_prime[0] = B.get(offset) & (2 ** (n % eight) - 1);
 	} else {
 		B_prime[0] = B.get(offset);

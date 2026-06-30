@@ -100,10 +100,10 @@ export class SchnorrProofService {
 		const f: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(p, q, g.toHashableForm());
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length != 0) {
-			h_aux = ImmutableArray.of<Hashable>(SchnorrProofService.SCHNORR_PROOF, i_aux);
-		} else {
+		if (i_aux.length === 0) {
 			h_aux = ImmutableArray.of<Hashable>(SchnorrProofService.SCHNORR_PROOF);
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(SchnorrProofService.SCHNORR_PROOF, i_aux);
 		}
 
 		const eValue: ImmutableBigInteger = byteArrayToInteger(this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c.toHashableForm(), h_aux));
@@ -152,10 +152,10 @@ export class SchnorrProofService {
 		const c_prime: GqElement = x.multiply(y.invert().exponentiate(e));
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length !== 0) {
-			h_aux = ImmutableArray.of<Hashable>(SchnorrProofService.SCHNORR_PROOF, i_aux);
-		} else {
+		if (i_aux.length === 0) {
 			h_aux = ImmutableArray.of<Hashable>(SchnorrProofService.SCHNORR_PROOF);
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(SchnorrProofService.SCHNORR_PROOF, i_aux);
 		}
 
 		const h: ImmutableUint8Array = this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c_prime.toHashableForm(), h_aux);

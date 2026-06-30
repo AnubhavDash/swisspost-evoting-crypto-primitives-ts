@@ -123,10 +123,10 @@ export class ExponentiationProofService {
 		const f: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(p, q, g.toHashableForm());
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length != 0) {
-			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF, i_aux);
-		} else {
+		if (i_aux.length === 0) {
 			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF);
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF, i_aux);
 		}
 
 		const eValue: ImmutableBigInteger = byteArrayToInteger(this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c.toHashableForm(), h_aux));
@@ -199,10 +199,10 @@ export class ExponentiationProofService {
 		const c_prime: GroupVector<GqElement, GqGroup> = GroupVector.from(c_prime_elements);
 
 		let h_aux: ImmutableArray<Hashable>;
-		if (i_aux.length !== 0) {
-			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF, i_aux);
-		} else {
+		if (i_aux.length === 0) {
 			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF);
+		} else {
+			h_aux = ImmutableArray.of<Hashable>(ExponentiationProofService.EXPONENTIATION_PROOF, i_aux);
 		}
 
 		const e_prime_value: ImmutableBigInteger = byteArrayToInteger(this.hashServiceInternal.recursiveHash(f, y.toHashableForm(), c_prime.toHashableForm(), h_aux));

@@ -1,5 +1,32 @@
 # Changelog
 
+## Release 1.6.0
+
+Release 1.6.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+
+* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Release 1.6.0 includes the following functionalities and improvements:
+
+* Added the getSymmetricCiphertextParts method (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+* Added the getMergedString method.
+* Injected RandomService into Argon2Service and SymmetricAuthenticatedEncryptionService, replacing direct use of SecureRandomGenerator (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+* Simplified the implementation of various conversion methods.
+* Moved byteLength from RandomService to the arrays module
+* Aligned the return value of byteLength(0) to the specification.
+* Aligned byteArrayToInteger to specification by accepting empty byte arrays.
+* Renamed integerToByteArray to integerToFixedLengthByteArray and introduced a new integerToByteArray that infers the required byte length automatically.
+* Improved genRandomString to validate that the supplied alphabet is non-empty.
+* Aligned genRandomInteger to specification to correctly return zero when the upper bound m equals one.
+* Replaced window.crypto.subtle with self.crypto.subtle to ensure compatibility with WebWorker environments.
+* Improved and extended unit tests.
+* Improved TypeScript formatting.
+* Various small code improvements and alignments.
+* Updated dependencies and third-party libraries.
+
 ## Release 1.5.3
 
 Release 1.5.3 is a minor maintenance patch containing the following changes:
@@ -27,12 +54,7 @@ Release 1.5.1 is a minor maintenance patch containing the following changes:
 
 ## Release 1.5.0
 
-Release 1.5.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
-We want to thank the experts for their high-quality, constructive remarks:
-
-* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
-* Aleksander Essex (Western University Canada)
-* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+Release 1.5.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community (see above) and other experts of the community.
 
 The following functionalities and improvements are included in release 1.5.0:
 

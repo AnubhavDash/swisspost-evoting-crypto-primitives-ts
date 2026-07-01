@@ -14,18 +14,18 @@
  * limitations under the License.
  */
 import {GqGroup} from "../math/gq_group";
-import {Hashable} from "src/hashing/hashable";
+import {Hashable} from "../hashing/hashable";
 import {GqElement} from "../math/gq_element";
 import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
 import {GroupVectorElement} from "../group_vector_element";
 
 /**
- * Encapsulates an ElGamal multi recipient public key with N elements, each corresponding to a different recipient. The order of the elements must
- * match that of the elements of the associated public key.
+ * Encapsulates an ElGamal multi recipient public key with k elements, each corresponding to a different recipient. The order of the elements must
+ * match that of the elements of the associated private key.
  *
  * <p>A recipient ElGamal public key is related to its associated ElGamal private key by the following
- * operation: <code>publicKey = g <sup>privateKey</sup> mod p</code>, where g is the generator and p the modulo of the Gq group to which the public
+ * operation: <code>publicKey = g<sup>privateKey</sup> mod p</code>, where g is the generator and p the modulo of the Gq group to which the public
  * key belongs, and privateKey is a member of Zq (notice that Gq and Zq are of the same order). </p>
  *
  * <p>Instances of this class are immutable. </p>

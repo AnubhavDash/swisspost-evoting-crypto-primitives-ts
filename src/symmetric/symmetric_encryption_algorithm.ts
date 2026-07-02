@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {CipherGCMTypes} from "node:crypto";
+import {CipherGCMTypes} from "crypto"; // NOSONAR The 'node:' protocol prefix is not supported by webpack and breaks the Angular build.
 
 export class SymmetricEncryptionAlgorithm {
 	readonly algorithmName: CipherGCMTypes;

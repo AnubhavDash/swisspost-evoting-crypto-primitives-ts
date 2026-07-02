@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import * as crypto from "node:crypto";
+import * as crypto from "crypto"; // NOSONAR The 'node:' protocol prefix is not supported by webpack and breaks the Angular build.
 import {concat} from "../arrays";
 import {ImmutableArray} from "../immutable_array";
 import {stringToByteArray} from "../conversions";

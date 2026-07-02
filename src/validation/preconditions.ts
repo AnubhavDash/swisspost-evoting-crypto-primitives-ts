@@ -23,6 +23,11 @@ export function checkArgument(b: boolean, message?: string): void {
 	}
 }
 
+export function checkIsInteger(value: number, name: string): number {
+	checkArgument(Number.isInteger(value), `The ${name} must be an integer. [${name}: ${value}]`);
+	return value;
+}
+
 export function checkNotNull<T>(reference: T, message?: string): T {
 	if (reference == null) {
 		throw new NullPointerError(message);

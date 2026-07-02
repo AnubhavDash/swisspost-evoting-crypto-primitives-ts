@@ -74,8 +74,16 @@ describe('cutToBitLength of', () => {
 		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), null)).toThrow(NullPointerError);
 	});
 
-	test("requested length 0 throws IllegalArgumentError", () => {
-		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), 0)).toThrow(IllegalArgumentError);
+	test("requested length 0 returns empty array", () => {
+		expect(cutToBitLength(ImmutableUint8Array.from([12, 24]), 0)).toEqual(ImmutableUint8Array.from([]));
+	});
+
+	test("negative requested length throws IllegalArgumentError", () => {
+		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), -1)).toThrow(IllegalArgumentError);
+	});
+
+	test("non-integer requested length throws IllegalArgumentError", () => {
+		expect(() => cutToBitLength(ImmutableUint8Array.from([12, 24]), 3.5)).toThrow(IllegalArgumentError);
 	});
 
 	test("too long requested length throws IllegalArgumentError", () => {

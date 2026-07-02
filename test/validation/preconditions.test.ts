@@ -15,7 +15,7 @@
  */
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
-import {checkArgument, checkNotNull} from "../../src/validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "../../src/validation/preconditions";
 
 
 describe('Check argument precondition', () => {
@@ -78,5 +78,33 @@ describe('Check not null precondition', () => {
 	test("Given not null and undefined message then throws NullPointerError with message", () => {
 		const throwError = () => checkNotNull(null, undefined);
 		expect(throwError).toThrow(new NullPointerError(""));
+	});
+});
+
+
+describe('Check is integer precondition', () => {
+	test("Given positive integer then returns value", () => {
+		expect(checkIsInteger(42, "value")).toBe(42);
+	});
+
+	test("Given 0 then returns 0", () => {
+		expect(checkIsInteger(0, "value")).toBe(0);
+	});
+
+	test("Given negative integer then returns value", () => {
+		expect(checkIsInteger(-3, "value")).toBe(-3);
+	});
+
+	test("Given non-integer then throws IllegalArgumentError", () => {
+		expect(() => checkIsInteger(3.5, "length")).toThrow(
+			new IllegalArgumentError("The length must be an integer. [length: 3.5]"));
+	});
+
+	test("Given NaN then throws IllegalArgumentError", () => {
+		expect(() => checkIsInteger(NaN, "size")).toThrow(IllegalArgumentError);
+	});
+
+	test("Given Infinity then throws IllegalArgumentError", () => {
+		expect(() => checkIsInteger(Infinity, "count")).toThrow(IllegalArgumentError);
 	});
 });

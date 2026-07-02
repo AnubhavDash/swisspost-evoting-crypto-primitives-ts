@@ -63,7 +63,12 @@ describe("calling getMergedString", () => {
 
 	test("with alphabet of size 0 throws an IllegalArgumentError", () => {
 		const emptyAlphabet: ImmutableArray<string> = ImmutableArray.of();
-		expect(() => getMergedString(["1"], emptyAlphabet)).toThrow(new IllegalArgumentError("The alphabet must contain at least one character."));
+		expect(() => getMergedString(["1"], emptyAlphabet)).toThrow(new IllegalArgumentError("The alphabet must contain at least two characters."));
+	});
+
+	test("with alphabet of size 1 throws an IllegalArgumentError", () => {
+		const singleCharAlphabet: ImmutableArray<string> = ImmutableArray.of("a");
+		expect(() => getMergedString(["a"], singleCharAlphabet)).toThrow(new IllegalArgumentError("The alphabet must contain at least two characters."));
 	});
 
 	test("with empty input throws an IllegalArgumentError", () => {

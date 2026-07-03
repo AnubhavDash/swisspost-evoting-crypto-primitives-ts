@@ -19,8 +19,9 @@ Release 1.6.0 includes the following functionalities and improvements:
 * Aligned the return value of byteLength(0) to the specification.
 * Aligned byteArrayToInteger to specification by accepting empty byte arrays.
 * Aligned handling empty byte arrays in RecursiveHash and RecursiveHashOfLength algorithms to specification.
+* Aligned cutToBitLength method to specification.
 * Renamed integerToByteArray to integerToFixedLengthByteArray and introduced a new integerToByteArray that infers the required byte length automatically.
-* Improved genRandomString to validate that the supplied alphabet is non-empty.
+* Improved genRandomString to validate that the supplied alphabet is non-empty and contains at least two characters.
 * Aligned genRandomInteger to specification to correctly return zero when the upper bound m equals one.
 * Replaced window.crypto.subtle with self.crypto.subtle to ensure compatibility with WebWorker environments.
 * Improved and extended unit tests.

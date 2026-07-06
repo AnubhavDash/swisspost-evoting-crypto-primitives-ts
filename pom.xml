@@ -30,6 +30,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <exec-maven-plugin.version>3.6.3</exec-maven-plugin.version>
         <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
+        <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <reproducible-build-maven-plugin.version>0.17.0</reproducible-build-maven-plugin.version>
         <maven-enforcer-plugin.requiredJavaVersion>[25.0.3]</maven-enforcer-plugin.requiredJavaVersion>
         <maven-enforcer-plugin.requiredMavenVersion>[3.9.11]</maven-enforcer-plugin.requiredMavenVersion>
@@ -91,6 +92,39 @@
                         </fileset>
                     </filesets>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>${maven-resources-plugin.version}</version>
+                <executions>
+                    <!--
+                      Stage the runtime package.json manifests into target/dist-manifests. Their devDependencies and scripts are then removed
+                      from these copies by the "npm run dist:manifests" step (see exec-maven-plugin below), leaving the source manifests untouched.
+                    -->
+                    <execution>
+                        <id>stage-distribution-manifests</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/dist-manifests</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}</directory>
+                                    <includes>
+                                        <include>package.json</include>
+                                        <include>vendor/ev-argon2-wasm/package.json</include>
+                                        <include>vendor/ev-jssha/package.json</include>
+                                        <include>vendor/ev-utf8/package.json</include>
+                                        <include>vendor/vts/package.json</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -179,6 +213,21 @@
                                 <argument>test</argument>
                             </arguments>
                             <skip>${skipTests}</skip>
+                        </configuration>
+                    </execution>
+                    <!-- Produce runtime-only distribution manifests. -->
+                    <execution>
+                        <id>npm run dist:manifests (prepare-package)</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <phase>prepare-package</phase>
+                        <configuration>
+                            <executable>npm</executable>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>dist:manifests</argument>
+                            </arguments>
                         </configuration>
                     </execution>
                 </executions>

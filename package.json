@@ -14,7 +14,8 @@
 		"test:jssha": "cd vendor/ev-jssha/ && npm run test",
 		"test:utf8": "cd vendor/ev-utf8/ && npm run test",
 		"test": "npm run test:argon2 && npm run test:jssha && npm run test:utf8 && npm run test:crypto-primitives-ts",
-		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose"
+		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose",
+		"dist:manifests": "npm pkg delete devDependencies scripts --prefix target/dist-manifests && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/ev-argon2-wasm && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/ev-jssha && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/ev-utf8 && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/vts"
 	},
 	"author": "Swiss Post",
 	"license": "Apache-2.0",

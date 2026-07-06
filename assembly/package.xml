@@ -31,8 +31,6 @@
 			<includes>
 				<include>lib/**</include>
 				<include>src/**</include>
-				<include>package.json</include>
-				<include>package-lock.json</include>
 			</includes>
 		</fileSet>
 		<fileSet>
@@ -43,6 +41,10 @@
 			<includes>
 				<include>vendor/vts/**</include>
 			</includes>
+			<excludes>
+				<exclude>vendor/vts/package.json</exclude>
+				<exclude>vendor/vts/package-lock.json</exclude>
+			</excludes>
 		</fileSet>
 		<fileSet>
 			<fileMode>0644</fileMode>
@@ -52,8 +54,6 @@
 			<includes>
 				<include>vendor/ev-argon2-wasm/wasm/**</include>
 				<include>vendor/ev-argon2-wasm/dist/**</include>
-				<include>vendor/ev-argon2-wasm/package.json</include>
-				<include>vendor/ev-argon2-wasm/package-lock.json</include>
 			</includes>
 		</fileSet>
 		<fileSet>
@@ -64,8 +64,6 @@
 			<includes>
 				<include>vendor/ev-jssha/dist/**</include>
 				<include>vendor/ev-jssha/src/**</include>
-				<include>vendor/ev-jssha/package.json</include>
-				<include>vendor/ev-jssha/package-lock.json</include>
 			</includes>
 		</fileSet>
 		<fileSet>
@@ -76,9 +74,35 @@
 			<includes>
 				<include>vendor/ev-utf8/index.d.ts</include>
 				<include>vendor/ev-utf8/utf8.js</include>
-				<include>vendor/ev-utf8/package.json</include>
-				<include>vendor/ev-utf8/package-lock.json</include>
 			</includes>
 		</fileSet>
 	</fileSets>
+	<!-- Ship runtime-only package.json manifests generated under target/dist-manifests. -->
+	<files>
+		<file>
+			<source>target/dist-manifests/package.json</source>
+			<outputDirectory>.</outputDirectory>
+			<fileMode>0644</fileMode>
+		</file>
+		<file>
+			<source>target/dist-manifests/vendor/ev-argon2-wasm/package.json</source>
+			<outputDirectory>vendor/ev-argon2-wasm</outputDirectory>
+			<fileMode>0644</fileMode>
+		</file>
+		<file>
+			<source>target/dist-manifests/vendor/ev-jssha/package.json</source>
+			<outputDirectory>vendor/ev-jssha</outputDirectory>
+			<fileMode>0644</fileMode>
+		</file>
+		<file>
+			<source>target/dist-manifests/vendor/ev-utf8/package.json</source>
+			<outputDirectory>vendor/ev-utf8</outputDirectory>
+			<fileMode>0644</fileMode>
+		</file>
+		<file>
+			<source>target/dist-manifests/vendor/vts/package.json</source>
+			<outputDirectory>vendor/vts</outputDirectory>
+			<fileMode>0644</fileMode>
+		</file>
+	</files>
 </assembly>

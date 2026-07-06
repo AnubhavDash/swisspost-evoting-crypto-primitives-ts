@@ -25,7 +25,7 @@ import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
 import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
 
 /**
- * An ElGamal multi-recipient ciphertext composed of a gamma and a list of phi (γ, 𝜙₀,..., 𝜙ₗ₋₁). The gamma is the left-hand side of a standard
+ * An ElGamal multi-recipient ciphertext composed of a gamma and a list of phi (γ, 𝜙<sub>0</sub>,..., 𝜙<sub>l−1</sub>). The gamma is the left-hand side of a standard
  * ElGamal encryption. Each phi is the encryption of a different message, using a different public key element and the same randomness.
  * <p>
  * An ElGamal multi-recipient ciphertext cannot be empty. It contains always a γ and at least one 𝜙.
@@ -98,7 +98,7 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 
 	/**
 	 * Creates a <code>ElGamalMultiRecipientCiphertext</code> using the specified gamma and phi values.
-	 * @param gamma The gamma (i.e. first) element of the ciphertext. <code>gamma</code> must be a valid GqElement different from the GqGroup generator.
+	 * @param gamma The gamma (i.e. first) element of the ciphertext. Must be a non-null GqElement.
 	 * @param phis  The phi elements of the ciphertext, which must satisfy the following:
 	 *              <ul>
 	 *              <li>The list must be non-null.</li>

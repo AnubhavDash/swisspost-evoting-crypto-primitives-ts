@@ -320,6 +320,7 @@ describe('Random service validations', () => {
 		test("genRandomString with invalid inputs", () => {
 			expect(() => randomService.genRandomString(-1, BASE16_ALPHABET)).toThrow(IllegalArgumentError);
 			expect(() => randomService.genRandomString(10, ImmutableArray.from([]))).toThrow(IllegalArgumentError);
+			expect(() => randomService.genRandomString(10, ImmutableArray.of("a"))).toThrow(IllegalArgumentError);
 		});
 
 		test("genRandomString with length = 0", () => {

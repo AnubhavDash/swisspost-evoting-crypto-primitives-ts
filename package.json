@@ -1,6 +1,6 @@
 {
 	"name": "crypto-primitives-ts",
-	"version": "1.6.0-0-RC1",
+	"version": "1.6.0-0-b9",
 	"description": "The crypto-primitives-ts library provides a robust and misuse-resistant library implementing some of the Swiss Post Voting System's cryptographic algorithms.",
 	"main": "./lib/cjs/index.js",
 	"types": "./lib/esm/index.js",
@@ -14,7 +14,8 @@
 		"test:jssha": "cd vendor/ev-jssha/ && npm run test",
 		"test:utf8": "cd vendor/ev-utf8/ && npm run test",
 		"test": "npm run test:argon2 && npm run test:jssha && npm run test:utf8 && npm run test:crypto-primitives-ts",
-		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose"
+		"test:dbg": "node --inspect-brk ./node_modules/jest/bin/jest.js --colors --verbose",
+		"dist:manifests": "npm pkg delete devDependencies scripts --prefix target/dist-manifests && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/ev-argon2-wasm && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/ev-jssha && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/ev-utf8 && npm pkg delete devDependencies scripts --prefix target/dist-manifests/vendor/vts"
 	},
 	"author": "Swiss Post",
 	"license": "Apache-2.0",
@@ -27,9 +28,9 @@
 	"devDependencies": {
 		"@types/estree": "1.0.9",
 		"@types/jest": "30.0.0",
-		"@types/node": "22.19.19",
+		"@types/node": "22.19.21",
 		"jest": "30.4.2",
-		"ts-jest": "29.4.9",
+		"ts-jest": "29.4.11",
 		"ts-node": "10.9.2",
 		"tslib": "2.8.1",
 		"typescript": "5.9.3"

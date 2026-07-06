@@ -25,11 +25,12 @@ import {checkArgument, checkNotNull} from "./validation/preconditions";
  * </p>
  *
  * @param strings the list of strings to be merged. All strings must be in the given alphabet and have the same size. Must be non-null.
- * @param alphabet the alphabet in which to merge the strings. Must be non-null.
+ * @param alphabet the alphabet in which to merge the strings. Must be non-null and contain at least two characters.
  * @return the merged string
  * @throws NullPointerError if {@code strings} or {@code alphabet} is null.
  * @throws IllegalArgumentError if:
  * <ul>
+ *     <li>the alphabet contains fewer than two characters;</li>
  *     <li>the list of strings is empty;</li>
  *     <li>the strings in the list have different sizes;</li>
  *     <li>any of the strings contains characters not in the alphabet.</li>
@@ -40,7 +41,7 @@ export function getMergedString(strings: string[], alphabet: ImmutableArray<stri
 	const s: string[] = checkNotNull(strings);
 	const A: ImmutableArray<string> = checkNotNull(alphabet);
 
-	checkArgument(A.length >= 1, "The alphabet must contain at least one character.");
+	checkArgument(A.length >= 2, "The alphabet must contain at least two characters.");
 	checkArgument(s.length > 0, "The array of strings must not be empty.");
 	checkArgument(s.every(S_i => S_i.length > 0), "The strings must have at least one character.");
 	checkArgument(s.every(S_i => S_i.length === s[0].length), "All strings must have the same length.");

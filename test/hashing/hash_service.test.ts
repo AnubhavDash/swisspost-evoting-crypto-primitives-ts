@@ -13,7 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {concat} from "../../src/arrays";
+import {concat, cutToBitLength} from "../../src/arrays";
+import {ShakeDigest} from "../../src/hashing/shake_digest";
 import {GqGroup} from "../../src/math/gq_group";
 import {ZqGroup} from "../../src/math/zq_group";
 import {Hashable} from "../../src/hashing/hashable";
@@ -40,12 +41,14 @@ const TEST_INPUT_LENGTH = 5;
 let randomService: TestRandomService;
 let hashService: HashService;
 let messageDigest: MessageDigest;
+let shakeDigest: ShakeDigest;
 let base64Service: Base64Service;
 
 beforeAll(() => {
 	randomService = new TestRandomService();
 	hashService = new HashService();
 	messageDigest = new MessageDigest();
+	shakeDigest = new ShakeDigest();
 	base64Service = new Base64Service();
 });
 
@@ -143,16 +146,26 @@ describe("recursiveHash", () => {
 		expect(expected).toEqual<ImmutableUint8Array>(hash);
 	});
 
-	test("of empty array throws", () => {
-		const array: ImmutableArray<Hashable> = ImmutableArray.of();
-		expect(() => hashService.recursiveHash(array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."));
+	test("of empty array returns hash of array prefix only", () => {
+		const emptyArray: ImmutableArray<Hashable> = ImmutableArray.of();
+
+		const expected: ImmutableUint8Array = messageDigest.digest(ImmutableUint8Array.from([0x03]));
+		const actual: ImmutableUint8Array = hashService.recursiveHash(emptyArray);
+
+		expect(expected).toEqual<ImmutableUint8Array>(actual);
 	});
 
-	test("of nested empty array throws", () => {
+	test("of nested empty array returns expected hash", () => {
 		const emptyArray: ImmutableArray<Hashable> = ImmutableArray.of();
 		const array: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(ImmutableBigInteger.ONE, emptyArray);
 
-		expect(() => hashService.recursiveHash(array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."))
+		const subHashOne: ImmutableUint8Array = messageDigest.digest(concat(ImmutableUint8Array.from([0x01]), integerToByteArray(ImmutableBigInteger.ONE)));
+		const subHashEmpty: ImmutableUint8Array = messageDigest.digest(ImmutableUint8Array.from([0x03]));
+		const expected: ImmutableUint8Array = messageDigest.digest(concat(ImmutableUint8Array.from([0x03]), subHashOne, subHashEmpty));
+
+		const actual: ImmutableUint8Array = hashService.recursiveHash(array);
+
+		expect(expected).toEqual<ImmutableUint8Array>(actual);
 	});
 
 	test("of varargs gives same result as with array", () => {
@@ -237,16 +250,37 @@ describe('recursiveHashOfLength', () => {
 		expect(() => hashService.recursiveHashOfLength(511, ImmutableBigInteger.ONE)).toThrow(new IllegalArgumentError("The requested bit length must be at least 512."));
 	});
 
-	test("of empty array throws", () => {
-		const array: ImmutableArray<Hashable> = ImmutableArray.of();
-		expect(() => hashService.recursiveHashOfLength(512, array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."));
+	test("of no values throws", () => {
+		expect(() => hashService.recursiveHashOfLength(512)).toThrow(new IllegalArgumentError("Cannot hash no values."));
 	});
 
-	test("of nested empty array throws", () => {
+	test("of empty array returns hash of array prefix only", () => {
+		const emptyArray: ImmutableArray<Hashable> = ImmutableArray.of();
+		const requestedBitLength = 512;
+		const L = Math.ceil(requestedBitLength / 8);
+
+		const expected: ImmutableUint8Array = cutToBitLength(shakeDigest.digest(ImmutableUint8Array.from([0x03]), L), requestedBitLength);
+		const actual: ImmutableUint8Array = hashService.recursiveHashOfLength(requestedBitLength, emptyArray);
+
+		expect(expected).toEqual(actual);
+	});
+
+	test("of nested empty array returns expected hash", () => {
 		const emptyArray: ImmutableArray<Hashable> = ImmutableArray.of();
 		const array: ImmutableArray<Hashable> = ImmutableArray.of<Hashable>(ImmutableBigInteger.ONE, emptyArray);
+		const requestedBitLength = 512;
+		const L = Math.ceil(requestedBitLength / 8);
 
-		expect(() => hashService.recursiveHashOfLength(512, array)).toThrow(new IllegalArgumentError("Cannot hash an empty array."))
+		const subHashOne: ImmutableUint8Array = cutToBitLength(
+			shakeDigest.digest(concat(ImmutableUint8Array.from([0x01]), integerToByteArray(ImmutableBigInteger.ONE)), L), requestedBitLength);
+		const subHashEmpty: ImmutableUint8Array = cutToBitLength(
+			shakeDigest.digest(ImmutableUint8Array.from([0x03]), L), requestedBitLength);
+		const expected: ImmutableUint8Array = cutToBitLength(
+			shakeDigest.digest(concat(ImmutableUint8Array.from([0x03]), subHashOne, subHashEmpty), L), requestedBitLength);
+
+		const actual: ImmutableUint8Array = hashService.recursiveHashOfLength(requestedBitLength, array);
+
+		expect(expected).toEqual(actual);
 	});
 });
 

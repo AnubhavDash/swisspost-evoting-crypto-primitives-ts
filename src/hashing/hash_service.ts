@@ -36,6 +36,8 @@ export class HashService {
 	private static readonly BIG_INTEGER_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x01]);
 	private static readonly STRING_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x02]);
 	private static readonly ARRAY_PREFIX: ImmutableUint8Array = ImmutableUint8Array.from([0x03]);
+	private static readonly NO_VALUES = "Cannot hash no values.";
+	private static readonly NULL_VALUES = "Values contain a null value which cannot be hashed.";
 	private readonly messageDigest: MessageDigest;
 	private readonly shakeDigest: ShakeDigest;
 
@@ -61,8 +63,8 @@ export class HashService {
 	 */
 	public recursiveHash(...values: Hashable[]): ImmutableUint8Array {
 		checkNotNull(values);
-		checkArgument(values.every(v => v !== null), "Values contain a null value which cannot be hashed.");
-		checkArgument(values.length !== 0, "Cannot hash no values.");
+		checkArgument(values.every(v => v !== null), HashService.NULL_VALUES);
+		checkArgument(values.length !== 0, HashService.NO_VALUES);
 
 		if (values.length > 1) {
 			const v: ImmutableArray<Hashable> = ImmutableArray.from(values);
@@ -78,8 +80,6 @@ export class HashService {
 			} else if (typeof w === "string") {
 				return this.messageDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)));
 			} else if (w instanceof ImmutableArray) {
-				checkArgument(w.length !== 0, "Cannot hash an empty array.");
-
 				const subHashes: ImmutableUint8Array[] = [];
 				subHashes.length = w.length;
 				for (let j = 0; j < w.length; j++) {
@@ -130,13 +130,13 @@ export class HashService {
 	public recursiveHashToZq(exclusiveUpperBound: ImmutableBigInteger, ...values: Hashable[]): ZqElement {
 		checkNotNull(exclusiveUpperBound);
 		checkNotNull(values);
-		checkArgument(values.every(value => value !== null), "Values contain a null value which cannot be hashed.");
+		checkArgument(values.every(value => value !== null), HashService.NULL_VALUES);
 
 		const k = values.length;
 		const q: ImmutableBigInteger = exclusiveUpperBound;
 		const v: Hashable[] = values;
 
-		checkArgument(k > 0, "Cannot hash no values.");
+		checkArgument(k > 0, HashService.NO_VALUES);
 		checkArgument(q.signum() > 0, "The upper bound must be strictly positive.")
 		checkArgument(q.bitLength() >= 512, "The exclusive upper bound must have a bit length of at least 512.");
 
@@ -148,7 +148,7 @@ export class HashService {
 	 * Computes the hash with a requested bit length of multiple (potentially) recursive inputs.
 	 *
 	 * @param requestedBitlength the requested bit length of the output hash. Must be strictly greater than 0 with a bit length of at least 512.
-	 * @param values the objects to be hashed. Non-empty. Must not contain null.
+	 * @param values the objects to be hashed. Must not contain null.
 	 * @return the hash of the input with the requested bit length
 	 * @throws NullPointerError if any of the arguments is null
 	 * @throws IllegalArgumentError if
@@ -160,11 +160,12 @@ export class HashService {
 	public recursiveHashOfLength(requestedBitlength: number, ...values: Hashable[]): ImmutableUint8Array {
 		checkNotNull(requestedBitlength);
 		checkNotNull(values);
-		checkArgument(values.every(v => v !== null), "Values contain a null value which cannot be hashed.");
+		checkArgument(values.every(v => v !== null), HashService.NULL_VALUES);
 
 		const l = requestedBitlength;
 		const k = values.length;
 
+		checkArgument(k > 0, HashService.NO_VALUES);
 		checkArgument(l >= 512, "The requested bit length must be at least 512.");
 
 		const L = Math.ceil(l / BYTE_SIZE);
@@ -181,8 +182,6 @@ export class HashService {
 			} else if (typeof w === "string") {
 				return cutToBitLength(this.shakeDigest.digest(concat(HashService.STRING_PREFIX, stringToByteArray(w)), L), l);
 			} else if (w instanceof ImmutableArray) {
-				checkArgument(w.length !== 0, "Cannot hash an empty array.");
-
 				const j = w.length;
 				const subHashes: ImmutableUint8Array[] = [];
 				subHashes.length = j;

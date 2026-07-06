@@ -21,75 +21,81 @@ import {ImmutableBigInteger} from "../../src/immutable_big_integer";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 import {ElGamalMultiRecipientMessage} from "../../src/elgamal/elgamal_multi_recipient_message";
 
-let generator: GqGroupGenerator;
-
-function initializeTest() {
-	const p: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
-	const q: ImmutableBigInteger = ImmutableBigInteger.fromNumber(11);
-	const g: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
-
+describe("ElGamalMultiRecipientMessage", () => {
+	const p = ImmutableBigInteger.fromNumber(23);
+	const q = ImmutableBigInteger.fromNumber(11);
+	const g = ImmutableBigInteger.fromNumber(2);
 	const gqGroup = new GqGroup(p, q, g);
-	generator = new GqGroupGenerator(gqGroup);
-}
+	const gqGroupGenerator = new GqGroupGenerator(gqGroup);
 
-beforeAll(() => {
-	initializeTest();
-});
+	const otherP = ImmutableBigInteger.fromNumber(47);
+	const otherQ = ImmutableBigInteger.fromNumber(23);
+	const otherG = ImmutableBigInteger.fromNumber(2);
+	const otherGroup = new GqGroup(otherP, otherQ, otherG);
+	const otherGqGroupGenerator = new GqGroupGenerator(otherGroup);
 
-interface InvalidArgument {
-	messageElements: GqElement[];
-	exception: Error;
-}
+	describe("constructor", () => {
+		let elements: GqElement[];
 
-describe("A ElGamalMultiRecipientMessage", () => {
-	test("contains the correct message", () => {
-		const m1: GqElement = generator.genMember();
-		const m2: GqElement = generator.genMember();
+		beforeEach(() => {
+			elements = [gqGroupGenerator.genMember(), gqGroupGenerator.genMember()];
+		});
 
-		const validMessageElements: GqElement[] = [];
-		validMessageElements.push(m1);
-		validMessageElements.push(m2);
-		const message: ElGamalMultiRecipientMessage = new ElGamalMultiRecipientMessage(validMessageElements);
+		test("null parameter throws NullPointerError", () => {
+			expect(() => new ElGamalMultiRecipientMessage(null)).toThrow(NullPointerError);
+		});
 
-		expect(validMessageElements.every((messageElement, index) => messageElement.equals(message.get(index)))).toBe(true);
-	});
+		test("elements containing null at first position throws IllegalArgumentError", () => {
+			const elements = [null, gqGroupGenerator.genMember()];
+			expect(() => new ElGamalMultiRecipientMessage(elements)).toThrow(
+				new IllegalArgumentError("Elements must not contain nulls")
+			);
+		});
 
+		test("elements containing null at second position throws IllegalArgumentError", () => {
+			const elements = [gqGroupGenerator.genMember(), null];
+			expect(() => new ElGamalMultiRecipientMessage(elements)).toThrow(
+				new IllegalArgumentError("Elements must not contain nulls")
+			);
+		});
 
-	function createInvalidArgumentsProvider(): InvalidArgument[] {
+		test("empty elements throws IllegalArgumentError", () => {
+			expect(() => new ElGamalMultiRecipientMessage([])).toThrow(
+				new IllegalArgumentError("An ElGamal message must not be empty.")
+			);
+		});
 
-		initializeTest();
+		test("elements from different groups throws IllegalArgumentError", () => {
+			const elements = [gqGroupGenerator.genMember(), otherGqGroupGenerator.genMember()];
+			expect(() => new ElGamalMultiRecipientMessage(elements)).toThrow(
+				new IllegalArgumentError("All elements must belong to the same group.")
+			);
+		});
 
-		const messageElementsFirstNull: GqElement[] = [];
-		messageElementsFirstNull.push(null);
-		messageElementsFirstNull.push(generator.genMember());
+		test("equal messages have equal result from equals", () => {
+			const a = new ElGamalMultiRecipientMessage(elements);
+			const b = new ElGamalMultiRecipientMessage(elements);
 
-		const messageElementsSecondNull: GqElement[] = [];
-		messageElementsSecondNull.push(generator.genMember());
-		messageElementsSecondNull.push(null);
+			expect(a.equals(b)).toBe(true);
+		});
 
-		const otherP: ImmutableBigInteger = ImmutableBigInteger.fromNumber(47);
-		const otherQ: ImmutableBigInteger = ImmutableBigInteger.fromNumber(23);
-		const otherG: ImmutableBigInteger = ImmutableBigInteger.fromNumber(2);
-		const otherGroup: GqGroup = new GqGroup(otherP, otherQ, otherG);
+		test("different elements produces unequal message", () => {
+			let differentElements: GqElement[];
+			do {
+				differentElements = [gqGroupGenerator.genMember(), gqGroupGenerator.genMember()];
+			} while (differentElements[0].equals(elements[0]) && differentElements[1].equals(elements[1]));
 
-		const messageElementsDifferentGroups: GqElement[] = [];
-		messageElementsDifferentGroups.push(generator.genMember());
-		const otherGenerator: GqGroupGenerator = new GqGroupGenerator(otherGroup);
-		messageElementsDifferentGroups.push(otherGenerator.genMember());
+			const original = new ElGamalMultiRecipientMessage(elements);
+			const different = new ElGamalMultiRecipientMessage(differentElements);
 
-		return [
-			{messageElements: null, exception: new NullPointerError()},
-			{messageElements: [], exception: new IllegalArgumentError("An ElGamal message must not be empty.")},
-			{messageElements: messageElementsFirstNull, exception: new IllegalArgumentError("Elements must not contain nulls")},
-			{messageElements: messageElementsSecondNull, exception: new IllegalArgumentError("Elements must not contain nulls")},
-			{messageElements: messageElementsDifferentGroups, exception: new IllegalArgumentError("All elements must belong to the same group.")}
-		]
-	}
+			expect(original.equals(different)).toBe(false);
+		});
 
-	describe('created with invalid parameters', () => {
-		test.each(createInvalidArgumentsProvider())("throws $exception", ({messageElements, exception}) => {
-			expect(() => new ElGamalMultiRecipientMessage(messageElements)).toThrow(exception);
+		test("valid elements preserves message content", () => {
+			const message = new ElGamalMultiRecipientMessage(elements);
+
+			expect(message.size).toBe(elements.length);
+			expect(elements.every((el, index) => el.equals(message.get(index)))).toBe(true);
 		});
 	});
 });
-

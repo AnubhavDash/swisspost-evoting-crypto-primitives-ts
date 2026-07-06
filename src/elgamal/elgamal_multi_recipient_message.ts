@@ -20,10 +20,19 @@ import {GroupVector} from "../group_vector";
 import {checkArgument} from "../validation/preconditions";
 import {GroupVectorElement} from "../group_vector_element";
 
+/**
+ * Represents an ElGamal multi-recipient plaintext message composed of one or more Gq group elements (m<sub>0</sub>, ..., m<sub>l−1</sub>).
+ * Each element corresponds to a different recipient and will be encrypted with the respective public key element during encryption.
+ *
+ * <p>Instances of this class are immutable.
+ */
 export class ElGamalMultiRecipientMessage implements GroupVectorElement<GqGroup> {
 
 	private readonly messageElements: GroupVector<GqElement, GqGroup>;
 
+	/**
+	 * @param messageElements the array of Gq group message elements. Must be non-null and non-empty.
+	 */
 	constructor(messageElements: GqElement[]) {
 		this.messageElements = GroupVector.from(messageElements);
 		checkArgument(this.messageElements.elementSize > 0, "An ElGamal message must not be empty.")

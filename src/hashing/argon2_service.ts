@@ -15,7 +15,7 @@
  */
 import {argon2id} from "ev-argon2-wasm";
 import {Argon2Hash} from "./argon2_hash";
-import {checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkNotNull} from "../validation/preconditions";
 import {Argon2Profile} from "./argon2_profile";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {RandomService} from "../math/random_service";
@@ -60,11 +60,15 @@ export class Argon2Service {
 	 * @throws {@link NullPointerError} if the input keying material is null.
 	 */
 	public async genArgon2id(inputKeyingMaterial: ImmutableUint8Array): Promise<Argon2Hash> {
+
+		// Input.
 		const k = checkNotNull(inputKeyingMaterial);
 
+		// Operation.
 		const s = this.random.randomBytes(Argon2Service.SALT_LENGTH_BYTES);
 		const t = await this.getArgon2id(k, s);
 
+		// Output.
 		return new Argon2Hash(t, s);
 	}
 
@@ -77,12 +81,19 @@ export class Argon2Service {
 	 * @throws {@link NullPointerError} if any input is null.
 	 */
 	public getArgon2id(inputKeyingMaterial: ImmutableUint8Array, salt: ImmutableUint8Array): Promise<ImmutableUint8Array> {
-		const k = checkNotNull(inputKeyingMaterial);
-		const s = checkNotNull(salt);
+
+		// Context.
 		const m: number = this.profile.m;
 		const p: number = this.profile.p;
 		const i: number = this.profile.i;
 
+		// Input.
+		const k = checkNotNull(inputKeyingMaterial);
+		const s = checkNotNull(salt);
+		checkArgument(s.length === Argon2Service.SALT_LENGTH_BYTES,
+			`The salt must be the expected length. [expected: ${Argon2Service.SALT_LENGTH_BYTES} bytes, actual: ${s.length} bytes]`);
+
+		// Operation.
 		const c: Argon2Config = {
 			tagLength: Argon2Service.TAG_LENGTH_BYTES,
 			salt: s.value(),

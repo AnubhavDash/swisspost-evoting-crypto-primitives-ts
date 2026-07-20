@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {checkArgument} from "../validation/preconditions";
+import {checkArgument, checkIsInteger} from "../validation/preconditions";
 
 export class Primes {
 
@@ -27,10 +27,15 @@ export class Primes {
 	 *               algorithm runs efficiently.
 	 * @return true if n is prime, false otherwise.
 	 * @throws NullPointerError     if n is null.
-	 * @throws IllegalArgumentError if n is not strictly positive.
-	 * @throws IllegalArgumentError if n does not fit in an int (max is {@value Integer#MAX_VALUE}).
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>n is not an integer</li>
+	 *     <li>n is not strictly positive</li>
+	 *     <li>n does not fit in an int (max is {@value Integer#MAX_VALUE})</li>
+	 * </ul>
 	 */
 	static isSmallPrime(num: number): boolean {
+		checkIsInteger(num, "number to check");
 		checkArgument(0 <= num, "The number to check should be positive");
 		checkArgument(num <= this.MAX_INTEGER, `The number to check should not be bigger than ${this.MAX_INTEGER}`);
 		const n = num;

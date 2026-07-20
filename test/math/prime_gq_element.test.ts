@@ -43,11 +43,15 @@ describe('PrimeGqElement fromValue validation', () => {
 	});
 
 	test("When create an element with value zero then error", () => {
-		expect(() => PrimeGqElement.fromValue(0, group)).toThrow(IllegalArgumentError);
+		expect(() => PrimeGqElement.fromValue(0, group)).toThrow(new IllegalArgumentError("Cannot create a PrimeGqElement with given value as it is not a prime element. [value: 0]"));
+	});
+
+	test("When create an element with value one then error", () => {
+		expect(() => PrimeGqElement.fromValue(1, group)).toThrow(new IllegalArgumentError("Cannot create a PrimeGqElement with given value as it is not a prime element. [value: 1]"));
 	});
 
 	test("When create an element with negative value then error", () => {
-		expect(() => PrimeGqElement.fromValue(-1, group)).toThrow(IllegalArgumentError);
+		expect(() => PrimeGqElement.fromValue(-1, group)).toThrow(new IllegalArgumentError("The number to check should be positive"));
 	});
 
 	test("When create an element with null value then error", () => {
@@ -59,11 +63,15 @@ describe('PrimeGqElement fromValue validation', () => {
 	});
 
 	test("When create an element not member of the group then error", () => {
-		expect(() => PrimeGqElement.fromValue(13, group)).toThrow(IllegalArgumentError);
+		expect(() => PrimeGqElement.fromValue(13, group)).toThrow(new IllegalArgumentError("Cannot create a PrimeGqElement with value 13 as it is not an element of group Group Gq [p = 59, q = 29, g = 3]"));
 	});
 
 	test("When create an element that is not prime then error", () => {
-		expect(() => PrimeGqElement.fromValue(4, group)).toThrow(IllegalArgumentError);
+		expect(() => PrimeGqElement.fromValue(4, group)).toThrow(new IllegalArgumentError("Cannot create a PrimeGqElement with given value as it is not a prime element. [value: 4]"));
+	});
+
+	test("When create an element with a non-integer value then error", () => {
+		expect(() => PrimeGqElement.fromValue(3.5, group)).toThrow(new IllegalArgumentError("The number to check must be an integer. [number to check: 3.5]"));
 	});
 })
 

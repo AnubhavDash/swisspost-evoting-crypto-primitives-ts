@@ -16,7 +16,7 @@
 /**
  * Wraps a {@link BigInteger} to provide immutability.
  */
-import {checkArgument} from "./validation/preconditions";
+import {checkArgument, checkIsInteger} from "./validation/preconditions";
 import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
 
 export class ImmutableBigInteger {
@@ -45,9 +45,12 @@ export class ImmutableBigInteger {
 	/**
 	 * Creates an ImmutableBigInteger from the provided number.
 	 *
-	 * @param value the number from which to construct an ImmutableBigInteger.
+	 * @param value the number from which to construct an ImmutableBigInteger. Must be an integer.
+	 * @throws NullPointerError     if {@code value} is null.
+	 * @throws IllegalArgumentError if {@code value} is not an integer.
 	 */
 	static fromNumber(value: number): ImmutableBigInteger {
+		checkIsInteger(value, "value");
 		return new this(new BigInteger(value));
 	}
 

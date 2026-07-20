@@ -33,7 +33,12 @@ export function concat(...arrays: ImmutableUint8Array[]): ImmutableUint8Array {
  * @param requestedBitLength n, the requested bit length. Greater than or equal to 0 and smaller than or equal to the byte array's bit length.
  * @return a new byte array containing the last n bits of B
  * @throws NullPointerError if any of the arguments is null
- * @throws IllegalArgumentError if the requested bit length is not within the allowed bounds
+ * @throws IllegalArgumentError if
+ * <ul>
+ *     <li>the requested bit length is not an integer</li>
+ *     <li>the requested bit length is negative</li>
+ *     <li>the requested bit length is greater than the bit length of the byte array</li>
+ * </ul>
  */
 export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLength: number): ImmutableUint8Array {
 	// Input.

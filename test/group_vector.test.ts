@@ -24,6 +24,7 @@ import {TestValuedElement} from "./tools/math/test_valued_element";
 import {IllegalStateError} from "../src/error/illegal_state_error";
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
+import {NullPointerError} from "../src/error/null_pointer_error";
 
 describe("GroupVector method validations", () => {
 	test("of with valid parameters", () => {
@@ -36,6 +37,22 @@ describe("GroupVector method validations", () => {
 
 		const emptyGroupVector: GroupVector<TestGroupElement, TestGroup> = GroupVector.of();
 		expect(0).toEqual(emptyGroupVector.size);
+	});
+
+	test("get with non-integer index throws IllegalArgumentError", () => {
+		const group: TestGroup = new TestGroup();
+		const element: TestGroupElement = new TestGroupElement(group);
+		const groupVector: GroupVector<TestGroupElement, TestGroup> = GroupVector.of(element);
+
+		expect(() => groupVector.get(3.5)).toThrow(new IllegalArgumentError("The index must be an integer. [index: 3.5]"));
+	});
+
+	test("get with null index throws NullPointerError", () => {
+		const group: TestGroup = new TestGroup();
+		const element: TestGroupElement = new TestGroupElement(group);
+		const groupVector: GroupVector<TestGroupElement, TestGroup> = GroupVector.of(element);
+
+		expect(() => groupVector.get(null)).toThrow(NullPointerError);
 	});
 
 	test("of with invalid parameters throws", () => {
@@ -52,16 +69,16 @@ describe("GroupVector method validations", () => {
 		const vector: GroupVector<TestGroupElement, TestGroup> = GroupVector.of();
 		expect(0).toEqual(vector.size);
 
-		expect(() => vector.group).toThrow(IllegalStateError);
+		expect(() => vector.group).toThrow(new IllegalStateError("An empty GroupVector does not have a group."));
 	});
 
 	test("from with null throws", () => {
-		expect(() => GroupVector.from([null])).toThrow(IllegalArgumentError);
+		expect(() => GroupVector.from([null])).toThrow(new IllegalArgumentError("Elements must not contain nulls"));
 	});
 
 	test("from with valid and null values throws", () => {
 		const validElement: TestGroupElement = new TestGroupElement(new TestGroup());
-		expect(() => GroupVector.from([validElement, null])).toThrow(IllegalArgumentError);
+		expect(() => GroupVector.from([validElement, null])).toThrow(new IllegalArgumentError("Elements must not contain nulls"));
 	});
 
 	test("from with elements of different groups throws", () => {
@@ -70,7 +87,7 @@ describe("GroupVector method validations", () => {
 		const group2: TestGroup = new TestGroup();
 		const second: TestGroupElement = new TestGroupElement(group2);
 
-		expect(() => GroupVector.from([first, second])).toThrow(IllegalArgumentError);
+		expect(() => GroupVector.from([first, second])).toThrow(new IllegalArgumentError("All elements must belong to the same group."));
 	});
 
 	test("from return same length and two vectors with elements are equal ", () => {

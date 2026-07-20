@@ -22,7 +22,7 @@ import {byteArrayToInteger} from "../conversions";
 import {ImmutableBigInteger} from "../immutable_big_integer";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {SecureRandomGenerator} from "../generator/secure_random_generator";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "../validation/preconditions";
 
 export class RandomService {
 
@@ -57,10 +57,19 @@ export class RandomService {
 	 * @param upperBound q, the exclusive upper bound. Must be non-null and strictly positive.
 	 * @param length     n, the desired length. Must be non-negative.
 	 * @return <code>List<ZqElement></code>
+	 * @throws NullPointerError     if upperBound or length is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>upperBound is not strictly positive</li>
+	 *     <li>length is not an integer</li>
+	 *     <li>length is negative</li>
+	 * </ul>
 	 */
 	public genRandomVector(upperBound: ImmutableBigInteger, length: number): GroupVector<ZqElement, ZqGroup> {
 		checkNotNull(upperBound);
+		checkNotNull(length);
 		checkArgument(upperBound.signum() > 0, "The upper bound must be greater than zero");
+		checkIsInteger(length, "length");
 		checkArgument(length >= 0, "The length must be greater than or equal to zero");
 
 		const q: ImmutableBigInteger = upperBound;
@@ -81,9 +90,15 @@ export class RandomService {
 	 *
 	 * @param upperBound the upper bound. Must be non-null.
 	 * @return A random number.
+	 * @throws NullPointerError     if upperBound is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>upperBound is not an integer</li>
+	 *     <li>upperBound is not strictly positive</li>
+	 * </ul>
 	 */
 	public nextInt(upperBound: number): number {
-		checkNotNull(upperBound);
+		checkIsInteger(upperBound, "upper bound");
 		checkArgument(upperBound > 0, "The upper bound must be greater than zero");
 
 		const randomInteger = this.genRandomInteger(ImmutableBigInteger.fromNumber(upperBound));
@@ -97,12 +112,18 @@ export class RandomService {
 	 * @param alphabet the alphabet from which to choose the string. Must be non-null and its size at least 2.
 	 *
 	 * @return a random string.
-	 * @throws IllegalArgumentError if length is negative or the size of the alphabet is less than 2.
-	 * @throws NullPointerError     if alphabet is null.
+	 * @throws NullPointerError     if length or alphabet is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>length is not an integer</li>
+	 *     <li>length is negative</li>
+	 *     <li>the size of the alphabet is less than 2</li>
+	 * </ul>
 	 */
 	public genRandomString(length: number, alphabet: ImmutableArray<string>): string {
-		checkArgument(length >= 0, `The desired length of string must be greater than or equal to 0. [length: ${length}]`);
 		checkNotNull(alphabet);
+		checkIsInteger(length, "length");
+		checkArgument(length >= 0, `The desired length of string must be greater than or equal to 0. [length: ${length}]`);
 		checkArgument(alphabet.length >= 2, `The alphabet must contain at least two characters. [size: ${alphabet.length}]`);
 
 		// Input
@@ -122,8 +143,15 @@ export class RandomService {
 	 *
 	 * @param length The number of bytes to generate.
 	 * @return An array of random bytes.
+	 * @throws NullPointerError     if length is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>length is not an integer</li>
+	 *     <li>length is negative</li>
+	 * </ul>
 	 */
 	randomBytes(length: number): ImmutableUint8Array {
+		checkIsInteger(length, "byte length");
 		checkArgument(length >= 0, `The desired length of the byte array must be non-negative. [byteLength: ${length}]`);
 
 		return SecureRandomGenerator.genRandomBytes(length);

@@ -17,7 +17,7 @@ import {GqGroup} from "../math/gq_group";
 import {Hashable} from "../hashing/hashable";
 import {GqElement} from "../math/gq_element";
 import {GroupVector} from "../group_vector";
-import {checkArgument} from "../validation/preconditions";
+import {checkArgument, checkIsInteger} from "../validation/preconditions";
 import {GroupVectorElement} from "../group_vector_element";
 
 /**
@@ -58,7 +58,13 @@ export class ElGamalMultiRecipientPublicKey implements GroupVectorElement<GqGrou
 		return this.publicKeyElements.elements.length;
 	}
 
+	/**
+	 * @return the ith public key element.
+	 * @throws NullPointerError     if the index is null.
+	 * @throws IllegalArgumentError if the index is not an integer.
+	 */
 	get(i: number): GqElement {
+		checkIsInteger(i, "index");
 		return this.publicKeyElements.get(i);
 	}
 

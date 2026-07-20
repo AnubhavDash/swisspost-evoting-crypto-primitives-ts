@@ -250,6 +250,10 @@ describe('recursiveHashOfLength', () => {
 		expect(() => hashService.recursiveHashOfLength(511, ImmutableBigInteger.ONE)).toThrow(new IllegalArgumentError("The requested bit length must be at least 512."));
 	});
 
+	test("of non-integer requestedLength throws", () => {
+		expect(() => hashService.recursiveHashOfLength(512.5, ImmutableBigInteger.ONE)).toThrow(new IllegalArgumentError("The requested bit length must be an integer. [requested bit length: 512.5]"));
+	});
+
 	test("of no values throws", () => {
 		expect(() => hashService.recursiveHashOfLength(512)).toThrow(new IllegalArgumentError("Cannot hash no values."));
 	});
@@ -313,16 +317,16 @@ describe("recursiveHashToZq", () => {
 	});
 
 	test("without hash values throws an IllegalArgumentError", () => {
-		expect(() => hashService.recursiveHashToZq(ImmutableBigInteger.ONE)).toThrow(IllegalArgumentError);
+		expect(() => hashService.recursiveHashToZq(ImmutableBigInteger.ONE)).toThrow(new IllegalArgumentError("Cannot hash no values."));
 	});
 
 	test("with exclusiveUpperBound smaller than 1 throws an IllegalArgumentError", () => {
-		expect(() => hashService.recursiveHashToZq(ImmutableBigInteger.ZERO, "")).toThrow(IllegalArgumentError);
+		expect(() => hashService.recursiveHashToZq(ImmutableBigInteger.ZERO, "")).toThrow(new IllegalArgumentError("The upper bound must be strictly positive."));
 	});
 
 	test("with exclusiveUpperBound with bit size smaller than 512 throws an IllegalArgumentError", () => {
 		let tooSmallExclusiveUpperBound: ImmutableBigInteger = ImmutableBigInteger.fromString("6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042047");
-		expect(() => hashService.recursiveHashToZq(tooSmallExclusiveUpperBound, "")).toThrow(IllegalArgumentError);
+		expect(() => hashService.recursiveHashToZq(tooSmallExclusiveUpperBound, "")).toThrow(new IllegalArgumentError("The exclusive upper bound must have a bit length of at least 512."));
 	});
 });
 
@@ -346,7 +350,7 @@ describe('hashAndSquare', () => {
 	});
 
 	test("of too big hash length throws IllegalArgumentError", () => {
-		expect(() => hashService.hashAndSquare(q, group)).toThrow(IllegalArgumentError);
+		expect(() => hashService.hashAndSquare(q, group)).toThrow(new IllegalArgumentError("The hash length must be smaller than the bit length of the GqGroup's q."));
 	});
 
 	test("of specific value gives expected result", () => {

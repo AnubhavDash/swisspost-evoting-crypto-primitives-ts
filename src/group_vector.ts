@@ -18,7 +18,7 @@ import {ImmutableArray} from "./immutable_array";
 import {MathematicalGroup} from "./math/mathematical_group";
 import {IllegalStateError} from "./error/illegal_state_error";
 import {GroupVectorElement} from "./group_vector_element";
-import {checkArgument, checkNotNull} from "./validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "./validation/preconditions";
 
 /**
  * Represents a vector of {@link GroupElement} belonging to the same {@link MathematicalGroup} and having the same size.
@@ -83,7 +83,13 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 		return GroupVector.from(elements);
 	}
 
+	/**
+	 * @return the element at the given index.
+	 * @throws NullPointerError     if the index is null.
+	 * @throws IllegalArgumentError if the index is not an integer.
+	 */
 	public get(index: number): E {
+		checkIsInteger(index, "index");
 		return this.elementsInternal[index];
 	}
 

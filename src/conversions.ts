@@ -17,7 +17,7 @@ import * as UTF8 from "ev-utf8";
 import {ImmutableBigInteger} from "./immutable_big_integer";
 import {ImmutableUint8Array} from "./immutable_uint8Array";
 import {IllegalArgumentError} from "./error/illegal_argument_error";
-import {checkArgument, checkNotNull} from "./validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "./validation/preconditions";
 import {byteLength} from "./arrays";
 
 
@@ -66,12 +66,19 @@ export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array 
  * @param x the non-negative BigInteger to convert. Must be non-null.
  * @param m the desired length in bytes of the resulting byte array.
  * @return the byte array representation of this BigInteger as {@link ImmutableUint8Array}.
- * @throws NullPointerError if x is null.
- * @throws IllegalArgumentError if x is negative or m is strictly smaller than the byte length of x.
+ * @throws NullPointerError if x or m is null.
+ * @throws IllegalArgumentError if
+ * <ul>
+ *     <li>x is negative</li>
+ *     <li>m is not an integer</li>
+ *     <li>m is strictly smaller than the byte length of x</li>
+ * </ul>
  */
 export function integerToFixedLengthByteArray(x: ImmutableBigInteger, m: number): ImmutableUint8Array {
 	checkNotNull(x);
+	checkNotNull(m);
 	checkArgument(x.signum() >= 0);
+	checkIsInteger(m, "desired length");
 	checkArgument(byteLength(x) <= m, "The desired length m must be greater than or equal to the byte length of x.");
 
 	const twosComplement = x.toByteArray();

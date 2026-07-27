@@ -17,7 +17,7 @@ import {ZqGroup} from "./zq_group";
 import {GroupElement} from "./group_element";
 import {ImmutableBigInteger} from "../immutable_big_integer";
 import {BigIntegerOperations} from "./big_integer_operations";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "../validation/preconditions";
 
 
 /**
@@ -39,6 +39,12 @@ export class ZqElement extends GroupElement<ZqGroup> {
 	 * @param value the value of the element. Must not be null and must be an element of the group.
 	 * @param group the {@link ZqGroup} to which this element belongs.
 	 * @return a new ZqElement with the specified value in the given group.
+	 * @throws NullPointerError     if value or group is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>value is a number and not an integer</li>
+	 *     <li>value is not an element of the group</li>
+	 * </ul>
 	 */
 	public static create(value: ImmutableBigInteger | number, group: ZqGroup): ZqElement {
 		checkNotNull(value);
@@ -46,6 +52,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 
 		let val: ImmutableBigInteger;
 		if (typeof value === "number") {
+			checkIsInteger(value, "value");
 			val = ImmutableBigInteger.fromNumber(value);
 		} else {
 			val = value;

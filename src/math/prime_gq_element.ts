@@ -43,6 +43,14 @@ export class PrimeGqElement extends GqElement {
 	 * @param value the value of the element. Must be not-null, a prime element of the group, and different from the group generator.
 	 * @param group the {@link GqGroup} to which this element belongs. Must be non-null.
 	 * @return a new PrimeGqElement with the specified value in the given group.
+	 * @throws NullPointerError     if value or group is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>value is not an integer</li>
+	 *     <li>value is not a small prime</li>
+	 *     <li>value is equal to the group generator</li>
+	 *     <li>value is not an element of the group</li>
+	 * </ul>
 	 */
 	public static fromValue(value: number, group: GqGroup): PrimeGqElement {
 		checkNotNull(value);

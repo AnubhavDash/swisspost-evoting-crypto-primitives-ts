@@ -97,5 +97,17 @@ describe("ElGamalMultiRecipientMessage", () => {
 			expect(message.size).toBe(elements.length);
 			expect(elements.every((el, index) => el.equals(message.get(index)))).toBe(true);
 		});
+
+		test("get with non-integer index throws IllegalArgumentError", () => {
+			const message = new ElGamalMultiRecipientMessage(elements);
+
+			expect(() => message.get(3.5)).toThrow(new IllegalArgumentError("The index must be an integer. [index: 3.5]"));
+		});
+
+		test("get with null index throws NullPointerError", () => {
+			const message = new ElGamalMultiRecipientMessage(elements);
+
+			expect(() => message.get(null)).toThrow(NullPointerError);
+		});
 	});
 });

@@ -56,12 +56,10 @@ beforeAll(() => {
 
 
 describe('Object creation validations', () => {
-	test("Given null value when attempt to create exponent then exception", () => {
+	test("Given a null value or a null group then a NullPointerError is thrown", () => {
 		expect(() => ZqElement.create(null, smallQGroup)).toThrow(NullPointerError);
-	});
-
-	test("Given null group and valid value when attempt to create exponent then exception", () => {
 		expect(() => ZqElement.create(ImmutableBigInteger.fromNumber(10), null)).toThrow(NullPointerError);
+		expect(() => ZqElement.create(10, null)).toThrow(NullPointerError);
 	});
 
 	test("Given a non random exponent value less than q get exponent value", () => {
@@ -71,18 +69,19 @@ describe('Object creation validations', () => {
 	});
 
 	test("Given a negative value should throw", () => {
-		const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
-		expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
+		expect(() => ZqElement.create(ImmutableBigInteger.fromNumber(-1), smallQGroup)).toThrow(new IllegalArgumentError("Cannot create a GroupElement with value -1 as it is not an element of group ZqGroup{q=11}"));
+		expect(() => ZqElement.create(-1, smallQGroup)).toThrow(new IllegalArgumentError("Cannot create a GroupElement with value -1 as it is not an element of group ZqGroup{q=11}"));
 	});
 
 	test("Given a value equal to q should throw", () => {
-		const value: ImmutableBigInteger = smallQGroup.q;
-		expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
+		expect(() => ZqElement.create(smallQGroup.q, smallQGroup)).toThrow(new IllegalArgumentError("Cannot create a GroupElement with value 11 as it is not an element of group ZqGroup{q=11}"));
+		expect(() => ZqElement.create(smallQGroup.q.intValue(), smallQGroup)).toThrow(new IllegalArgumentError("Cannot create a GroupElement with value 11 as it is not an element of group ZqGroup{q=11}"));
 	});
 
 	test("Given a value above q should throw", () => {
-		const value: ImmutableBigInteger = smallQGroup.q.add(ImmutableBigInteger.fromNumber(10));
-		expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
+		const aboveQ: ImmutableBigInteger = smallQGroup.q.add(ImmutableBigInteger.fromNumber(10));
+		expect(() => ZqElement.create(aboveQ, smallQGroup)).toThrow(new IllegalArgumentError("Cannot create a GroupElement with value 21 as it is not an element of group ZqGroup{q=11}"));
+		expect(() => ZqElement.create(aboveQ.intValue(), smallQGroup)).toThrow(new IllegalArgumentError("Cannot create a GroupElement with value 21 as it is not an element of group ZqGroup{q=11}"));
 	});
 
 	test("Given an exponent when get q then expected q returned", () => {
@@ -92,12 +91,7 @@ describe('Object creation validations', () => {
 		expect(expectedQ.equals(exponent.group.q)).toBe(true);
 	});
 
-	describe('Constructing a ZqElement with', () => {
-		test("a valid int value and a null group throws a NullPointerError.", () => {
-			const value: number = 10;
-			expect(() => ZqElement.create(value, null)).toThrow(NullPointerError);
-		});
-
+	describe('Constructing a ZqElement with a number value', () => {
 		test("a valid int value less than q returns the expected exponent.", () => {
 			const value: number = 1;
 			const exponentValue: ImmutableBigInteger = ImmutableBigInteger.fromNumber(value);
@@ -105,18 +99,8 @@ describe('Object creation validations', () => {
 			expect(exponentValue.equals(exponent.value)).toBe(true);
 		});
 
-		test("a negative value throws an IllegalArgumentError.", () => {
-			expect(() => ZqElement.create(-1, smallQGroup)).toThrow(IllegalArgumentError);
-		});
-
-		test("an int value equal to q throws an IllegalArgumentError.", () => {
-			const value: number = smallQGroup.q.intValue();
-			expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
-		});
-
-		test("an int value above q throws an IllegalArgumentError.", () => {
-			const value: number = smallQGroup.q.add(ImmutableBigInteger.fromNumber(10)).intValue();
-			expect(() => ZqElement.create(value, smallQGroup)).toThrow(IllegalArgumentError);
+		test("a non-integer value throws an IllegalArgumentError.", () => {
+			expect(() => ZqElement.create(3.5, smallQGroup)).toThrow(new IllegalArgumentError("The value must be an integer. [value: 3.5]"));
 		});
 
 		test("a valid int returns the expected q value when getting q.", () => {
@@ -278,7 +262,7 @@ describe('Exponentiate method validations', () => {
 	test("When exponentiated negative then throw", () => {
 		const element: ZqElement = ZqElement.create(smallQGroupMember, smallQGroup);
 		const minusOne: ImmutableBigInteger = ImmutableBigInteger.fromNumber(-1);
-		expect(() => element.exponentiate(minusOne)).toThrow(IllegalArgumentError);
+		expect(() => element.exponentiate(minusOne)).toThrow(new IllegalArgumentError("The exponent must be positive."));
 	});
 
 	test("When exponentiated zero then result is one", () => {

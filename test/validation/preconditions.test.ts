@@ -95,6 +95,14 @@ describe('Check is integer precondition', () => {
 		expect(checkIsInteger(-3, "value")).toBe(-3);
 	});
 
+	test("Given null then throws NullPointerError", () => {
+		expect(() => checkIsInteger(null, "value")).toThrow(NullPointerError);
+	});
+
+	test("Given undefined then throws NullPointerError", () => {
+		expect(() => checkIsInteger(undefined, "value")).toThrow(NullPointerError);
+	});
+
 	test("Given non-integer then throws IllegalArgumentError", () => {
 		expect(() => checkIsInteger(3.5, "length")).toThrow(
 			new IllegalArgumentError("The length must be an integer. [length: 3.5]"));

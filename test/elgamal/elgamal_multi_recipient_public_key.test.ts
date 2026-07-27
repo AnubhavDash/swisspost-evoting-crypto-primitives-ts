@@ -105,5 +105,17 @@ describe("ElGamalMultiRecipientPublicKey", () => {
 			expect(publicKey.size).toBe(elements.length);
 			expect(elements.every((el, index) => el.equals(publicKey.get(index)))).toBe(true);
 		});
+
+		test("get with non-integer index throws IllegalArgumentError", () => {
+			const publicKey = new ElGamalMultiRecipientPublicKey([gqGroupGenerator.genMember(), gqGroupGenerator.genMember()]);
+
+			expect(() => publicKey.get(3.5)).toThrow(new IllegalArgumentError("The index must be an integer. [index: 3.5]"));
+		});
+
+		test("get with null index throws NullPointerError", () => {
+			const publicKey = new ElGamalMultiRecipientPublicKey([gqGroupGenerator.genMember(), gqGroupGenerator.genMember()]);
+
+			expect(() => publicKey.get(null)).toThrow(NullPointerError);
+		});
 	});
 });

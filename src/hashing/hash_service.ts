@@ -26,7 +26,7 @@ import {ImmutableBigInteger} from "../immutable_big_integer";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {IllegalArgumentError} from "../error/illegal_argument_error";
 import {concat, cutToBitLength} from "../arrays";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "../validation/preconditions";
 import {byteArrayToInteger, integerToByteArray, stringToByteArray} from "../conversions";
 
 export class HashService {
@@ -154,12 +154,13 @@ export class HashService {
 	 * @throws IllegalArgumentError if
 	 * <ul>
 	 *     <li>the values contain null elements</li>
+	 *     <li>the requested bit length is not an integer</li>
 	 *     <li>the requested bit length is smaller than 512</li>
 	 * </ul>
 	 */
 	public recursiveHashOfLength(requestedBitlength: number, ...values: Hashable[]): ImmutableUint8Array {
-		checkNotNull(requestedBitlength);
 		checkNotNull(values);
+		checkIsInteger(requestedBitlength, "requested bit length");
 		checkArgument(values.every(v => v !== null), HashService.NULL_VALUES);
 
 		const l = requestedBitlength;

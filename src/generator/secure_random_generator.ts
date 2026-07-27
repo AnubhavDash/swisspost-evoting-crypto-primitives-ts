@@ -16,7 +16,7 @@
 import * as crypto from "crypto"; // NOSONAR The 'node:' protocol prefix is not supported by webpack and breaks the Angular build.
 import {ImmutableUint8Array} from "../immutable_uint8Array";
 import {size_t, verificatum} from "vts";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkIsInteger} from "../validation/preconditions";
 
 import RandomSource = verificatum.base.RandomSource;
 
@@ -33,10 +33,16 @@ export class SecureRandomGenerator extends RandomSource {
 	 *
 	 * @param size The number of random values to generate. Must be non null and strictly positive.
 	 * @return A TypedArray filled with random values
+	 * @throws NullPointerError     if the size is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>the size is not an integer</li>
+	 *     <li>the size is negative</li>
+	 * </ul>
 	 */
 	public static genRandomBytes(size: number): ImmutableUint8Array {
-		checkNotNull(size, "The size can not be null");
-		checkArgument(size >= 0, "The size must a be a positive number greater than or equal to 0.");
+		checkIsInteger(size, "size");
+		checkArgument(size >= 0, "The size must be a positive number greater than or equal to 0.");
 
     // User agent WebAPI Crypto
 	if (globalThis.window?.crypto?.getRandomValues) {

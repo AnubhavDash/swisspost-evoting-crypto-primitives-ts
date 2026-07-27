@@ -38,6 +38,10 @@ describe("digest", () => {
 		expect(() => shakeDigest.digest(data, 0)).toThrow(new IllegalArgumentError("The output length must be strictly positive"));
 	});
 
+	test("with non-integer output length to throw", () => {
+		expect(() => shakeDigest.digest(data, 3.5)).toThrow(new IllegalArgumentError("The output length must be an integer. [output length: 3.5]"));
+	});
+
 	test("with valid input not to throw", () => {
 		expect(() => shakeDigest.digest(data, 8)).not.toThrow();
 	})

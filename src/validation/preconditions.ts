@@ -23,7 +23,17 @@ export function checkArgument(b: boolean, message?: string): void {
 	}
 }
 
+/**
+ * Checks that the given value is an integer.
+ *
+ * @param value the value to check.
+ * @param name  the name of the value, used in the error message.
+ * @return the value if it is an integer.
+ * @throws NullPointerError     if the value is null.
+ * @throws IllegalArgumentError if the value is not an integer.
+ */
 export function checkIsInteger(value: number, name: string): number {
+	checkNotNull(value);
 	checkArgument(Number.isInteger(value), `The ${name} must be an integer. [${name}: ${value}]`);
 	return value;
 }

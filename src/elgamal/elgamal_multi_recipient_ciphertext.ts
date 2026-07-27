@@ -20,7 +20,7 @@ import {ZqElement} from "../math/zq_element";
 import {GroupVector} from "../group_vector";
 import {ImmutableArray} from "../immutable_array";
 import {GroupVectorElement} from "../group_vector_element";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "../validation/preconditions";
 import {ElGamalMultiRecipientMessage} from "./elgamal_multi_recipient_message";
 import {ElGamalMultiRecipientPublicKey} from "./elgamal_multi_recipient_public_key";
 
@@ -150,8 +150,11 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 
 	/**
 	 * @return the ith phi element.
+	 * @throws NullPointerError     if the index is null.
+	 * @throws IllegalArgumentError if the index is not an integer.
 	 */
 	get(i: number): GqElement {
+		checkIsInteger(i, "index");
 		return this.phis.get(i);
 	}
 

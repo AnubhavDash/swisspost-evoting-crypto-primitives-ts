@@ -16,6 +16,8 @@
 import {ImmutableBigInteger} from "../src/immutable_big_integer";
 import {VerificatumBigInteger as BigInteger} from "../src/verificatum_big_integer";
 import {TestRandomService} from "./tools/math/test_random_service";
+import {IllegalArgumentError} from "../src/error/illegal_argument_error";
+import {NullPointerError} from "../src/error/null_pointer_error";
 
 test("calling factories does not throw error", () => {
 	const iString = ImmutableBigInteger.fromString("12", 10);
@@ -184,4 +186,13 @@ test("delegate toString method return same result", () => {
 	const immutable = ImmutableBigInteger.fromNumber(12);
 
 	expect(mutable.toString() === immutable.toString()).toBe(true);
+});
+
+test("fromNumber with a non-integer throws IllegalArgumentError", () => {
+	expect(() => ImmutableBigInteger.fromNumber(3.5))
+		.toThrow(new IllegalArgumentError("The value must be an integer. [value: 3.5]"));
+});
+
+test("fromNumber with a null value throws NullPointerError", () => {
+	expect(() => ImmutableBigInteger.fromNumber(null)).toThrow(NullPointerError);
 });

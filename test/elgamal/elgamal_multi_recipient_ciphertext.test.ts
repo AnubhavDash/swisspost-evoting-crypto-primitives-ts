@@ -99,6 +99,18 @@ describe("ElGamalMultiRecipientCiphertext", () => {
             expect(phis.every((phi, index) => phi.equals(ciphertext.get(index)))).toBe(true);
         });
 
+        test("get with non-integer index throws IllegalArgumentError", () => {
+            const ciphertext = ElGamalMultiRecipientCiphertext.create(gamma, phis);
+
+            expect(() => ciphertext.get(3.5)).toThrow(new IllegalArgumentError("The index must be an integer. [index: 3.5]"));
+        });
+
+        test("get with null index throws NullPointerError", () => {
+            const ciphertext = ElGamalMultiRecipientCiphertext.create(gamma, phis);
+
+            expect(() => ciphertext.get(null)).toThrow(NullPointerError);
+        });
+
         test("gamma equal to identity is accepted", () => {
             const identity = gqGroup.identity;
             const ciphertext = ElGamalMultiRecipientCiphertext.create(identity, phis);

@@ -16,7 +16,7 @@
 import jsSHA from "ev-jssha";
 import {BYTE_SIZE} from "../constants";
 import {ImmutableUint8Array} from "../immutable_uint8Array";
-import {checkArgument, checkNotNull} from "../validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "../validation/preconditions";
 
 /**
  * Provides functionality of a message digest algorithm. The SHAKE256 algorithm is used as the hashing algorithm.
@@ -37,10 +37,16 @@ export class ShakeDigest {
 	 * @param data the data to use for update before the digest is completed.
 	 * @param outputLength the desired output length in bytes.
 	 * @return the computed hash as an array of bytes.
+	 * @throws NullPointerError     if data or outputLength is null.
+	 * @throws IllegalArgumentError if
+	 * <ul>
+	 *     <li>outputLength is not an integer</li>
+	 *     <li>outputLength is not strictly positive</li>
+	 * </ul>
 	 */
 	public digest(data: ImmutableUint8Array, outputLength: number): ImmutableUint8Array {
 		checkNotNull(data);
-		checkNotNull(outputLength);
+		checkIsInteger(outputLength, "output length");
 		checkArgument(outputLength > 0, "The output length must be strictly positive");
 		let hash = new jsSHA(this.algorithm);
 

@@ -92,7 +92,15 @@ describe("Conversions", () => {
 		test("m smaller than byte length of x throws", () => {
 			const value: ImmutableBigInteger = ImmutableBigInteger.fromNumber(256);
 
-			expect(() => integerToFixedLengthByteArray(value, 1)).toThrow(IllegalArgumentError);
+			expect(() => integerToFixedLengthByteArray(value, 1)).toThrow(new IllegalArgumentError("The desired length m must be greater than or equal to the byte length of x."));
+		});
+
+		test("non-integer length throws", () => {
+			expect(() => integerToFixedLengthByteArray(ImmutableBigInteger.ZERO, 3.5)).toThrow(new IllegalArgumentError("The desired length must be an integer. [desired length: 3.5]"));
+		});
+
+		test("null length throws", () => {
+			expect(() => integerToFixedLengthByteArray(ImmutableBigInteger.ZERO, null)).toThrow(NullPointerError);
 		});
 
 		test("zero biginteger with length 1 is one zero byte", () => {
@@ -266,6 +274,7 @@ describe("Conversions", () => {
 			["\uDC00text"], // Low surrogate at start
 		])("with unpaired surrogates \"%s\" throws IllegalArgumentError", (str) => {
 			expect(() => stringToByteArray(str)).toThrow(IllegalArgumentError);
+			expect(() => stringToByteArray(str)).toThrow("The string does not correspond to a valid sequence of UTF-8 encoding.");
 		});
 
 		test.each([

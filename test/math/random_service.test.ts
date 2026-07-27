@@ -52,9 +52,9 @@ describe('Random service validations', () => {
 		});
 
 		test("genRandomInteger with invalid upper bounds", () => {
-			expect(() => randomService.genRandomInteger(ImmutableBigInteger.ZERO)).toThrow(IllegalArgumentError);
+			expect(() => randomService.genRandomInteger(ImmutableBigInteger.ZERO)).toThrow(new IllegalArgumentError("The upper bound must be a positive integer greater than 0."));
 			const minusOne: ImmutableBigInteger = ImmutableBigInteger.ONE.negate();
-			expect(() => randomService.genRandomInteger(minusOne)).toThrow(IllegalArgumentError);
+			expect(() => randomService.genRandomInteger(minusOne)).toThrow(new IllegalArgumentError("The upper bound must be a positive integer greater than 0."));
 		});
 
 		test.each(Array(1000).fill(null))("genRandomInteger with valid values", () => {
@@ -137,9 +137,17 @@ describe('Random service validations', () => {
 
 		test("genRandomVector with invalid parameters", () => {
 			const minusOne: ImmutableBigInteger = ImmutableBigInteger.ONE.negate();
-			expect(() => randomService.genRandomVector(minusOne, 1)).toThrow(IllegalArgumentError);
-			expect(() => randomService.genRandomVector(ImmutableBigInteger.ZERO, 1)).toThrow(IllegalArgumentError);
-			expect(() => randomService.genRandomVector(ImmutableBigInteger.ONE, -1)).toThrow(IllegalArgumentError);
+			expect(() => randomService.genRandomVector(minusOne, 1)).toThrow(new IllegalArgumentError("The upper bound must be greater than zero"));
+			expect(() => randomService.genRandomVector(ImmutableBigInteger.ZERO, 1)).toThrow(new IllegalArgumentError("The upper bound must be greater than zero"));
+			expect(() => randomService.genRandomVector(ImmutableBigInteger.ONE, -1)).toThrow(new IllegalArgumentError("The length must be greater than or equal to zero"));
+		});
+
+		test("genRandomVector with non-integer length throws an IllegalArgumentError", () => {
+			expect(() => randomService.genRandomVector(ImmutableBigInteger.TWO, 3.5)).toThrow(new IllegalArgumentError("The length must be an integer. [length: 3.5]"));
+		});
+
+		test("genRandomVector with null length throws a NullPointerError", () => {
+			expect(() => randomService.genRandomVector(ImmutableBigInteger.TWO, null)).toThrow(NullPointerError);
 		});
 
 		test.each(Array(100).fill(null))("genRandomVector test", () => {
@@ -247,8 +255,12 @@ describe('Random service validations', () => {
 		});
 
 		test("nextInt with invalid upper bounds", () => {
-			expect(() => randomService.nextInt(0)).toThrow(IllegalArgumentError);
-			expect(() => randomService.nextInt(-1)).toThrow(IllegalArgumentError);
+			expect(() => randomService.nextInt(0)).toThrow(new IllegalArgumentError("The upper bound must be greater than zero"));
+			expect(() => randomService.nextInt(-1)).toThrow(new IllegalArgumentError("The upper bound must be greater than zero"));
+		});
+
+		test("nextInt with non-integer upper bound throws an IllegalArgumentError", () => {
+			expect(() => randomService.nextInt(3.5)).toThrow(new IllegalArgumentError("The upper bound must be an integer. [upper bound: 3.5]"));
 		});
 
 		describe("nextInt with valid inputs", () => {
@@ -318,9 +330,17 @@ describe('Random service validations', () => {
 		});
 
 		test("genRandomString with invalid inputs", () => {
-			expect(() => randomService.genRandomString(-1, BASE16_ALPHABET)).toThrow(IllegalArgumentError);
-			expect(() => randomService.genRandomString(10, ImmutableArray.from([]))).toThrow(IllegalArgumentError);
-			expect(() => randomService.genRandomString(10, ImmutableArray.of("a"))).toThrow(IllegalArgumentError);
+			expect(() => randomService.genRandomString(-1, BASE16_ALPHABET)).toThrow(new IllegalArgumentError("The desired length of string must be greater than or equal to 0. [length: -1]"));
+			expect(() => randomService.genRandomString(10, ImmutableArray.from([]))).toThrow(new IllegalArgumentError("The alphabet must contain at least two characters. [size: 0]"));
+			expect(() => randomService.genRandomString(10, ImmutableArray.of("a"))).toThrow(new IllegalArgumentError("The alphabet must contain at least two characters. [size: 1]"));
+		});
+
+		test("genRandomString with non-integer length throws an IllegalArgumentError", () => {
+			expect(() => randomService.genRandomString(3.5, BASE16_ALPHABET)).toThrow(new IllegalArgumentError("The length must be an integer. [length: 3.5]"));
+		});
+
+		test("genRandomString with null length throws a NullPointerError", () => {
+			expect(() => randomService.genRandomString(null, BASE16_ALPHABET)).toThrow(NullPointerError);
 		});
 
 		test("genRandomString with length = 0", () => {
@@ -404,7 +424,15 @@ describe('Random service validations', () => {
 	 */
 	describe('randomBytes validations', () => {
 		test("byteLength < 0 throws an IllegalArgumentError", () => {
-			expect(() => randomService.randomBytes(-1)).toThrow(IllegalArgumentError);
+			expect(() => randomService.randomBytes(-1)).toThrow(new IllegalArgumentError("The desired length of the byte array must be non-negative. [byteLength: -1]"));
+		});
+
+		test("non-integer byteLength throws an IllegalArgumentError", () => {
+			expect(() => randomService.randomBytes(3.5)).toThrow(new IllegalArgumentError("The byte length must be an integer. [byte length: 3.5]"));
+		});
+
+		test("null byteLength throws a NullPointerError", () => {
+			expect(() => randomService.randomBytes(null)).toThrow(NullPointerError);
 		});
 
 		test.each(Array(100).fill(null))("randomBytes with valid inputs", () => {
@@ -454,8 +482,8 @@ describe('Random service validations', () => {
 		});
 
 		test("byteLength with negative argument throws IllegalArgumentError", () => {
-			expect(() => byteLength(ImmutableBigInteger.ONE.negate())).toThrow(IllegalArgumentError);
-			expect(() => byteLength(ImmutableBigInteger.ONE.shiftLeft(8).negate())).toThrow(IllegalArgumentError);
+			expect(() => byteLength(ImmutableBigInteger.ONE.negate())).toThrow(new IllegalArgumentError("The input must be non-negative. [x: -1]"));
+			expect(() => byteLength(ImmutableBigInteger.ONE.shiftLeft(8).negate())).toThrow(new IllegalArgumentError("The input must be non-negative. [x: -256]"));
 		});
 
 		interface ByteLengthArgument {

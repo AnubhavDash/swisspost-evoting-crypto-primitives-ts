@@ -37,7 +37,7 @@ export class Primes {
 	static isSmallPrime(num: number): boolean {
 		checkIsInteger(num, "number to check");
 		checkArgument(0 <= num, "The number to check should be positive");
-		checkArgument(num <= this.MAX_INTEGER, `The number to check should not be bigger than ${this.MAX_INTEGER}`);
+		checkArgument(num <= this.MAX_INTEGER, () => `The number to check should not be bigger than ${this.MAX_INTEGER}`);
 		const n = num;
 
 		if (n === 1) {

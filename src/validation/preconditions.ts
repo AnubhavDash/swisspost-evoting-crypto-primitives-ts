@@ -16,11 +16,11 @@
 import {NullPointerError} from "../error/null_pointer_error";
 import {IllegalArgumentError} from "../error/illegal_argument_error";
 
-
-export function checkArgument(b: boolean, message?: string): void {
-	if (!b) {
-		throw new IllegalArgumentError(message);
-	}
+export function checkArgument(b: boolean, message?: string | (() => string)): void {
+    if (!b) {
+        const msg = typeof message === 'function' ? message() : message;
+        throw new IllegalArgumentError(msg);
+    }
 }
 
 /**
@@ -34,7 +34,7 @@ export function checkArgument(b: boolean, message?: string): void {
  */
 export function checkIsInteger(value: number, name: string): number {
 	checkNotNull(value);
-	checkArgument(Number.isInteger(value), `The ${name} must be an integer. [${name}: ${value}]`);
+	checkArgument(Number.isInteger(value), () => `The ${name} must be an integer. [${name}: ${value}]`);
 	return value;
 }
 

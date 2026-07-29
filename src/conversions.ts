@@ -36,7 +36,7 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
 		x = ImmutableBigInteger.BYTE_BASE.multiply(x).add(ImmutableBigInteger.fromNumber(bytes.get(i)));
 	}
 
-	return x;
+    return x;
 }
 
 /**
@@ -127,7 +127,7 @@ export function stringToByteArray(s: string): ImmutableUint8Array {
 export function stringToInteger(s: string): ImmutableBigInteger {
 	checkNotNull(s);
 	checkArgument(/^\d+$/.exec(s) != null,
-		`The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`);
+        () => `The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`);
 
 	// Corresponds to Decimal(S)
 	return ImmutableBigInteger.fromString(s, 10);

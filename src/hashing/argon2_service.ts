@@ -91,7 +91,7 @@ export class Argon2Service {
 		const k = checkNotNull(inputKeyingMaterial);
 		const s = checkNotNull(salt);
 		checkArgument(s.length === Argon2Service.SALT_LENGTH_BYTES,
-			`The salt must be the expected length. [expected: ${Argon2Service.SALT_LENGTH_BYTES} bytes, actual: ${s.length} bytes]`);
+			() => `The salt must be the expected length. [expected: ${Argon2Service.SALT_LENGTH_BYTES} bytes, actual: ${s.length} bytes]`);
 
 		// Operation.
 		const c: Argon2Config = {

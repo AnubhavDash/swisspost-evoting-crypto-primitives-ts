@@ -55,11 +55,11 @@ export class PrimeGqElement extends GqElement {
 	public static fromValue(value: number, group: GqGroup): PrimeGqElement {
 		checkNotNull(value);
 		checkNotNull(group);
-		checkArgument(Primes.isSmallPrime(value), `Cannot create a PrimeGqElement with given value as it is not a prime element. [value: ${value}]`)
+		checkArgument(Primes.isSmallPrime(value), () => `Cannot create a PrimeGqElement with given value as it is not a prime element. [value: ${value}]`)
 		checkArgument(ImmutableBigInteger.fromNumber(value).compareTo(group.generator.value) !== 0,
-			`Cannot create a PrimeGqElement with given value as it is the generator of the group. [value: ${value}, group: ${group}]`);
+            () => `Cannot create a PrimeGqElement with given value as it is the generator of the group. [value: ${value}, group: ${group}]`);
 		checkArgument(group.isGroupMember(ImmutableBigInteger.fromNumber(value)),
-			`Cannot create a PrimeGqElement with value ${value} as it is not an element of group ${group}`);
+            () => `Cannot create a PrimeGqElement with value ${value} as it is not an element of group ${group}`);
 		return new PrimeGqElement(value, group);
 	}
 

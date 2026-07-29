@@ -49,10 +49,10 @@ export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLengt
 	const N = B.length;
 	const n = checkIsInteger(requestedBitLength, "requested bit length");
 
-	checkArgument(n >= 0, "The requested bit length must be non-negative. [n: " + n + "]");
+	checkArgument(n >= 0, () => "The requested bit length must be non-negative. [n: " + n + "]");
 
 	// Require.
-	checkArgument(n <= N * BYTE_SIZE, "The requested bit length must not be greater than the bit length of the byte array. [n: " + n + ", bitLength: " + B.length * BYTE_SIZE + "]");
+	checkArgument(n <= N * BYTE_SIZE, () => "The requested bit length must not be greater than the bit length of the byte array. [n: " + n + ", bitLength: " + B.length * BYTE_SIZE + "]");
 
 	// Operation.
 	const length = Math.ceil(n / BYTE_SIZE);
@@ -79,12 +79,12 @@ export function cutToBitLength(byteArray: ImmutableUint8Array, requestedBitLengt
  */
 export function byteLength(x: ImmutableBigInteger): number {
 	checkNotNull(x);
-	checkArgument(x.signum() >= 0, `The input must be non-negative. [x: ${x.toString()}]`);
+	checkArgument(x.signum() >= 0, () => `The input must be non-negative. [x: ${x.toString()}]`);
 
 	// The Verificatum library returns bitLength() = 1 for ZERO, unlike Java which returns 0.
 	if (x.equals(ImmutableBigInteger.ZERO)) {
 		return 0;
 	}
 
-	return Math.ceil(x.bitLength() / BYTE_SIZE);
+    return Math.ceil(x.bitLength() / BYTE_SIZE);
 }

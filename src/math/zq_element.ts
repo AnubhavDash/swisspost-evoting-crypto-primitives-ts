@@ -57,7 +57,7 @@ export class ZqElement extends GroupElement<ZqGroup> {
 		} else {
 			val = value;
 		}
-		checkArgument(group.isGroupMember(val), `Cannot create a GroupElement with value ${val} as it is not an element of group ${group.toString()}`);
+		checkArgument(group.isGroupMember(val), () => `Cannot create a GroupElement with value ${val} as it is not an element of group ${group.toString()}`);
 
 		return new ZqElement(val, group);
 	}

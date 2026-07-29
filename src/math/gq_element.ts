@@ -86,7 +86,7 @@ export class GqElement extends GroupElement<GqGroup> {
 		checkNotNull(group);
 		checkArgument(
 			group.isGroupMember(value),
-			`Cannot create a GqElement with value ${value} as it is not an element of group ${group.toString()}`
+            () => `Cannot create a GqElement with value ${value} as it is not an element of group ${group.toString()}`
 		);
 
 		return new GqElement(value, group);
@@ -114,4 +114,3 @@ export class GqElement extends GroupElement<GqGroup> {
 		return "GqElement [value=" + this.value + "," + this.group.toString() + "]";
 	}
 }
-

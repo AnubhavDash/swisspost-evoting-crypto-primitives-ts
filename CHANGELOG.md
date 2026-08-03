@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.6.1
+
+Release 1.6.1 is a minor maintenance patch containing the following changes:
+
+* Enforced integer validation on numeric parameters.
+* Used lazy message interpolation in checkArgument to avoid unnecessary string computation.
+* Configured Prettier for consistent TypeScript formatting.
+* Minor code improvements.
+* Updated dependencies and third-party libraries.
+
 ## Release 1.6.0
 
 Release 1.6.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

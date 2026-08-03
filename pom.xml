@@ -20,7 +20,7 @@
 
     <groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
     <artifactId>crypto-primitives-ts</artifactId>
-    <version>1.6.0.2-b1</version>
+    <version>1.6.1.0-RC1</version>
     <packaging>pom</packaging>
     <name>Crypto Primitives (Typescript library)</name>
 

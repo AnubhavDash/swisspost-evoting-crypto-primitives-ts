@@ -174,9 +174,7 @@ export class ElGamalMultiRecipientCiphertext implements GroupVectorElement<GqGro
 			return false;
 		}
 
-		return this.gamma.equals(o.gamma)
-			&& this.phis.group.equals(o.phis.group)
-			&& this.phis.elements.every((el, index) => el.equals(o.phis.get(index)));
+		return this.gamma.equals(o.gamma) && this.phis.equals(o.phis);
 	}
 
 

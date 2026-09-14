@@ -91,6 +91,15 @@ describe("ElGamalMultiRecipientPublicKey", () => {
 			expect(original.equals(different)).toBe(false);
 		});
 
+		test("shorter key is not equal to a longer key with the same prefix", () => {
+			const elements = [gqGroupGenerator.genMember(), gqGroupGenerator.genMember()];
+			const shorter = new ElGamalMultiRecipientPublicKey(elements);
+			const longer = new ElGamalMultiRecipientPublicKey([...elements, gqGroupGenerator.genMember()]);
+
+			expect(shorter.equals(longer)).toBe(false);
+			expect(longer.equals(shorter)).toBe(false);
+		});
+
 		test("valid elements creates key with correct size", () => {
 			const n = randomService.genRandomIntegerInRange(1, 11);
 			const publicKey = elGamalGenerator.genRandomPublicKey(n);

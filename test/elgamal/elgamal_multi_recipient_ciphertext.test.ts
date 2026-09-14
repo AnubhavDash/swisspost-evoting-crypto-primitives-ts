@@ -150,6 +150,20 @@ describe("ElGamalMultiRecipientCiphertext", () => {
             expect(original.equals(different)).toBe(false);
         });
 
+        test("ciphertext with fewer phis is not equal to one with a longer matching prefix", () => {
+            const shorter = ElGamalMultiRecipientCiphertext.create(gamma, phis);
+            const longer = ElGamalMultiRecipientCiphertext.create(gamma, [...phis, gqGroupGenerator.genMember()]);
+
+            expect(shorter.equals(longer)).toBe(false);
+        });
+
+        test("ciphertext with more phis is not equal to one with a shorter matching prefix", () => {
+            const shorter = ElGamalMultiRecipientCiphertext.create(gamma, phis);
+            const longer = ElGamalMultiRecipientCiphertext.create(gamma, [...phis, gqGroupGenerator.genMember()]);
+
+            expect(longer.equals(shorter)).toBe(false);
+        });
+
         test("valid parameters preserve gamma and phis", () => {
             const ciphertext = ElGamalMultiRecipientCiphertext.create(gamma, phis);
 
@@ -217,6 +231,7 @@ describe("ElGamalMultiRecipientCiphertext", () => {
 
             const expectedPhis = validPublicKey.stream().slice(0, nMessages);
             const actualPhis = ciphertext.stream().slice(1);
+            expect(actualPhis.length).toBe(expectedPhis.length);
             expect(expectedPhis.every((el, index) => el.equals(actualPhis[index]))).toBe(true);
         });
 
@@ -226,6 +241,7 @@ describe("ElGamalMultiRecipientCiphertext", () => {
 
             expect(gqGroup.identity.equals(ciphertext.gamma)).toBe(true);
             const phisElements = ciphertext.stream().slice(1);
+            expect(phisElements.length).toBe(validMessage.size);
             expect(validMessage.stream().every((el, index) => el.equals(phisElements[index]))).toBe(true);
         });
 
@@ -237,6 +253,7 @@ describe("ElGamalMultiRecipientCiphertext", () => {
             const ciphertext = ElGamalMultiRecipientCiphertext.getCiphertext(identityMessage, oneExponent, validPublicKey);
 
             expect(gqGroup.generator.equals(ciphertext.gamma)).toBe(true);
+            expect(ciphertext.size).toBe(validPublicKey.size);
             expect(validPublicKey.stream().every((keyElement, index) => keyElement.equals(ciphertext.get(index)))).toBe(true);
         });
 
@@ -411,6 +428,7 @@ describe("ElGamalMultiRecipientCiphertext", () => {
 
             expect(gqGroup.generator.exponentiate(validExponent).equals(ciphertext.gamma)).toBe(true);
 
+            expect(ciphertext.size).toBe(validMessage.size);
             for (let i = 0; i < validMessage.size; i++) {
                 const expectedPhi = validPublicKey.get(i).exponentiate(validExponent).multiply(validMessage.get(i));
                 expect(expectedPhi.equals(ciphertext.get(i))).toBe(true);

@@ -131,7 +131,10 @@ export class GroupVector<E extends GroupVectorElement<G>, G extends Mathematical
 		if (o == null || typeof this !== typeof o) {
 			return false;
 		}
-		return this.elements.every((el, i) => el.equals(o.elementsInternal[i]));
+		if (this.size !== o.size) {
+			return false;
+		}
+		return this.elementsInternal.every((el, i) => el.equals(o.elementsInternal[i]));
 	}
 
 }

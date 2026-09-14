@@ -91,6 +91,14 @@ describe("ElGamalMultiRecipientMessage", () => {
 			expect(original.equals(different)).toBe(false);
 		});
 
+		test("shorter message is not equal to a longer message with the same prefix", () => {
+			const shorter = new ElGamalMultiRecipientMessage(elements);
+			const longer = new ElGamalMultiRecipientMessage([...elements, gqGroupGenerator.genMember()]);
+
+			expect(shorter.equals(longer)).toBe(false);
+			expect(longer.equals(shorter)).toBe(false);
+		});
+
 		test("valid elements preserves message content", () => {
 			const message = new ElGamalMultiRecipientMessage(elements);
 

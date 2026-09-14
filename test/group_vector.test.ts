@@ -171,3 +171,63 @@ describe("GroupVector immutability validation", () => {
 		expect(groupVector.get(0).equals(zqElement0_original)).toBe(true);
 	});
 });
+
+
+describe("GroupVector equals", () => {
+	// All vectors in this block share one TestGroup instance: TestGroup.equals is reference equality,
+	// so vectors built from distinct instances would already be unequal on group identity alone.
+	const group: TestGroup = new TestGroup();
+
+	function element(value: number): TestValuedElement {
+		return new TestValuedElement(ImmutableBigInteger.fromNumber(value), group);
+	}
+
+	test("shorter vector is not equal to a longer vector with the same prefix", () => {
+		const a: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4), element(5));
+		const b: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4), element(5), element(9));
+
+		expect(a.equals(b)).toBe(false);
+	});
+
+	test("equality is symmetric for vectors of different size", () => {
+		const a: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4), element(5));
+		const b: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4), element(5), element(9));
+
+		expect(a.equals(b)).toBe(b.equals(a));
+	});
+
+	test("empty vector is not equal to a non-empty vector", () => {
+		const empty: GroupVector<TestValuedElement, TestGroup> = GroupVector.of();
+		const nonEmpty: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2));
+
+		expect(empty.equals(nonEmpty)).toBe(false);
+	});
+
+	test("two empty vectors are equal", () => {
+		const first: GroupVector<TestValuedElement, TestGroup> = GroupVector.of();
+		const second: GroupVector<TestValuedElement, TestGroup> = GroupVector.of();
+
+		expect(first.equals(second)).toBe(true);
+	});
+
+	test("vectors with equal contents are equal in both directions", () => {
+		const a: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4));
+		const b: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4));
+
+		expect(a.equals(b)).toBe(true);
+		expect(b.equals(a)).toBe(true);
+	});
+
+	test("same size with different values is not equal", () => {
+		const a: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(4));
+		const b: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3), element(9));
+
+		expect(a.equals(b)).toBe(false);
+	});
+
+	test("null is not equal", () => {
+		const a: GroupVector<TestValuedElement, TestGroup> = GroupVector.of(element(2), element(3));
+
+		expect(a.equals(null)).toBe(false);
+	});
+});

@@ -85,7 +85,8 @@ export class VerificatumBigInteger {
 
 	private getValueFromFirstOnly(first: number | number[] | string | verificatum.arithm.LI): LargeInteger {
 		if (Array.isArray(first)) {
-			return new LargeInteger(Array.of<number>(0x00, ...first));
+			// The leading zero byte makes the two's complement representation expected by VTS non-negative.
+			return new LargeInteger([0x00].concat(first));
 		} else if (typeof first === "string") {
 			return new LargeInteger(first);
 		} else if (typeof first === "number") {

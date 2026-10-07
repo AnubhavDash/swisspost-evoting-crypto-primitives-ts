@@ -16,8 +16,9 @@
 /**
  * Wraps a {@link BigInteger} to provide immutability.
  */
-import {checkArgument, checkIsInteger} from "./validation/preconditions";
+import {checkArgument, checkIsInteger, checkNotNull} from "./validation/preconditions";
 import {VerificatumBigInteger as BigInteger} from "./verificatum_big_integer";
+import {ImmutableUint8Array} from "./immutable_uint8Array";
 
 export class ImmutableBigInteger {
 
@@ -62,6 +63,17 @@ export class ImmutableBigInteger {
 	 */
 	static fromString(value: string, radix: number = 10): ImmutableBigInteger {
 		return new this(new BigInteger(value, radix));
+	}
+
+	/**
+	 * Creates a non-negative ImmutableBigInteger from its unsigned big-endian byte array representation, in linear time.
+	 *
+	 * @param bytes the unsigned big-endian byte array representation. Must be non-null. An empty array represents zero.
+	 * @throws NullPointerError if {@code bytes} is null.
+	 */
+	static fromUnsignedByteArray(bytes: ImmutableUint8Array): ImmutableBigInteger {
+		checkNotNull(bytes);
+		return new this(new BigInteger(bytes.toArray()));
 	}
 
 

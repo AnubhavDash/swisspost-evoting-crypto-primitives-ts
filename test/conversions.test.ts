@@ -152,6 +152,13 @@ describe("Conversions", () => {
 			expect(byteArrayToInteger(ImmutableUint8Array.from([])).equals(ImmutableBigInteger.ZERO)).toBe(true);
 		});
 
+		test("large byte array 0x01 0x00 ... 0x00 returns the corresponding power of 256", () => {
+			const bytes = new Uint8Array(200000);
+			bytes[0] = 0x01;
+
+			expect(byteArrayToInteger(ImmutableUint8Array.from(bytes)).equals(ImmutableBigInteger.ONE.shiftLeft(8 * (bytes.length - 1)))).toBe(true);
+		});
+
 		test.each([
 			[ImmutableUint8Array.from([0x80]), ImmutableBigInteger.fromNumber(128)],
 			[ImmutableUint8Array.from([0x00]), ImmutableBigInteger.ZERO],
@@ -177,6 +184,30 @@ describe("Conversions", () => {
 				expect(cycledValue.equals(value)).toBe(true);
 			}
 		});
+
+		test("optimized implementation is equivalent to specification", () => {
+			const boundaryByteArrays: ImmutableUint8Array[] = [
+				ImmutableUint8Array.from([]),
+				ImmutableUint8Array.from([0x00]),
+				ImmutableUint8Array.from([0xff]),
+				ImmutableUint8Array.from([0x00, 0x00, 0x80]),
+				ImmutableUint8Array.from([0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff])
+			];
+			const randomByteArrays: ImmutableUint8Array[] = Array.from({length: 200}, () => randomService.randomBytes(randomService.nextInt(400)));
+			const randomByteArraysWithLeadingZeros: ImmutableUint8Array[] = Array.from({length: 10}, (_, leadingZeros) =>
+				ImmutableUint8Array.from([...new Array<number>(leadingZeros).fill(0x00), ...randomService.randomBytes(48).toArray()]));
+
+			[...boundaryByteArrays, ...randomByteArrays, ...randomByteArraysWithLeadingZeros]
+				.forEach(bytes => expect(byteArrayToInteger(bytes).equals(byteArrayToIntegerSpec(bytes))).toBe(true));
+		});
+
+		function byteArrayToIntegerSpec(B: ImmutableUint8Array): ImmutableBigInteger {
+			let x: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+			for (let i = 0; i < B.length; i++) {
+				x = ImmutableBigInteger.BYTE_BASE.multiply(x).add(ImmutableBigInteger.fromNumber(B.get(i)));
+			}
+			return x;
+		}
 	});
 
 	describe("stringToInteger", () => {

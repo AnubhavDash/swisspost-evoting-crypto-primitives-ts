@@ -23,6 +23,11 @@ import {byteLength} from "./arrays";
 
 /**
  * Converts a byte array to its {@link ImmutableBigInteger} equivalent.
+ * <p>
+ * NOTE: our implementation deviates from the specifications for performance reasons. The pseudo-code implementation byteArrayToIntegerSpec takes
+ * quadratic time, whereas ours takes linear time, like the Java implementation's {@code new BigInteger(1, B)}. Both implementations are equivalent,
+ * and we have a unit test ensuring it.
+ * </p>
  *
  * @param bytes B, the byte array to convert. Must be non-null.
  * @return an ImmutableBigInteger corresponding to the provided byte array representation.
@@ -31,12 +36,7 @@ import {byteLength} from "./arrays";
 export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInteger {
 	checkNotNull(bytes);
 
-	let x = ImmutableBigInteger.ZERO;
-	for (let i = 0; i < bytes.length; i++) {
-		x = ImmutableBigInteger.BYTE_BASE.multiply(x).add(ImmutableBigInteger.fromNumber(bytes.get(i)));
-	}
-
-    return x;
+	return ImmutableBigInteger.fromUnsignedByteArray(bytes);
 }
 
 /**

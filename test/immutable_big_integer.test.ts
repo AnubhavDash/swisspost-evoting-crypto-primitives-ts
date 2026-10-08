@@ -18,6 +18,7 @@ import {VerificatumBigInteger as BigInteger} from "../src/verificatum_big_intege
 import {TestRandomService} from "./tools/math/test_random_service";
 import {IllegalArgumentError} from "../src/error/illegal_argument_error";
 import {NullPointerError} from "../src/error/null_pointer_error";
+import {ImmutableUint8Array} from "../src/immutable_uint8Array";
 
 test("calling factories does not throw error", () => {
 	const iString = ImmutableBigInteger.fromString("12", 10);
@@ -195,4 +196,92 @@ test("fromNumber with a non-integer throws IllegalArgumentError", () => {
 
 test("fromNumber with a null value throws NullPointerError", () => {
 	expect(() => ImmutableBigInteger.fromNumber(null)).toThrow(NullPointerError);
+});
+
+describe("fromUnsignedByteArray with", () => {
+	const randomService: TestRandomService = new TestRandomService();
+
+	test("null parameter throws NullPointerError", () => {
+		expect(() => ImmutableBigInteger.fromUnsignedByteArray(null)).toThrow(NullPointerError);
+	});
+
+	// Hand-computed unsigned big-endian values.
+	test.each([
+		["empty array returns 0", [], 0],
+		["[0x00] returns 0", [0x00], 0],
+		["[0x01] returns 1", [0x01], 1],
+		["[0x7f] returns 127", [0x7f], 0x7f],
+		["[0x80] with the high bit set returns 128", [0x80], 0x80],
+		["[0xff] with all bits set returns 255", [0xff], 0xff],
+		["[0x01, 0x00] returns 256", [0x01, 0x00], 0x0100],
+		["[0x00, 0x01, 0x00] with a leading zero byte returns 256", [0x00, 0x01, 0x00], 0x0100],
+		["[0x80, 0x00] with the high bit set returns 32768", [0x80, 0x00], 0x8000],
+		["[0xff, 0xff] returns 65535", [0xff, 0xff], 0xffff],
+		["[0x01, 0x02, 0x03, 0x04] in big-endian order returns 0x01020304", [0x01, 0x02, 0x03, 0x04], 0x01020304],
+		["[0xff, 0xff, 0xff, 0xff] returns 2^32 - 1", [0xff, 0xff, 0xff, 0xff], 0xffffffff],
+	])("%s", (_description, bytes, expected) => {
+		expect(ImmutableBigInteger.fromUnsignedByteArray(ImmutableUint8Array.from(bytes)).equals(ImmutableBigInteger.fromNumber(expected))).toBe(true);
+	});
+
+	test.each([
+		["[0x00] equals []", [0x00], []],
+		["[0x00, 0x00] equals []", [0x00, 0x00], []],
+		["[0x00, 0x01] equals [0x01]", [0x00, 0x01], [0x01]],
+		["[0x00, 0x80] equals [0x80]", [0x00, 0x80], [0x80]],
+		["[0x00, 0x00, 0xff] equals [0xff]", [0x00, 0x00, 0xff], [0xff]],
+	])("leading zero bytes %s", (_description, withLeadingZeros, withoutLeadingZeros) => {
+		expect(ImmutableBigInteger.fromUnsignedByteArray(ImmutableUint8Array.from(withLeadingZeros))
+			.equals(ImmutableBigInteger.fromUnsignedByteArray(ImmutableUint8Array.from(withoutLeadingZeros)))).toBe(true);
+	});
+
+	test.each([
+		["0", ImmutableBigInteger.ZERO],
+		["1", ImmutableBigInteger.ONE],
+		["127", ImmutableBigInteger.fromNumber(127)],
+		["128", ImmutableBigInteger.fromNumber(128)],
+		["255", ImmutableBigInteger.fromNumber(255)],
+		["256", ImmutableBigInteger.fromNumber(256)],
+		["32768", ImmutableBigInteger.fromNumber(32768)],
+		["2^3072 - 1", ImmutableBigInteger.ONE.shiftLeft(3072).subtract(ImmutableBigInteger.ONE)],
+	])("byte representation of %s round-trips", (_description, value) => {
+		expect(ImmutableBigInteger.fromUnsignedByteArray(ImmutableUint8Array.from(value.toByteArray())).equals(value)).toBe(true);
+	});
+
+	test("random byte representations return the represented integer", () => {
+		for (let i = 0; i < 100; i++) {
+			const value: ImmutableBigInteger = randomService.genRandomIntegerOfLength(randomService.genRandomIntegerInRange(1, 3073));
+			expect(ImmutableBigInteger.fromUnsignedByteArray(ImmutableUint8Array.from(value.toByteArray())).equals(value)).toBe(true);
+		}
+	});
+
+	test("large byte array 0x01 0x00 ... 0x00 returns 256^199999", () => {
+		const bytes = new Uint8Array(200000);
+		bytes[0] = 0x01;
+
+		expect(ImmutableBigInteger.fromUnsignedByteArray(ImmutableUint8Array.from(bytes)).equals(ImmutableBigInteger.ONE.shiftLeft(8 * 199999))).toBe(true);
+	});
+
+	test("optimized implementation is equivalent to specification", () => {
+		const specialBytes: number[] = [0x00, 0x7f, 0x80, 0xff];
+		const singleByteArrays: number[][] = Array.from({length: 256}, (_, b) => [b]);
+		const specialByteCombinations: number[][] = specialBytes.flatMap(b1 => specialBytes.flatMap(b2 => [[b1, b2], ...specialBytes.map(b3 => [b1, b2, b3])]));
+		const leadingZeroArrays: number[][] = [[0x00, 0x00], [0x00, 0x01], [0x00, 0x00, 0xff], [0x00, 0x80, 0x00]];
+		const boundaryByteArrays: ImmutableUint8Array[] = [[], ...singleByteArrays, ...specialByteCombinations, ...leadingZeroArrays]
+			.map(bytes => ImmutableUint8Array.from(bytes));
+		const randomByteArrays: ImmutableUint8Array[] = Array.from({length: 200}, () => randomService.randomBytes(randomService.nextInt(401)));
+		const randomByteArraysWithLeadingZeros: ImmutableUint8Array[] = Array.from({length: 10}, (_, leadingZeros) =>
+			ImmutableUint8Array.from([...new Array<number>(leadingZeros).fill(0x00), ...randomService.randomBytes(48).toArray()]));
+
+		[...boundaryByteArrays, ...randomByteArrays, ...randomByteArraysWithLeadingZeros]
+			.forEach(bytes => expect(ImmutableBigInteger.fromUnsignedByteArray(bytes).equals(fromUnsignedByteArraySpec(bytes))).toBe(true));
+	});
+
+	// Literal ByteArrayToInteger algorithm of the specification.
+	function fromUnsignedByteArraySpec(B: ImmutableUint8Array): ImmutableBigInteger {
+		let x: ImmutableBigInteger = ImmutableBigInteger.ZERO;
+		for (let i = 0; i < B.length; i++) {
+			x = ImmutableBigInteger.BYTE_BASE.multiply(x).add(ImmutableBigInteger.fromNumber(B.get(i)));
+		}
+		return x;
+	}
 });

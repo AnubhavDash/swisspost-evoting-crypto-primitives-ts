@@ -73,6 +73,12 @@ describe("VerificatumBigInteger operations", () => {
 				let bigInteger = new VerificatumBigInteger(Array.from([0xff, 0xff]))
 				expect(bigInteger.intValue()).toBe(0xffff)
 			})
+			test("empty array is zero", () => {
+				expect(new VerificatumBigInteger(Array.from<number>([])).equals(VerificatumBigInteger.ZERO)).toBe(true)
+			})
+			test("leading zero bytes are ignored", () => {
+				expect(new VerificatumBigInteger(Array.from([0x00, 0x00, 0x80])).intValue()).toBe(0x80)
+			})
 		})
 
 		describe("case 4 -- hex string", () => {

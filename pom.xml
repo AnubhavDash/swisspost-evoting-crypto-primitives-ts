@@ -28,7 +28,7 @@
         <skipTests>false</skipTests>
         <jacoco.skip>true</jacoco.skip>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec-maven-plugin.version>3.6.3</exec-maven-plugin.version>
+        <exec-maven-plugin.version>3.6.4</exec-maven-plugin.version>
         <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
         <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <reproducible-build-maven-plugin.version>0.17.0</reproducible-build-maven-plugin.version>
@@ -37,7 +37,7 @@
 
         <!-- Plugins versions -->
         <hash-generator-maven-plugin.version>1.0.0.0-b2</hash-generator-maven-plugin.version>
-        <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
+        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
         <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
         <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
         <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
@@ -52,7 +52,7 @@
         <sonar.sources>src</sonar.sources>
         <sonar.tests>test</sonar.tests>
         <sonar.typescript.tsconfigPath>tsconfig.json</sonar.typescript.tsconfigPath>
-        <sonar-maven-plugin.version>5.7.0.6970</sonar-maven-plugin.version>
+        <sonar-maven-plugin.version>5.8.0.7211</sonar-maven-plugin.version>
         <sonar.scanner.skipJreProvisioning>true</sonar.scanner.skipJreProvisioning>
         <sonar.scanner.skipNodeProvisioning>true</sonar.scanner.skipNodeProvisioning>
     </properties>

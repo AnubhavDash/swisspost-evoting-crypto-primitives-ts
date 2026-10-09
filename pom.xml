@@ -118,7 +118,6 @@
                                         <include>package.json</include>
                                         <include>vendor/ev-argon2-wasm/package.json</include>
                                         <include>vendor/ev-jssha/package.json</include>
-                                        <include>vendor/ev-utf8/package.json</include>
                                         <include>vendor/vts/package.json</include>
                                     </includes>
                                 </resource>
@@ -171,20 +170,6 @@
                                 <argument>ci</argument>
                             </arguments>
                             <workingDirectory>${project.basedir}/vendor/ev-jssha/</workingDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>npm install utf8 (generate-sources)</id>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <phase>generate-sources</phase>
-                        <configuration>
-                            <executable>npm</executable>
-                            <arguments>
-                                <argument>ci</argument>
-                            </arguments>
-                            <workingDirectory>${project.basedir}/vendor/ev-utf8/</workingDirectory>
                         </configuration>
                     </execution>
                     <execution>

@@ -13,13 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import * as UTF8 from "ev-utf8";
-import {ImmutableBigInteger} from "./immutable_big_integer";
-import {ImmutableUint8Array} from "./immutable_uint8Array";
-import {IllegalArgumentError} from "./error/illegal_argument_error";
-import {checkArgument, checkIsInteger, checkNotNull} from "./validation/preconditions";
-import {byteLength} from "./arrays";
-
+import { ImmutableBigInteger } from './immutable_big_integer';
+import { ImmutableUint8Array } from './immutable_uint8Array';
+import { checkArgument, checkIsInteger, checkNotNull } from './validation/preconditions';
+import { byteLength } from './arrays';
 
 /**
  * Converts a byte array to its {@link ImmutableBigInteger} equivalent.
@@ -34,9 +31,9 @@ import {byteLength} from "./arrays";
  * @throws NullPointerError if the byte array is null.
  */
 export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInteger {
-	checkNotNull(bytes);
+    checkNotNull(bytes);
 
-	return ImmutableBigInteger.fromUnsignedByteArray(bytes);
+    return ImmutableBigInteger.fromUnsignedByteArray(bytes);
 }
 
 /**
@@ -48,11 +45,11 @@ export function byteArrayToInteger(bytes: ImmutableUint8Array): ImmutableBigInte
  * @throws IllegalArgumentError if x is negative.
  */
 export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array {
-	checkNotNull(x);
-	checkArgument(x.signum() >= 0);
+    checkNotNull(x);
+    checkArgument(x.signum() >= 0);
 
-	const n = byteLength(x);
-	return integerToFixedLengthByteArray(x, n);
+    const n = byteLength(x);
+    return integerToFixedLengthByteArray(x, n);
 }
 
 /**
@@ -74,25 +71,29 @@ export function integerToByteArray(x: ImmutableBigInteger): ImmutableUint8Array 
  *     <li>m is strictly smaller than the byte length of x</li>
  * </ul>
  */
-export function integerToFixedLengthByteArray(x: ImmutableBigInteger, m: number): ImmutableUint8Array {
-	checkNotNull(x);
-	checkNotNull(m);
-	checkArgument(x.signum() >= 0);
-	checkIsInteger(m, "desired length");
-	checkArgument(byteLength(x) <= m, "The desired length m must be greater than or equal to the byte length of x.");
+export function integerToFixedLengthByteArray(
+    x: ImmutableBigInteger,
+    m: number,
+): ImmutableUint8Array {
+    checkNotNull(x);
+    checkNotNull(m);
+    checkArgument(x.signum() >= 0);
+    checkIsInteger(m, 'desired length');
+    checkArgument(
+        byteLength(x) <= m,
+        'The desired length m must be greater than or equal to the byte length of x.',
+    );
 
-	const twosComplement = x.toByteArray();
-	const xAsByteArray = (twosComplement[0] === 0)
-		? twosComplement.slice(1)
-		: twosComplement;
+    const twosComplement = x.toByteArray();
+    const xAsByteArray = twosComplement[0] === 0 ? twosComplement.slice(1) : twosComplement;
 
-	if (byteLength(x) === m) {
-		return ImmutableUint8Array.from(xAsByteArray);
-	}
+    if (byteLength(x) === m) {
+        return ImmutableUint8Array.from(xAsByteArray);
+    }
 
-	const B = new Uint8Array(m);
-	B.set(xAsByteArray, m - xAsByteArray.length);
-	return ImmutableUint8Array.from(B);
+    const B = new Uint8Array(m);
+    B.set(xAsByteArray, m - xAsByteArray.length);
+    return ImmutableUint8Array.from(B);
 }
 
 /**
@@ -101,19 +102,58 @@ export function integerToFixedLengthByteArray(x: ImmutableBigInteger, m: number)
  * @param s S, the string to convert.
  * @return the byte array representation of the string.
  * @throws NullPointerError if the string s is null.
- * @throws IllegalArgumentError if the string s does not correspond to a valid sequence of UTF-8 encoding.
+ * @throws IllegalArgumentError if the string s contains an unpaired UTF-16 surrogate and therefore cannot be encoded as UTF-8.
  */
 export function stringToByteArray(s: string): ImmutableUint8Array {
-	checkNotNull(s);
+    checkNotNull(s);
+    checkArgument(
+        isWellFormedUtf16(s),
+        'The string cannot be encoded as UTF-8 because it contains an unpaired UTF-16 surrogate.',
+    );
 
-	try {
-		UTF8.encode(s);
-	} catch (e) {
-		throw new IllegalArgumentError("The string does not correspond to a valid sequence of UTF-8 encoding.", {cause: e});
-	}
+    // Corresponds to UTF-8(S)
+    return ImmutableUint8Array.from(new TextEncoder().encode(s));
+}
 
-	// Corresponds to UTF-8(S)
-	return ImmutableUint8Array.from(new TextEncoder().encode(s));
+// UTF-16 surrogate ranges
+const MIN_HIGH_SURROGATE = 0xd800;
+const MAX_HIGH_SURROGATE = 0xdbff;
+const MIN_LOW_SURROGATE = 0xdc00;
+const MAX_LOW_SURROGATE = 0xdfff;
+
+function isHighSurrogate(codeUnit: number): boolean {
+    return codeUnit >= MIN_HIGH_SURROGATE && codeUnit <= MAX_HIGH_SURROGATE;
+}
+
+function isLowSurrogate(codeUnit: number): boolean {
+    return codeUnit >= MIN_LOW_SURROGATE && codeUnit <= MAX_LOW_SURROGATE;
+}
+
+/**
+ * Checks that the string has no unpaired surrogate, i.e. that it consists of Unicode scalar values only and can therefore be encoded in UTF-8.
+ * TextEncoder cannot be used for this check, as it silently replaces unpaired surrogates by U+FFFD.
+ * <p>
+ * Only the two well-formed cases are accepted: a code unit that is not a surrogate, and a high surrogate directly followed by a low surrogate.
+ * Any other code unit sequence is rejected.
+ * </p>
+ */
+function isWellFormedUtf16(s: string): boolean {
+    let i = 0;
+    while (i < s.length) {
+        const codeUnit = s.charCodeAt(i);
+        if (!isHighSurrogate(codeUnit) && !isLowSurrogate(codeUnit)) {
+            i += 1;
+        } else if (
+            isHighSurrogate(codeUnit) &&
+            i + 1 < s.length &&
+            isLowSurrogate(s.charCodeAt(i + 1))
+        ) {
+            i += 2;
+        } else {
+            return false;
+        }
+    }
+    return i === s.length;
 }
 
 /**
@@ -125,12 +165,15 @@ export function stringToByteArray(s: string): ImmutableUint8Array {
  * @throws IllegalArgumentError if the string s is empty or not a valid decimal representation of an ImmutableBigInteger.
  */
 export function stringToInteger(s: string): ImmutableBigInteger {
-	checkNotNull(s);
-	checkArgument(/^\d+$/.exec(s) != null,
-        () => `The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`);
+    checkNotNull(s);
+    checkArgument(
+        /^\d+$/.exec(s) != null,
+        () =>
+            `The string to convert ${s} is not a valid non-negative decimal representation of a BigInteger.`,
+    );
 
-	// Corresponds to Decimal(S)
-	return ImmutableBigInteger.fromString(s, 10);
+    // Corresponds to Decimal(S)
+    return ImmutableBigInteger.fromString(s, 10);
 }
 
 /**
@@ -142,9 +185,9 @@ export function stringToInteger(s: string): ImmutableBigInteger {
  * @throws IllegalArgumentError if the {@Link ImmutableBigInteger} x is negative.
  */
 export function integerToString(x: ImmutableBigInteger): string {
-	checkNotNull(x);
-	checkArgument(x.signum() >= 0);
+    checkNotNull(x);
+    checkArgument(x.signum() >= 0);
 
-	// Corresponds to Decimal^-1(x)
-	return x.toString(10);
+    // Corresponds to Decimal^-1(x)
+    return x.toString(10);
 }

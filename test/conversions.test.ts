@@ -308,6 +308,19 @@ describe('Conversions', () => {
                 ),
             );
         });
+
+        test('random decimal strings with and without leading zeros return the same value as the generic radix conversion', () => {
+            for (let i = 0; i < 100; i++) {
+                const value: ImmutableBigInteger = randomService.genRandomIntegerOfLength(
+                    randomService.genRandomIntegerInRange(1, 3073),
+                );
+                // Decimal representation by the generic radix conversion of the VTS library.
+                const s: string = value.toBigInteger().value.toString(10);
+
+                expect(stringToInteger(s).equals(value)).toBe(true);
+                expect(stringToInteger(`000${s}`).equals(value)).toBe(true);
+            }
+        });
     });
 
     describe('integerToString', () => {
@@ -326,6 +339,16 @@ describe('Conversions', () => {
             [ImmutableBigInteger.fromNumber(42), '42'],
         ])('of specific value returns expected string (%#)', (value, expected) => {
             expect(integerToString(value)).toBe(expected);
+        });
+
+        test('random values return the same string as the generic radix conversion', () => {
+            for (let i = 0; i < 100; i++) {
+                const value: ImmutableBigInteger = randomService.genRandomIntegerOfLength(
+                    randomService.genRandomIntegerInRange(1, 3073),
+                );
+
+                expect(integerToString(value)).toBe(value.toBigInteger().value.toString(10));
+            }
         });
     });
 

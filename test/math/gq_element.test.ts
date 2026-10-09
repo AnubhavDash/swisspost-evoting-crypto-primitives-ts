@@ -20,6 +20,7 @@ import {ZqElement} from "../../src/math/zq_element";
 import {GqGroupGenerator} from "../tools/gq_group_generator";
 import {NullPointerError} from "../../src/error/null_pointer_error";
 import {ImmutableBigInteger} from "../../src/immutable_big_integer";
+import {BigIntegerOperations} from "../../src/math/big_integer_operations";
 import {IllegalArgumentError} from "../../src/error/illegal_argument_error";
 
 
@@ -124,6 +125,23 @@ describe('Inversion method validations', () => {
 		const value: ImmutableBigInteger = ImmutableBigInteger.ONE;
 		const expectedInverseValue: ImmutableBigInteger = ImmutableBigInteger.ONE;
 		invertAndAssert(value, expectedInverseValue);
+	});
+
+	test("every element of a small group multiplied by its inverse returns the identity", () => {
+		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(group);
+		for (let i = 0; i < group.q.intValue(); i++) {
+			const element: GqElement = group.generator.exponentiate(ZqElement.create(i, zqGroup));
+			expect(element.multiply(element.invert()).equals(group.identity)).toBe(true);
+		}
+	});
+
+	test("every element of a small group returns the same inverse as the checked modular inversion", () => {
+		const zqGroup: ZqGroup = ZqGroup.sameOrderAs(group);
+		for (let i = 0; i < group.q.intValue(); i++) {
+			const element: GqElement = group.generator.exponentiate(ZqElement.create(i, zqGroup));
+			const expectedInverseValue: ImmutableBigInteger = BigIntegerOperations.modInvert(element.value, group.p);
+			expect(element.invert().value.equals(expectedInverseValue)).toBe(true);
+		}
 	});
 });
 

@@ -63,7 +63,9 @@ export class GqElement extends GroupElement<GqGroup> {
 	}
 
 	public invert(): GqElement {
-		const invertedValue: ImmutableBigInteger = BigIntegerOperations.modInvert(this.value, this.group.p);
+		// For performance reasons, the explicit check that the value and p are relatively prime is omitted, as in the Java VMGJ implementation:
+		// the value of a Gq element is in [1, p) and p is prime, hence they are always relatively prime.
+		const invertedValue: ImmutableBigInteger = this.value.modInverse(this.group.p);
 		return new GqElement(invertedValue, this.group);
 	}
 

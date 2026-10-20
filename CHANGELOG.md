@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.6.2
+
+Release 1.6.2 is a minor maintenance patch containing the following changes:
+
+* Fixed the equality of GroupVector and ElGamal multi-recipient ciphertexts, messages and public keys when comparing operands of different sizes.
+* Improved performance by converting byte arrays to integers in linear time.
+* Improved performance by converting hexadecimal and decimal strings in linear time.
+* Improved performance by encoding strings to UTF-8 only once.
+* Improved performance by omitting the redundant gcd check when inverting Gq elements.
+* Removed the ev-utf8 third-party library, reducing the number of third-party libraries in the cryptographic core (feedback from Rolf Haenni, Reto Koenig, Philipp Locher) and in line with measure A.10 of the Federal Chancellery.
+* Improved and extended unit tests.
+* Minor code improvements.
+* Updated dependencies and third-party libraries.
+
 ## Release 1.6.1
 
 Release 1.6.1 is a minor maintenance patch containing the following changes:

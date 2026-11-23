@@ -4,7 +4,7 @@ set -e
 # context message
 echo "running build with sh script"
 
-# Get docker volume location if run on jenkins
+# Docker volume location, overridable when the script runs inside a container
 DOCKER_VOLUME="${DOCKER_VOLUME:-$PWD}"
 
 # Clean and prepare context

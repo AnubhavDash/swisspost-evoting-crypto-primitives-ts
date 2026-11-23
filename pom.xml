@@ -20,7 +20,7 @@
 
     <groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
     <artifactId>crypto-primitives-ts</artifactId>
-    <version>1.6.2.1-b0</version>
+    <version>1.6.2.1-b1</version>
     <packaging>pom</packaging>
     <name>Crypto Primitives (Typescript library)</name>
 
@@ -45,7 +45,6 @@
         <versions-maven-plugin.version>2.21.0</versions-maven-plugin.version>
 
         <!--  Sonar  -->
-        <sonar.scm.disabled>true</sonar.scm.disabled>
         <sonar.skipDesign>true</sonar.skipDesign>
         <sonar.javascript.lcov.reportPaths>${project.basedir}/coverage/lcov.info</sonar.javascript.lcov.reportPaths>
         <sonar.coverage.exclusions>**/test/**/*,**/tests/**/*</sonar.coverage.exclusions>

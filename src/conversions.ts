@@ -136,8 +136,14 @@ function isLowSurrogate(codeUnit: number): boolean {
  * Only the two well-formed cases are accepted: a code unit that is not a surrogate, and a high surrogate directly followed by a low surrogate.
  * Any other code unit sequence is rejected.
  * </p>
+ *
+ * @param s the string to check. Must be non-null.
+ * @return true if the string is well-formed UTF-16, false otherwise.
+ * @throws NullPointerError if the string s is null.
  */
-function isWellFormedUtf16(s: string): boolean {
+export function isWellFormedUtf16(s: string): boolean {
+    checkNotNull(s);
+
     let i = 0;
     while (i < s.length) {
         const codeUnit = s.charCodeAt(i);

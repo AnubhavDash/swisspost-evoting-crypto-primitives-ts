@@ -23,85 +23,11 @@ import {
     integerToByteArray,
     integerToFixedLengthByteArray,
     integerToString,
-    isWellFormedUtf16,
     stringToByteArray,
     stringToInteger,
 } from '../src/conversions';
 
 const randomService = new TestRandomService();
-
-// Hand-computed UTF-8 encodings of the code points around and beyond the surrogate range U+D800..U+DFFF.
-const utf8EncodingVectors: [string, string, number[]][] = [
-    ['U+D7FF, last code point before the surrogate range', '\uD7FF', [0xed, 0x9f, 0xbf]],
-    ['U+E000, first code point after the surrogate range', '\uE000', [0xee, 0x80, 0x80]],
-    [
-        'U+D7FF and U+E000 around the surrogate range',
-        '\uD7FF\uE000',
-        [0xed, 0x9f, 0xbf, 0xee, 0x80, 0x80],
-    ],
-    ['U+20AC €, 3-byte sequence', '€', [0xe2, 0x82, 0xac]],
-    ['lowest surrogate pair U+D800 U+DC00, i.e. U+10000', '\uD800\uDC00', [0xf0, 0x90, 0x80, 0x80]],
-    [
-        'highest surrogate pair U+DBFF U+DFFF, i.e. U+10FFFF',
-        '\uDBFF\uDFFF',
-        [0xf4, 0x8f, 0xbf, 0xbf],
-    ],
-    ['U+1F600 😀, surrogate pair', '😀', [0xf0, 0x9f, 0x98, 0x80]],
-    [
-        'surrogate pair between ASCII characters encoded as one code point',
-        'A\uD83D\uDE00B',
-        [0x41, 0xf0, 0x9f, 0x98, 0x80, 0x42],
-    ],
-    ['U+10FFFF between ASCII characters', 'a\uDBFF\uDFFFb', [0x61, 0xf4, 0x8f, 0xbf, 0xbf, 0x62]],
-    [
-        'surrogate pair followed by an ASCII character',
-        '\uD800\uDC00A',
-        [0xf0, 0x90, 0x80, 0x80, 0x41],
-    ],
-    [
-        'ASCII character followed by a surrogate pair',
-        'A\uD800\uDC00',
-        [0x41, 0xf0, 0x90, 0x80, 0x80],
-    ],
-    [
-        'two consecutive surrogate pairs',
-        '\uD800\uDC00\uD800\uDC00',
-        [0xf0, 0x90, 0x80, 0x80, 0xf0, 0x90, 0x80, 0x80],
-    ],
-];
-
-// Code units at and around both ends of the high and low surrogate ranges, plus ordinary characters.
-const codeUnits: number[] = [0x41, 0xd7ff, 0xd800, 0xd83d, 0xdbff, 0xdc00, 0xde00, 0xdfff, 0xe000];
-
-// Oracle: the native String.prototype.isWellFormed (ES2024), not available at the ECMAScript target of this project.
-function isWellFormed(s: string): boolean {
-    return (s as unknown as { isWellFormed(): boolean }).isWellFormed();
-}
-
-function randomWellFormedString(length: number): string {
-    const codePointRanges: number[][] = [
-        [0x00, 0x7f],
-        [0x80, 0x7ff],
-        [0x800, 0xd7ff],
-        [0xe000, 0xffff],
-        [0x10000, 0x10ffff],
-    ];
-    let s = '';
-    for (let i = 0; i < length; i++) {
-        const [min, max] = codePointRanges[randomService.nextInt(codePointRanges.length)];
-        s += String.fromCodePoint(min + randomService.nextInt(max - min + 1));
-    }
-    return s;
-}
-
-function randomCodeUnitString(): string {
-    return String.fromCharCode(
-        ...Array.from(
-            { length: randomService.nextInt(9) },
-            () => codeUnits[randomService.nextInt(codeUnits.length)],
-        ),
-    );
-}
 
 describe('Conversions', () => {
     describe('integerToByteArray', () => {
@@ -452,12 +378,21 @@ describe('Conversions', () => {
             expect(stringToByteArray('')).toEqual(ImmutableUint8Array.from([]));
         });
 
-        // The unpaired surrogate cases of the Java implementation (ConversionsTest).
         test.each([
-            ['unpaired high surrogate', '\uD800'],
-            ['unpaired low surrogate', '\uDC00'],
+            ['lowest high surrogate U+D800 alone', '\uD800'],
+            ['highest high surrogate U+DBFF alone', '\uDBFF'],
+            ['lowest low surrogate U+DC00 alone', '\uDC00'],
+            ['highest low surrogate U+DFFF alone', '\uDFFF'],
+            ['high surrogate at the beginning', '\uD800text'],
             ['high surrogate at the end', 'text\uD800'],
             ['low surrogate at the beginning', '\uDC00text'],
+            ['low surrogate at the end', 'text\uDC00'],
+            ['low surrogate before high surrogate', '\uDC00\uD800'],
+            ['high surrogate followed by an ordinary character', '\uD800A'],
+            ['high surrogate followed by another high surrogate', '\uD800\uD800'],
+            ['low surrogate followed by another low surrogate', '\uDC00\uDC00'],
+            ['unpaired high surrogate before a surrogate pair', '\uD800\uD800\uDC00'],
+            ['unpaired low surrogate after a surrogate pair', '\uD800\uDC00\uDC00'],
         ])('with %s throws IllegalArgumentError', (_description, str) => {
             expect(() => stringToByteArray(str)).toThrow(IllegalArgumentError);
             expect(() => stringToByteArray(str)).toThrow(
@@ -475,12 +410,89 @@ describe('Conversions', () => {
             expect(stringToByteArray(input)).toEqual(expected);
         });
 
-        test.each(utf8EncodingVectors)(
-            'with %s returns expected UTF-8 bytes',
-            (_description, input, expected) => {
-                expect(stringToByteArray(input)).toEqual(ImmutableUint8Array.from(expected));
-            },
-        );
+        // Hand-computed UTF-8 encodings of the code points around and beyond the surrogate range U+D800..U+DFFF.
+        test.each([
+            ['U+D7FF, last code point before the surrogate range', '\uD7FF', [0xed, 0x9f, 0xbf]],
+            ['U+E000, first code point after the surrogate range', '\uE000', [0xee, 0x80, 0x80]],
+            [
+                'U+D7FF and U+E000 around the surrogate range',
+                '\uD7FF\uE000',
+                [0xed, 0x9f, 0xbf, 0xee, 0x80, 0x80],
+            ],
+            ['U+20AC €, 3-byte sequence', '€', [0xe2, 0x82, 0xac]],
+            [
+                'lowest surrogate pair U+D800 U+DC00, i.e. U+10000',
+                '\uD800\uDC00',
+                [0xf0, 0x90, 0x80, 0x80],
+            ],
+            [
+                'highest surrogate pair U+DBFF U+DFFF, i.e. U+10FFFF',
+                '\uDBFF\uDFFF',
+                [0xf4, 0x8f, 0xbf, 0xbf],
+            ],
+            ['U+1F600 😀, surrogate pair', '😀', [0xf0, 0x9f, 0x98, 0x80]],
+            [
+                'surrogate pair between ASCII characters encoded as one code point',
+                'A\uD83D\uDE00B',
+                [0x41, 0xf0, 0x9f, 0x98, 0x80, 0x42],
+            ],
+            [
+                'U+10FFFF between ASCII characters',
+                'a\uDBFF\uDFFFb',
+                [0x61, 0xf4, 0x8f, 0xbf, 0xbf, 0x62],
+            ],
+            [
+                'surrogate pair followed by an ASCII character',
+                '\uD800\uDC00A',
+                [0xf0, 0x90, 0x80, 0x80, 0x41],
+            ],
+            [
+                'ASCII character followed by a surrogate pair',
+                'A\uD800\uDC00',
+                [0x41, 0xf0, 0x90, 0x80, 0x80],
+            ],
+            [
+                'two consecutive surrogate pairs',
+                '\uD800\uDC00\uD800\uDC00',
+                [0xf0, 0x90, 0x80, 0x80, 0xf0, 0x90, 0x80, 0x80],
+            ],
+        ])('with %s returns expected UTF-8 bytes', (_description, input, expected) => {
+            expect(stringToByteArray(input)).toEqual(ImmutableUint8Array.from(expected));
+        });
+
+        test('random UTF-16 sequences are rejected exactly when they are not well-formed and otherwise encoded like the Node.js UTF-8 encoder', () => {
+            // Code units at and around both ends of the high and low surrogate ranges, plus ordinary characters.
+            const codeUnits: number[] = [
+                0x41, 0xd7ff, 0xd800, 0xd83d, 0xdbff, 0xdc00, 0xde00, 0xdfff, 0xe000,
+            ];
+            // Two independent oracles: the native String.prototype.isWellFormed (ES2024) for the validity, Buffer for the UTF-8 bytes.
+            const isWellFormed = (s: string): boolean =>
+                (s as unknown as { isWellFormed(): boolean }).isWellFormed();
+            let wellFormedCount = 0;
+            let malformedCount = 0;
+
+            for (let i = 0; i < 10000; i++) {
+                const s: string = String.fromCharCode(
+                    ...Array.from(
+                        { length: randomService.nextInt(9) },
+                        () => codeUnits[randomService.nextInt(codeUnits.length)],
+                    ),
+                );
+
+                if (isWellFormed(s)) {
+                    wellFormedCount++;
+                    expect(stringToByteArray(s)).toEqual(
+                        ImmutableUint8Array.from(new Uint8Array(Buffer.from(s, 'utf8'))),
+                    );
+                } else {
+                    malformedCount++;
+                    expect(() => stringToByteArray(s)).toThrow(IllegalArgumentError);
+                }
+            }
+
+            expect(wellFormedCount).toBeGreaterThan(0);
+            expect(malformedCount).toBeGreaterThan(0);
+        });
 
         test('random well-formed strings return the same bytes as the Node.js UTF-8 encoder', () => {
             for (let i = 0; i < 1000; i++) {
@@ -501,74 +513,20 @@ describe('Conversions', () => {
             );
         });
 
-        test('random UTF-16 sequences throw IllegalArgumentError exactly when they are not well-formed, otherwise return the Node.js UTF-8 bytes', () => {
-            for (let i = 0; i < 10000; i++) {
-                const s: string = randomCodeUnitString();
-
-                if (isWellFormedUtf16(s)) {
-                    expect(stringToByteArray(s)).toEqual(
-                        ImmutableUint8Array.from(new Uint8Array(Buffer.from(s, 'utf8'))),
-                    );
-                } else {
-                    expect(() => stringToByteArray(s)).toThrow(IllegalArgumentError);
-                }
+        function randomWellFormedString(length: number): string {
+            const codePointRanges: number[][] = [
+                [0x00, 0x7f],
+                [0x80, 0x7ff],
+                [0x800, 0xd7ff],
+                [0xe000, 0xffff],
+                [0x10000, 0x10ffff],
+            ];
+            let s = '';
+            for (let i = 0; i < length; i++) {
+                const [min, max] = codePointRanges[randomService.nextInt(codePointRanges.length)];
+                s += String.fromCodePoint(min + randomService.nextInt(max - min + 1));
             }
-        });
-    });
-
-    describe('isWellFormedUtf16', () => {
-        test('with null throws NullPointerError', () => {
-            expect(() => isWellFormedUtf16(null)).toThrow(NullPointerError);
-        });
-
-        test('with empty string returns true', () => {
-            expect(isWellFormedUtf16('')).toBe(true);
-        });
-
-        test.each([
-            ['lowest high surrogate U+D800 alone', '\uD800'],
-            ['highest high surrogate U+DBFF alone', '\uDBFF'],
-            ['lowest low surrogate U+DC00 alone', '\uDC00'],
-            ['highest low surrogate U+DFFF alone', '\uDFFF'],
-            ['high surrogate at the beginning', '\uD800text'],
-            ['high surrogate in the middle', 'te\uD800xt'],
-            ['high surrogate at the end', 'text\uD800'],
-            ['low surrogate at the beginning', '\uDC00text'],
-            ['low surrogate in the middle', 'te\uDC00xt'],
-            ['low surrogate at the end', 'text\uDC00'],
-            ['low surrogate before high surrogate', '\uDC00\uD800'],
-            ['low surrogate before high surrogate in the middle', 'te\uDC00\uD800xt'],
-            ['high surrogate followed by an ordinary character', '\uD800A'],
-            ['high surrogate followed by another high surrogate', '\uD800\uD800'],
-            ['low surrogate followed by another low surrogate', '\uDC00\uDC00'],
-            ['unpaired high surrogate before a surrogate pair', '\uD800\uD800\uDC00'],
-            ['unpaired low surrogate after a surrogate pair', '\uD800\uDC00\uDC00'],
-        ])('with %s returns false', (_description, str) => {
-            expect(isWellFormedUtf16(str)).toBe(false);
-        });
-
-        test.each(utf8EncodingVectors)('with %s returns true', (_description, input) => {
-            expect(isWellFormedUtf16(input)).toBe(true);
-        });
-
-        test('random UTF-16 sequences are well-formed exactly when the native String.prototype.isWellFormed says so', () => {
-            let wellFormedCount = 0;
-            let malformedCount = 0;
-
-            for (let i = 0; i < 10000; i++) {
-                const s: string = randomCodeUnitString();
-
-                if (isWellFormed(s)) {
-                    wellFormedCount++;
-                } else {
-                    malformedCount++;
-                }
-
-                expect(isWellFormedUtf16(s)).toBe(isWellFormed(s));
-            }
-
-            expect(wellFormedCount).toBeGreaterThan(0);
-            expect(malformedCount).toBeGreaterThan(0);
-        });
+            return s;
+        }
     });
 });
